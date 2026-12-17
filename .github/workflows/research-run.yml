@@ -99,22 +99,49 @@ jobs:
             PHASE=publication
             DONE="승인 조회, 모델 단계와 결과 검증 완료. 결과 게시 중 중단했습니다."
           fi
+          CODE="${GATE_ERROR%%:*}"
+          if [ -z "$CODE" ]; then
+            case "$STAGE" in
+              *묶음*) CODE=BUNDLE ;;
+              *) if [ "$PUBLISHING" = true ]; then CODE=PUBLICATION; fi ;;
+            esac
+          fi
+          case "$CODE" in
+            SCOPE) REASON='승인 범위 불일치'; ACTION='원 Issue 번호, 승인 조회 이름과 그룹 열을 계획과 대조하세요.' ;;
+            PRIVACY) REASON='식별 정보 의심'; ACTION='관리자가 비공개 환경에서 식별 정보와 자유 문장을 제거하고 공개 검사를 다시 받으세요.' ;;
+            MODEL) REASON='모델 평가 불일치'; ACTION='승인 모델과 가중치, 그룹별 기록 수와 평가 지표 형식을 대조하세요.' ;;
+            SCHEMA) REASON='결과 파일 형식 오류'; ACTION='계획, 집계, 평가와 검증 파일의 필수 항목과 자료형을 확인하세요.' ;;
+            EVIDENCE) REASON='집계 근거 불일치'; ACTION='승인 조회 출처, 누락·중복 그룹과 공개 가능 여부를 확인하세요.' ;;
+            PAPER) REASON='공개 논문 근거 확인 실패'; ACTION='추천 이력의 논문 ID, 링크와 공개 초록을 승인 계획과 대조하세요.' ;;
+            CHECK) REASON='자동 검사 미통과'; ACTION='검증 항목과 차단 사유를 확인하고 실패한 검사를 수정하세요.' ;;
+            BINDING) REASON='승인 입력 또는 결과 버전 불일치'; ACTION='반영된 계획과 설정, 기존 결과 브랜치의 출처와 변경 파일을 대조하세요.' ;;
+            VERSION) REASON='실행 중 main 변경'; ACTION='최신 main에서 승인 조건이 유지되는지 확인하세요. 변경됐다면 먼저 새 계획을 승인받으세요.' ;;
+            CHECKPOINT) REASON='보존 집계 확인 실패'; ACTION='기존 결과 PR과 선행 작업 출력을 확인하세요. 누락되거나 다른 집계는 재사용하지 마세요.' ;;
+            EXISTING) REASON='기존 결과 확인 필요'; ACTION='기존 결과 PR이나 반영된 결과를 확인하고 중복 실행하지 마세요.' ;;
+            ISSUE) REASON='원 Issue 닫힘'; ACTION='종료 사유와 기존 결과 PR을 확인한 뒤 필요할 때만 원 Issue를 다시 여세요.' ;;
+            BUNDLE) REASON='보고서 묶음 검사 중단'; ACTION='산출물 누락과 식별 정보 검사 결과를 확인하세요. 세부 원인은 실행 기록에서 확인하세요.' ;;
+            PUBLICATION) REASON='결과 게시 중단'; ACTION='기존 결과 PR과 브랜치, Actions의 쓰기 및 PR 생성 권한을 확인하세요.' ;;
+            UNKNOWN) REASON='원인 미확인'; ACTION='원 Issue와 실행 기록에서 마지막 완료 단계와 기존 PR을 확인하세요.' ;;
+            *) CODE=UNKNOWN; REASON="원인 미확인"; ACTION="원 Issue와 실행 기록을 확인하세요." ;;
+          esac
           if [ "$RECOVERABLE" = true ]; then
             NEXT="기존 결과 PR이 없고 일시 오류만 해결됐다면 Actions → Re-run failed jobs로 같은 버전의 검증과 게시만 다시 시도하세요. 코드 변경, 보존본 누락 또는 불일치 시에는 원인을 해결한 후 Research run을 새로 실행하세요."
           fi
           case "$GATE_ERROR" in
-            EXISTING:*) NEXT="기존 결과 PR 또는 반영된 결과를 확인하세요. 중복 실행하지 마세요." ;;
-            ISSUE:*) NEXT="결과 PR과 종료 사유를 확인하세요. 연구를 계속하려면 사람이 원 Issue를 다시 열어야 합니다." ;;
-            VERSION:*|BINDING:*|CHECKPOINT:*|PRIVACY:*|SCOPE:*|MODEL:*|CHECK:*|EVIDENCE:*|SCHEMA:*)
+            EXISTING:*|ISSUE:*) NEXT="" ;;
+            VERSION:*|BINDING:*|CHECKPOINT:*|PRIVACY:*|SCOPE:*|MODEL:*|CHECK:*|EVIDENCE:*|SCHEMA:*|PAPER:*)
               NEXT="현재 결과를 그대로 재사용하지 마세요. 승인 범위와 해당 항목을 확인하고 문제를 해결한 후 Research run을 새로 실행하세요." ;;
           esac
           MARKER="<!-- research-run-failure:$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT:$PHASE -->"
+          if [ -n "$GITHUB_STEP_SUMMARY" ]; then
+            printf '%s\n' "### 연구 실행 중단 · $PHASE / $CODE" "$DONE" "$REASON — $ACTION $NEXT" >> "$GITHUB_STEP_SUMMARY"
+          fi
           POSTED="$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$FAIL_ISSUE/comments?per_page=100" \
             --jq '.[] | select(.user.login == "github-actions[bot]") | .body | split("\n")[1]')"
           if grep -Fxq "$MARKER" <<< "$POSTED"; then exit 0; fi
-          printf '%s\n' "### 연구 실행에 실패했습니다" "$MARKER" "" \
-            "- 진행 상태: $DONE" "- 중단 단계: $STAGE" "- 원인: ${GATE_ERROR:-해당 단계의 실행 기록을 확인하세요.}" \
-            "- 다음 할 일: $NEXT" "" "실행 기록: $RUN_URL/attempts/$GITHUB_RUN_ATTEMPT" > "$RUNNER_TEMP/failure.md"
+          printf '%s\n' "### 연구 실행에 실패했습니다" "$MARKER" "<!-- gate-check:$CODE -->" "" \
+            "- 진행 상태: $DONE" "- 중단 단계: $STAGE" "- 원인: $REASON" \
+            "- 다음 할 일: $ACTION $NEXT" "" "실행 기록: $RUN_URL/attempts/$GITHUB_RUN_ATTEMPT" > "$RUNNER_TEMP/failure.md"
           gh issue comment "$FAIL_ISSUE" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/failure.md"
 
   run:
@@ -233,9 +260,13 @@ jobs:
           plan = json.loads((base / "plan.json").read_text(encoding="utf-8")) if (base / "plan.json").is_file() else {}
           from harness.core.paper_dive import write_placeholder
           from harness.recommend.probing import select
-          probe = json.loads((base / "probing.json").read_text(encoding="utf-8"))
-          history, _ = select(plan["reference_paper"], probe["answer"]["url"])
-          write_placeholder(base, rec_root=history.parent)
+          from harness.recommend.result_gate import fail
+          try:
+              probe = json.loads((base / "probing.json").read_text(encoding="utf-8"))
+              history, _ = select(plan["reference_paper"], probe["answer"]["url"])
+              write_placeholder(base, rec_root=history.parent)
+          except (ValueError, KeyError, TypeError, FileNotFoundError):
+              fail("PAPER: 공개 논문 근거 확인 실패")
           from harness.core.bundle import scan_for_identifiers
           analysis = json.loads((base / "analysis.json").read_text(encoding="utf-8"))
           from harness.recommend.result_gate import privacy_scan
@@ -260,6 +291,12 @@ jobs:
               "blocking_issues": [c["detail"] for c in checks if not c["passed"]],
           }
           (base / "verification.json").write_text(json.dumps(verif, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          if not verif["passed"]:
+              if id_hits:
+                  fail("PRIVACY: verification.json")
+              if not scope_ok:
+                  fail("SCOPE: verification.json")
+              fail("CHECK: verification.json")
           PY
       - name: STEP 06 오프라인 대시보드(index.html) 묶음 생성
         if: github.event.repository.private == true
@@ -350,22 +387,49 @@ jobs:
             PHASE=publication
             DONE="승인 조회, 모델 단계와 결과 검증 완료. 결과 게시 중 중단했습니다."
           fi
+          CODE="${GATE_ERROR%%:*}"
+          if [ -z "$CODE" ]; then
+            case "$STAGE" in
+              *묶음*) CODE=BUNDLE ;;
+              *) if [ "$PUBLISHING" = true ]; then CODE=PUBLICATION; fi ;;
+            esac
+          fi
+          case "$CODE" in
+            SCOPE) REASON='승인 범위 불일치'; ACTION='원 Issue 번호, 승인 조회 이름과 그룹 열을 계획과 대조하세요.' ;;
+            PRIVACY) REASON='식별 정보 의심'; ACTION='관리자가 비공개 환경에서 식별 정보와 자유 문장을 제거하고 공개 검사를 다시 받으세요.' ;;
+            MODEL) REASON='모델 평가 불일치'; ACTION='승인 모델과 가중치, 그룹별 기록 수와 평가 지표 형식을 대조하세요.' ;;
+            SCHEMA) REASON='결과 파일 형식 오류'; ACTION='계획, 집계, 평가와 검증 파일의 필수 항목과 자료형을 확인하세요.' ;;
+            EVIDENCE) REASON='집계 근거 불일치'; ACTION='승인 조회 출처, 누락·중복 그룹과 공개 가능 여부를 확인하세요.' ;;
+            PAPER) REASON='공개 논문 근거 확인 실패'; ACTION='추천 이력의 논문 ID, 링크와 공개 초록을 승인 계획과 대조하세요.' ;;
+            CHECK) REASON='자동 검사 미통과'; ACTION='검증 항목과 차단 사유를 확인하고 실패한 검사를 수정하세요.' ;;
+            BINDING) REASON='승인 입력 또는 결과 버전 불일치'; ACTION='반영된 계획과 설정, 기존 결과 브랜치의 출처와 변경 파일을 대조하세요.' ;;
+            VERSION) REASON='실행 중 main 변경'; ACTION='최신 main에서 승인 조건이 유지되는지 확인하세요. 변경됐다면 먼저 새 계획을 승인받으세요.' ;;
+            CHECKPOINT) REASON='보존 집계 확인 실패'; ACTION='기존 결과 PR과 선행 작업 출력을 확인하세요. 누락되거나 다른 집계는 재사용하지 마세요.' ;;
+            EXISTING) REASON='기존 결과 확인 필요'; ACTION='기존 결과 PR이나 반영된 결과를 확인하고 중복 실행하지 마세요.' ;;
+            ISSUE) REASON='원 Issue 닫힘'; ACTION='종료 사유와 기존 결과 PR을 확인한 뒤 필요할 때만 원 Issue를 다시 여세요.' ;;
+            BUNDLE) REASON='보고서 묶음 검사 중단'; ACTION='산출물 누락과 식별 정보 검사 결과를 확인하세요. 세부 원인은 실행 기록에서 확인하세요.' ;;
+            PUBLICATION) REASON='결과 게시 중단'; ACTION='기존 결과 PR과 브랜치, Actions의 쓰기 및 PR 생성 권한을 확인하세요.' ;;
+            UNKNOWN) REASON='원인 미확인'; ACTION='원 Issue와 실행 기록에서 마지막 완료 단계와 기존 PR을 확인하세요.' ;;
+            *) CODE=UNKNOWN; REASON="원인 미확인"; ACTION="원 Issue와 실행 기록을 확인하세요." ;;
+          esac
           if [ "$RECOVERABLE" = true ]; then
             NEXT="기존 결과 PR이 없고 일시 오류만 해결됐다면 Actions → Re-run failed jobs로 같은 버전의 검증과 게시만 다시 시도하세요. 코드 변경, 보존본 누락 또는 불일치 시에는 원인을 해결한 후 Research run을 새로 실행하세요."
           fi
           case "$GATE_ERROR" in
-            EXISTING:*) NEXT="기존 결과 PR 또는 반영된 결과를 확인하세요. 중복 실행하지 마세요." ;;
-            ISSUE:*) NEXT="결과 PR과 종료 사유를 확인하세요. 연구를 계속하려면 사람이 원 Issue를 다시 열어야 합니다." ;;
-            VERSION:*|BINDING:*|CHECKPOINT:*|PRIVACY:*|SCOPE:*|MODEL:*|CHECK:*|EVIDENCE:*|SCHEMA:*)
+            EXISTING:*|ISSUE:*) NEXT="" ;;
+            VERSION:*|BINDING:*|CHECKPOINT:*|PRIVACY:*|SCOPE:*|MODEL:*|CHECK:*|EVIDENCE:*|SCHEMA:*|PAPER:*)
               NEXT="현재 결과를 그대로 재사용하지 마세요. 승인 범위와 해당 항목을 확인하고 문제를 해결한 후 Research run을 새로 실행하세요." ;;
           esac
           MARKER="<!-- research-run-failure:$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT:$PHASE -->"
+          if [ -n "$GITHUB_STEP_SUMMARY" ]; then
+            printf '%s\n' "### 연구 실행 중단 · $PHASE / $CODE" "$DONE" "$REASON — $ACTION $NEXT" >> "$GITHUB_STEP_SUMMARY"
+          fi
           POSTED="$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$FAIL_ISSUE/comments?per_page=100" \
             --jq '.[] | select(.user.login == "github-actions[bot]") | .body | split("\n")[1]')"
           if grep -Fxq "$MARKER" <<< "$POSTED"; then exit 0; fi
-          printf '%s\n' "### 연구 실행에 실패했습니다" "$MARKER" "" \
-            "- 진행 상태: $DONE" "- 중단 단계: $STAGE" "- 원인: ${GATE_ERROR:-해당 단계의 실행 기록을 확인하세요.}" \
-            "- 다음 할 일: $NEXT" "" "실행 기록: $RUN_URL/attempts/$GITHUB_RUN_ATTEMPT" > "$RUNNER_TEMP/failure.md"
+          printf '%s\n' "### 연구 실행에 실패했습니다" "$MARKER" "<!-- gate-check:$CODE -->" "" \
+            "- 진행 상태: $DONE" "- 중단 단계: $STAGE" "- 원인: $REASON" \
+            "- 다음 할 일: $ACTION $NEXT" "" "실행 기록: $RUN_URL/attempts/$GITHUB_RUN_ATTEMPT" > "$RUNNER_TEMP/failure.md"
           gh issue comment "$FAIL_ISSUE" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/failure.md"
 
   publish:
@@ -423,9 +487,13 @@ jobs:
           plan = json.loads((base / "plan.json").read_text(encoding="utf-8")) if (base / "plan.json").is_file() else {}
           from harness.core.paper_dive import write_placeholder
           from harness.recommend.probing import select
-          probe = json.loads((base / "probing.json").read_text(encoding="utf-8"))
-          history, _ = select(plan["reference_paper"], probe["answer"]["url"])
-          write_placeholder(base, rec_root=history.parent)
+          from harness.recommend.result_gate import fail
+          try:
+              probe = json.loads((base / "probing.json").read_text(encoding="utf-8"))
+              history, _ = select(plan["reference_paper"], probe["answer"]["url"])
+              write_placeholder(base, rec_root=history.parent)
+          except (ValueError, KeyError, TypeError, FileNotFoundError):
+              fail("PAPER: 공개 논문 근거 확인 실패")
           from harness.core.bundle import scan_for_identifiers
           analysis = json.loads((base / "analysis.json").read_text(encoding="utf-8"))
           from harness.recommend.result_gate import privacy_scan
@@ -450,6 +518,12 @@ jobs:
               "blocking_issues": [c["detail"] for c in checks if not c["passed"]],
           }
           (base / "verification.json").write_text(json.dumps(verif, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          if not verif["passed"]:
+              if id_hits:
+                  fail("PRIVACY: verification.json")
+              if not scope_ok:
+                  fail("SCOPE: verification.json")
+              fail("CHECK: verification.json")
           PY
       - name: STEP 06 오프라인 대시보드(index.html) 묶음 생성
         id: bundle
@@ -532,22 +606,49 @@ jobs:
             PHASE=publication
             DONE="승인 조회, 모델 단계와 결과 검증 완료. 결과 게시 중 중단했습니다."
           fi
+          CODE="${GATE_ERROR%%:*}"
+          if [ -z "$CODE" ]; then
+            case "$STAGE" in
+              *묶음*) CODE=BUNDLE ;;
+              *) if [ "$PUBLISHING" = true ]; then CODE=PUBLICATION; fi ;;
+            esac
+          fi
+          case "$CODE" in
+            SCOPE) REASON='승인 범위 불일치'; ACTION='원 Issue 번호, 승인 조회 이름과 그룹 열을 계획과 대조하세요.' ;;
+            PRIVACY) REASON='식별 정보 의심'; ACTION='관리자가 비공개 환경에서 식별 정보와 자유 문장을 제거하고 공개 검사를 다시 받으세요.' ;;
+            MODEL) REASON='모델 평가 불일치'; ACTION='승인 모델과 가중치, 그룹별 기록 수와 평가 지표 형식을 대조하세요.' ;;
+            SCHEMA) REASON='결과 파일 형식 오류'; ACTION='계획, 집계, 평가와 검증 파일의 필수 항목과 자료형을 확인하세요.' ;;
+            EVIDENCE) REASON='집계 근거 불일치'; ACTION='승인 조회 출처, 누락·중복 그룹과 공개 가능 여부를 확인하세요.' ;;
+            PAPER) REASON='공개 논문 근거 확인 실패'; ACTION='추천 이력의 논문 ID, 링크와 공개 초록을 승인 계획과 대조하세요.' ;;
+            CHECK) REASON='자동 검사 미통과'; ACTION='검증 항목과 차단 사유를 확인하고 실패한 검사를 수정하세요.' ;;
+            BINDING) REASON='승인 입력 또는 결과 버전 불일치'; ACTION='반영된 계획과 설정, 기존 결과 브랜치의 출처와 변경 파일을 대조하세요.' ;;
+            VERSION) REASON='실행 중 main 변경'; ACTION='최신 main에서 승인 조건이 유지되는지 확인하세요. 변경됐다면 먼저 새 계획을 승인받으세요.' ;;
+            CHECKPOINT) REASON='보존 집계 확인 실패'; ACTION='기존 결과 PR과 선행 작업 출력을 확인하세요. 누락되거나 다른 집계는 재사용하지 마세요.' ;;
+            EXISTING) REASON='기존 결과 확인 필요'; ACTION='기존 결과 PR이나 반영된 결과를 확인하고 중복 실행하지 마세요.' ;;
+            ISSUE) REASON='원 Issue 닫힘'; ACTION='종료 사유와 기존 결과 PR을 확인한 뒤 필요할 때만 원 Issue를 다시 여세요.' ;;
+            BUNDLE) REASON='보고서 묶음 검사 중단'; ACTION='산출물 누락과 식별 정보 검사 결과를 확인하세요. 세부 원인은 실행 기록에서 확인하세요.' ;;
+            PUBLICATION) REASON='결과 게시 중단'; ACTION='기존 결과 PR과 브랜치, Actions의 쓰기 및 PR 생성 권한을 확인하세요.' ;;
+            UNKNOWN) REASON='원인 미확인'; ACTION='원 Issue와 실행 기록에서 마지막 완료 단계와 기존 PR을 확인하세요.' ;;
+            *) CODE=UNKNOWN; REASON="원인 미확인"; ACTION="원 Issue와 실행 기록을 확인하세요." ;;
+          esac
           if [ "$RECOVERABLE" = true ]; then
             NEXT="기존 결과 PR이 없고 일시 오류만 해결됐다면 Actions → Re-run failed jobs로 같은 버전의 검증과 게시만 다시 시도하세요. 코드 변경, 보존본 누락 또는 불일치 시에는 원인을 해결한 후 Research run을 새로 실행하세요."
           fi
           case "$GATE_ERROR" in
-            EXISTING:*) NEXT="기존 결과 PR 또는 반영된 결과를 확인하세요. 중복 실행하지 마세요." ;;
-            ISSUE:*) NEXT="결과 PR과 종료 사유를 확인하세요. 연구를 계속하려면 사람이 원 Issue를 다시 열어야 합니다." ;;
-            VERSION:*|BINDING:*|CHECKPOINT:*|PRIVACY:*|SCOPE:*|MODEL:*|CHECK:*|EVIDENCE:*|SCHEMA:*)
+            EXISTING:*|ISSUE:*) NEXT="" ;;
+            VERSION:*|BINDING:*|CHECKPOINT:*|PRIVACY:*|SCOPE:*|MODEL:*|CHECK:*|EVIDENCE:*|SCHEMA:*|PAPER:*)
               NEXT="현재 결과를 그대로 재사용하지 마세요. 승인 범위와 해당 항목을 확인하고 문제를 해결한 후 Research run을 새로 실행하세요." ;;
           esac
           MARKER="<!-- research-run-failure:$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT:$PHASE -->"
+          if [ -n "$GITHUB_STEP_SUMMARY" ]; then
+            printf '%s\n' "### 연구 실행 중단 · $PHASE / $CODE" "$DONE" "$REASON — $ACTION $NEXT" >> "$GITHUB_STEP_SUMMARY"
+          fi
           POSTED="$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$FAIL_ISSUE/comments?per_page=100" \
             --jq '.[] | select(.user.login == "github-actions[bot]") | .body | split("\n")[1]')"
           if grep -Fxq "$MARKER" <<< "$POSTED"; then exit 0; fi
-          printf '%s\n' "### 연구 실행에 실패했습니다" "$MARKER" "" \
-            "- 진행 상태: $DONE" "- 중단 단계: $STAGE" "- 원인: ${GATE_ERROR:-해당 단계의 실행 기록을 확인하세요.}" \
-            "- 다음 할 일: $NEXT" "" "실행 기록: $RUN_URL/attempts/$GITHUB_RUN_ATTEMPT" > "$RUNNER_TEMP/failure.md"
+          printf '%s\n' "### 연구 실행에 실패했습니다" "$MARKER" "<!-- gate-check:$CODE -->" "" \
+            "- 진행 상태: $DONE" "- 중단 단계: $STAGE" "- 원인: $REASON" \
+            "- 다음 할 일: $ACTION $NEXT" "" "실행 기록: $RUN_URL/attempts/$GITHUB_RUN_ATTEMPT" > "$RUNNER_TEMP/failure.md"
           gh issue comment "$FAIL_ISSUE" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/failure.md"
 
   result_review:
