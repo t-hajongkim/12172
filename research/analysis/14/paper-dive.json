@@ -1,0 +1,188 @@
+{
+  "issue_number": 14,
+  "generated_by": "placeholder",
+  "generated_at": "2026-12-17T12:29:12+00:00",
+  "title": "A review of longitudinal radiology report generation: Dataset composition, methods, and performance evaluation.",
+  "authors": [
+    "Zhou",
+    "Li",
+    "Liu",
+    "Liu",
+    "Wang"
+  ],
+  "venue": "Medical image analysis",
+  "year": 2027,
+  "url": "https://pubmed.ncbi.nlm.nih.gov/42743860/",
+  "abstract": "Chest X-ray imaging is a widely used diagnostic tool in modern medicine, and its high utilization creates substantial workloads for radiologists. To alleviate this burden, vision-language models are increasingly applied to automate Chest X-ray radiology report generation (CXR-RRG), aiming for clinically accurate descriptions while reducing manual effort. Conventional approaches, however, typically rely on single image, failing to capture the longitudinal context necessary for producing clinically faithful comparison statements. Recently, growing attention has been directed toward incorporating longitudinal data into CXR-RRG, enabling models to leverage historical studies in ways that mirror radiologists' diagnostic workflows. Nevertheless, existing surveys primarily address single image CXR-RRG and offer limited guidance for longitudinal settings, leaving researchers without a systematic framework for model design. To address this gap, this survey provides the first comprehensive review of longitudinal radiology report generation (LRRG). Specifically, we examine dataset construction strategies, report generation architectures alongside longitudinally tailored designs, and evaluation protocols encompassing both longitudinal-specific measures and widely used benchmarks. We further summarize LRRG methods' performance, alongside analyses of different ablation studies, which collectively highlight the critical role of longitudinal information and architectural design choices in im",
+  "scope": "공개 초록과 승인 요약표 기준 (AI 딥리서치 실행 전)",
+  "summary": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+  "diffs": [
+    {
+      "ok": true,
+      "text": "승인된 요약표와 비교 그룹 열을 보유함"
+    },
+    {
+      "ok": false,
+      "text": "원본 영상 픽셀 또는 전문의 확정 정답 라벨 추가 확인 필요"
+    }
+  ],
+  "requirements": [
+    "비식별 원천 데이터 추가 열 확인",
+    "전문의 검증 라벨 확보",
+    "필요 시 Azure AI Foundry 추론 환경 연결"
+  ],
+  "other_candidates": [
+    {
+      "id": "pubmed:42849298",
+      "title": "Med-REDUCE: Representation transfer and efficiency under resolution constraints.",
+      "venue": "Medical image analysis",
+      "year": 2027,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42849298/",
+      "intro": "Vision foundation models achieve strong transfer performance but are typically evaluated at fixed spatial resolutions, leaving unclear how their representations degrade when input resolution is reduced, a common constraint in mobile clinical applications, telemedicine, and point-of-care devices."
+    },
+    {
+      "id": "pubmed:42715717",
+      "title": "Lesion-aware visio-linguistic context regularization for radiology report generation.",
+      "venue": "Medical image analysis",
+      "year": 2027,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42715717/",
+      "intro": "While Large Language Models (LLMs) have revolutionized image captioning, their direct application to radiology report generation (RRG) faces two key challenges: the semantic dilution of lesion features due to indiscriminate global image encoding, and the stylistic drift resulting from LLMs' lack of strict clinical cons"
+    },
+    {
+      "id": "pubmed:43171026",
+      "title": "ESR Essentials: Characterisation of renal masses-practice recommendations by the European Society of Urogenital Radiology.",
+      "venue": "European radiology",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43171026/",
+      "intro": "The widespread use of cross-sectional abdominal imaging has led to an increase in the detection of incidental renal masses, most of which are small and asymptomatic. The majority of incidentally detected renal lesions are cysts."
+    },
+    {
+      "id": "pubmed:43166331",
+      "title": "From learning to grounding: Waterjet Scale Probe framework for metric reconstruction in monocular endoscopy.",
+      "venue": "Medical image analysis",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43166331/",
+      "intro": "Metric surgical scene reconstruction in monocular endoscopy is essential for anatomical measurement, lesion quantification, and surgical robot navigation, yet monocular vision remains inherently ambiguous in absolute scale."
+    },
+    {
+      "id": "pubmed:43148345",
+      "title": "Clinically admissible counterfactual decoding for hallucination-robust medical vision-language models.",
+      "venue": "Medical image analysis",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43148345/",
+      "intro": "Hallucinations in medical vision-language models can appear as clinically fluent but image-unsupported statements, particularly when weak visual evidence is outweighed by learned textual or co-occurrence priors."
+    },
+    {
+      "id": "pubmed:43137773",
+      "title": "Evaluation of fine-tuned open-weight large language models for report-level risk triage using the maximum TI-RADS category from free-text thyroid ultrasound reports.",
+      "venue": "European radiology",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43137773/",
+      "intro": "To evaluate the feasibility of fine-tuned open-weight large language models (LLMs) for report-level quality assurance using the maximum American College of Radiology Thyroid Imaging Reporting and Data System (TI-RADS) category extracted from free-text thyroid ultrasound reports."
+    },
+    {
+      "id": "pubmed:42680937",
+      "title": "From digital bench to bedside: exaggerated risks, realistic expectations, and genuine challenges of medical AI.",
+      "venue": "European radiology",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42680937/",
+      "intro": "Artificial intelligence (AI) has become an increasingly prominent force in medicine, driven by rapid technical advances and a growing number of clinical applications. As the field matures, it now increasingly moves from experimental development toward a phase of broader implementation."
+    },
+    {
+      "id": "pubmed:42484896",
+      "title": "Reply to the Letter to the Editor: In-context learning in LLM-assisted radiology reporting: opportunities and risks.",
+      "venue": "European radiology",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42484896/",
+      "intro": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요"
+    },
+    {
+      "id": "pubmed:42481821",
+      "title": "Demonstrating the real-world impact of an artificial intelligence tool in radiology: are we focusing our efforts in the proper direction?",
+      "venue": "European radiology",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42481821/",
+      "intro": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요"
+    },
+    {
+      "id": "pubmed:42455349",
+      "title": "Beyond faster reporting: risk-aware implementation of large language models in radiology.",
+      "venue": "European radiology",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42455349/",
+      "intro": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요"
+    },
+    {
+      "id": "pubmed:42448899",
+      "title": "Scientific evidence of commercial artificial intelligence products for pulmonary nodule assessment on CT scans: a systematic review.",
+      "venue": "European radiology",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42448899/",
+      "intro": "This systematic review evaluates the available evidence on the efficacy of commercially available AI-software applications for lung nodule assessment on CT scans."
+    },
+    {
+      "id": "pubmed:43071113",
+      "title": "Proposed quantitative workflow for localization and characterization of parathyroid adenoma using dual-energy 4D CT.",
+      "venue": "European radiology",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43071113/",
+      "intro": "To construct an imaging workflow using 4D DECT for the localization and characterization of parathyroid adenomas. This IRB-approved, HIPAA-compliant retrospective study included patients who underwent DECT of the neck between June 1, 2023, and May 30, 2024, with pathology-confirmed parathyroid adenomas."
+    },
+    {
+      "id": "pubmed:42998164",
+      "title": "Accuracy and reliability of privacy-compliant large language models for MRI protocol selection in radiological workflows.",
+      "venue": "European radiology",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42998164/",
+      "intro": "Accurate MRI protocolling is essential for diagnostic quality and workflow efficiency, yet manual protocol selection is time-consuming and variable. This study evaluated four contemporary open-weight large language models (LLMs) for MRI protocol and optional sequence selection from real-world clinical referrals."
+    },
+    {
+      "id": "pubmed:42995280",
+      "title": "Evolving role of cryoablation and cryoneurolysis for interventional pain management.",
+      "venue": "European radiology",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42995280/",
+      "intro": "Despite advances in pain management, pain remains a major global health challenge in both oncological and non-oncological patients."
+    },
+    {
+      "id": "pubmed:42993301",
+      "title": "CT and MRI in periprocedural transcatheter mitral valve replacement: expert recommendations by the European Society of Cardiovascular Radiology (ESCR) and the North American Society for Cardiovascular Imaging (NASCI).",
+      "venue": "European radiology",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42993301/",
+      "intro": "Transcatheter mitral valve replacement (TMVR) is a minimally invasive treatment option for symptomatic patients with severe mitral valve disease who are at high surgical risk or ineligible for open-heart surgery."
+    },
+    {
+      "id": "pubmed:42977844",
+      "title": "The mismatch between PRISMA and AMSTAR-2: Does adherence to one standard set authors up to fail another?",
+      "venue": "European radiology",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42977844/",
+      "intro": "The Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) 2020 statement and AMSTAR-2 are widely used to support the reporting and methodological appraisal of systematic reviews, respectively. Although conceptually complementary, the frameworks are not fully aligned."
+    },
+    {
+      "id": "pubmed:42975709",
+      "title": "ESR Essentials: MRI of the scrotum-practice recommendations by the European Society of Urogenital Radiology.",
+      "venue": "European radiology",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42975709/",
+      "intro": "While conventional ultrasonography (US) remains the first-line imaging modality for scrotal pathology, multiparametric magnetic resonance imaging (mpMRI) has emerged as a valuable problem-solving tool for indeterminate US findings."
+    },
+    {
+      "id": "pubmed:43082295",
+      "title": "Modular Automation in Radiology: Multiagent BT-RADS Classification.",
+      "venue": "Radiology. Artificial intelligence",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43082295/",
+      "intro": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요"
+    },
+    {
+      "id": "pubmed:42949520",
+      "title": "Automation Bias and Deskilling in Radiology AI: A Confidence-stratified Triage Model for Workflow Integration.",
+      "venue": "Radiology. Artificial intelligence",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42949520/",
+      "intro": "Radiology is adopting artificial intelligence (AI) faster than it is studying what AI does to radiologists' perceptual expertise and interpretive skill. The question has partly shifted from whether these tools perform well on benchmark tasks to what happens to clinical judgment when use of these tools becomes routine."
+    }
+  ]
+}
