@@ -203,6 +203,36 @@ def test_generated_consult_dispatch(study, status):
     assert (run.returncode == 0) == ("run download" in calls) == (status == "success")
 
 
+@pytest.mark.skipif(not shutil.which("bash"), reason="실행 틀은 Bash 사용")
+@pytest.mark.parametrize("mode,count", [("recover", 2), ("404", 13), ("403", 1), ("late", 2)])
+def test_paper_visibility(study, mode, count):
+    scaffold_workflows("research/config.json")
+    jobs = yaml.safe_load(Path(".github/workflows/research-plan.yml").read_bytes())["jobs"]
+    script, = [s["run"] for j in jobs.values() for s in j["steps"] if "paper-only.lock.yml" in s.get("run", "")]
+    stub = """
+    export GITHUB_REPOSITORY=o/r GITHUB_RUN_ID=123 GITHUB_RUN_ATTEMPT=1 RUNNER_TEMP=. GITHUB_ENV=env
+    sleep() { :; }
+    python() { :; }
+    gh() {
+      echo "$*" >> calls
+      case "$*" in
+        *dispatches*) echo 456 ;;
+        *runs/456*)
+          if [[ "$MODE" == recover && $(wc -l < calls) -gt 2 ]]; then echo success; return 0; fi
+          if [[ "$MODE" == late && $(wc -l < calls) -eq 2 ]]; then echo pending; return 0; fi
+          if [[ "$MODE" == 403 ]]; then echo 'gh: error (HTTP 403)' >&2; return 1; fi
+          echo 'gh: error (HTTP 404)' >&2; return 1 ;;
+        "run download 456 "*|*"issues/"*) return 0 ;;
+        *) return 2 ;;
+      esac
+    }
+    """
+    run = subprocess.run([shutil.which("bash"), "-e", "-c", f"MODE={mode}\n" + stub + script], capture_output=True)
+    calls = Path("calls").read_text()
+    assert calls.count("dispatches") == 1 and calls.count("runs/456") == count
+    assert (run.returncode == 0) == ("run download" in calls) == (mode == "recover")
+
+
 def test_held_issue_build_merge_and_recheck(study, monkeypatch):
     from harness.recommend import run_followup
     demo = Path(__file__).parents[2] / "data/demo/data-source.json"

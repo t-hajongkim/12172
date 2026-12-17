@@ -298,16 +298,8 @@ jobs:
             "repos/$GITHUB_REPOSITORY/actions/workflows/paper-only.lock.yml/dispatches" \
             -f ref=main -f "inputs[plan_run]=$GITHUB_RUN_ID" -f "inputs[attempt]=$GITHUB_RUN_ATTEMPT" \
             --jq '.workflow_run_id')"
-          [[ "$ID" =~ ^[1-9][0-9]*$ ]]
-          for _ in {1..96}; do
-            RESULT="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$ID" --jq '.conclusion // "pending"')"
-            case "$RESULT" in
-              success) break ;;
-              pending) sleep 15 ;;
-              *) exit 1 ;;
-            esac
-          done
-          test "$RESULT" = success
+          POLLS=96
+          __WAIT_CHILD__
           gh run download "$ID" -n paper.json -D "$RUNNER_TEMP/answer"
           gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE_NUM" > "$RUNNER_TEMP/paper-issue.json"
           python -m harness.recommend.paper_only validate

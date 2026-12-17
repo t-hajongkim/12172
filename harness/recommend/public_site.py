@@ -28,11 +28,11 @@ def verify_demo(repo: str) -> None:
     subprocess.run(["git", "merge-base", "--is-ancestor", history[0], profile], check=True)
     for sha, branch in ((history[0], r"gate0/demo-[1-9][0-9]*"), (profile, "profile/data-profile")):
         matches = [p for p in api(f"{root}/commits/{sha}/pulls")
-                   if p["merge_commit_sha"] == sha and p["base"]["ref"] == "main"]
+                   if p.get("merge_commit_sha") == sha and p["base"]["ref"] == "main"]
         if len(matches) != 1:
             raise ValueError("데이터 선택과 요약표의 반영 기록이 필요합니다.")
         pr = api(f"{root}/pulls/{matches[0]['number']}")
-        if not (pr["merged"] and pr["merge_commit_sha"] == sha and pr["base"]["ref"] == "main"
+        if not (pr["merged"] and pr.get("merge_commit_sha") == sha and pr["base"]["ref"] == "main"
                 and pr["user"]["login"] == atlas.BOT and pr["merged_by"]["type"] == "User"
                 and pr["head"]["repo"]["full_name"] == repo and re.fullmatch(branch, pr["head"]["ref"])):
             raise ValueError("사람이 반영한 제공 데모와 요약표만 게시할 수 있습니다.")
@@ -124,13 +124,13 @@ def build(repo: str, folder: Path) -> list[int] | None:
         return None
     progress, pulls = atlas.progress(root, repo)
     studies = {s["number"]: s for s in progress}
-    papers = {p["id"]: p for _, _, batch in history for p in batch["candidates"]}
+    papers = atlas.add_readings(progress, history)
     folder.mkdir(exist_ok=False)
     numbers = results(repo, pulls, folder, studies, papers)
     cfg = probing.read(probing.CONFIG)
     schedule = atlas._collect_schedule(cfg)
     model = {"public": True, "repo": url, "updated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
-             "papers": rows, "studies": list(studies.values()), "collection": atlas.collection(root),
+             "papers": rows, "studies": list(studies.values()), "collection": atlas.collection(root, pulls, rows),
              "environment": {"자료": "제공 데모", "분야": atlas.field_name(cfg),
                              "비교 기준": atlas.AXES.get(cfg["comparison"]["column"], "승인된 비교 기준"),
                              "수집 주기 (UTC)": schedule if re.fullmatch(r"[0-9*, /-]+", schedule) else "Actions에서 확인"}}

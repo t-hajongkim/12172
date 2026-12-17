@@ -376,7 +376,8 @@ def verify_merge(base: Path, num: int, *, historical: bool = False) -> None:
                    check=True)
 
     def api(path: str) -> dict | list:
-        return json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/{path}"]))
+        return json.loads(subprocess.check_output(["gh", "api", "-H", "X-GitHub-Api-Version: 2022-11-28",
+                                                   f"repos/{repo}/{path}"]))
 
     prs = [p for p in api(f"commits/{sha}/pulls") if p["merge_commit_sha"] == sha and p["base"]["ref"] == "main"]
     if len(prs) != 1:
@@ -424,6 +425,11 @@ def main() -> None:
         report(request, plan, meta, answer)
         if conflicting_group(request) or answer["feasibility"] not in ("수행 가능", "부분 가능"):
             raise ValueError("승인 분석을 수행할 수 없습니다.")
+        if os.environ.get("GITHUB_OUTPUT"):
+            from harness.recommend.result_gate import approval_digest
+
+            with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+                print(f"approved_inputs={approval_digest(base)}", file=out)
         return
     resume = os.environ.get("RESUME_COMMENT", "")
     if os.environ.get("ACTION") == "retry":
