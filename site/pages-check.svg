@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 510" role="img" aria-labelledby="title desc">
+  <title id="title">Build 마무리: 내 Public 복사본에서 Pages 설정하기</title>
+  <desc id="desc">Settings → Pages → Source에서 GitHub Actions를 선택합니다. Configure는 필요 없습니다. 첫 후보를 게시하면 논문 추천함에 Research Atlas 링크가 표시됩니다.</desc>
+  <style>
+    text{font:20px "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;fill:#21344b}
+    .head{font-size:26px;font-weight:700;fill:white}.tab{font-weight:700;fill:#075985}
+    .ok{font-weight:700;fill:#006451}.stop{font-weight:700;fill:#963c19}.small{font-size:17px}
+  </style>
+  <rect width="1040" height="510" fill="white"/>
+  <path fill="#153451" d="M0 0H1040V66H0Z"/>
+  <text class="head" x="28" y="43">Build 마무리: 내 Public 복사본에서 웹 게시 설정하기</text>
+  <text x="1008" y="42" text-anchor="end" style="fill:white">화면 예시</text>
+  <path fill="#eef5fa" d="M0 66H1040V130H0ZM0 130H255V450H0Z"/>
+  <text x="28" y="107">Code　　 Issues　　 Pull requests　　 Actions</text>
+  <text class="tab" x="829" y="107">1　Settings</text>
+  <path stroke="#075985" stroke-width="4" d="M809 127h165M6 265v50"/>
+  <text x="26" y="174">General</text>
+  <text class="small" x="26" y="215">Code and automation</text>
+  <text x="26" y="250">Actions</text>
+  <path fill="#d9eaf7" d="M8 265H242V315H8Z"/>
+  <text class="tab" x="26" y="298">2　Pages</text>
+  <path fill="none" stroke="#075985" stroke-width="3" d="M168 290h48l-9-9m9 9-9 9"/>
+  <text class="tab" x="282" y="172">3　GitHub Pages</text>
+  <path fill="#e6f6f0" d="M282 193H1010V306H282Z"/>
+  <text class="ok" x="302" y="228">Build and deployment</text>
+  <text x="302" y="271">Source</text>
+  <rect x="395" y="242" width="215" height="41" rx="6" fill="white" stroke="#9cbab6"/>
+  <text x="410" y="270">GitHub Actions</text><path fill="#21344b" d="M580 259h13l-6.5 7Z"/>
+  <text class="ok" x="632" y="271">Configure는 누르지 않습니다.</text>
+  <path fill="#fff2e8" d="M282 321H1010V431H282Z"/>
+  <text class="stop" x="302" y="359">Public 실습은 제공 데모만 사용하세요.</text>
+  <text x="302" y="401">기관 자료는 별도 Private 저장소에서 Pages를 끄고 다룹니다.</text>
+  <path fill="#eef5fa" d="M0 450H1040V510H0Z"/>
+  <text x="28" y="488">첫 후보 반영 → 배포 성공 → Issues의 논문 추천함에서 Research Atlas 열기</text>
+</svg>

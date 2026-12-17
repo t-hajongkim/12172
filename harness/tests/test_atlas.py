@@ -1,0 +1,434 @@
+import json
+import subprocess
+from pathlib import Path
+
+import pytest
+import yaml
+
+from harness.recommend import atlas, run_followup
+from harness.recommend.run_followup import DEMO_BLOB, check_repository
+from harness.recommend.scaffold import scaffold_workflows
+from harness.tests.test_paper_dive import _ai_dive
+
+
+def sample():
+    papers = [{"id": f"pubmed:{i}", "title": f"영상 연구 {i}", "venue": "Journal", "year": 2026,
+               "url": f"https://pubmed.ncbi.nlm.nih.gov/{i}/", "abstract": "공개 초록",
+               "review": {"introduction": "치료 후 변화 연구", "reason": "비교 기준 관련성"}} for i in range(1, 24)]
+    return [(5, "2026-12-16", {"candidates": papers})]
+
+
+def test_real_links_limit_and_no_private_fields():
+    batches = sample()
+    batches[0][2]["candidates"][0].update(abstract="", patient_key="HIDDEN")
+    rows = atlas.candidates(batches, "https://github.com/o/r")
+    assert len(rows) == 20 and not rows[0]["request"] and "HIDDEN" not in json.dumps(rows)
+    assert "candidate_id=pubmed%3A2" in rows[1]["request"] and "focus_question" not in rows[1]["request"]
+    assert rows[1]["date"] == "2026-12-16" and rows[1]["reason"] == "비교 기준 관련성"
+    batches[0][2]["candidates"][1]["title"] = "name@example.org"
+    with pytest.raises(ValueError):
+        atlas.candidates(batches, "https://github.com/o/r")
+
+
+def test_only_confirmed_demo(tmp_path):
+    ref = Path("data/demo/data-source.json")
+    assert atlas.synthetic(ref)
+    assert not atlas.synthetic(tmp_path / "missing")
+    path = tmp_path / "spec.json"
+    spec = json.loads(ref.read_bytes())
+    for patch in ({"type": "csv"}, {"demo": {}}, {"approval": "unknown"}):
+        path.write_text(json.dumps(spec | patch))
+        assert not atlas.synthetic(path)
+
+
+def test_public_demo_requires_exact_source_and_separate_public_deploy(monkeypatch):
+    root = "repos/example/demo"
+    source = root + "/contents/data/data-source.json?ref=main"
+    project = {"private": False, "visibility": "public", "has_pages": False}
+    info = {root: project, source: {"sha": DEMO_BLOB}}
+    assert check_repository(root, info.__getitem__) is False
+    enabled = info | {root: project | {"has_pages": True},
+                      root + "/pages": {"public": True, "build_type": "workflow"}}
+    assert check_repository(root, enabled.__getitem__) is False
+    for site in ({"public": False, "build_type": "workflow"}, {"public": True, "build_type": "legacy"}, {}):
+        with pytest.raises(ValueError):
+            check_repository(root, (enabled | {root + "/pages": site}).__getitem__)
+    monkeypatch.setenv("GITHUB_REPOSITORY", "example/demo")
+    monkeypatch.setattr(run_followup, "api", enabled.__getitem__)
+    monkeypatch.setattr(run_followup.sys, "argv", ["run_followup", "deploy"])
+    with pytest.raises(ValueError, match="Pages"):
+        run_followup.main()
+    for patch in ({"private": None}, {"private": 0}, {"visibility": "internal"},
+                  {"visibility": None}, {"has_pages": None}, {"has_pages": 0}):
+        with pytest.raises(ValueError):
+            check_repository(root, (info | {root: project | patch}).__getitem__)
+    for key in project:
+        with pytest.raises(ValueError):
+            check_repository(root, (info | {root: {k: v for k, v in project.items() if k != key}}).__getitem__)
+    for descriptor in ({}, {"sha": "other"}):
+        with pytest.raises(ValueError):
+            check_repository(root, (info | {source: descriptor}).__getitem__)
+    with pytest.raises(KeyError):
+        check_repository(root, {root: project}.__getitem__)
+
+
+@pytest.mark.parametrize("name", ["recommend-review", "paper-only", "paper-probing", "paper-consult", "result-review"])
+def test_checkout_free_reviews_check_public_source_before_download(name):
+    root = Path(".github/workflows")
+    source = (root / f"{name}.md").read_text(encoding="utf-8").split("---")[1]
+    compiled = yaml.safe_load((root / f"{name}.lock.yml").read_bytes())
+    steps = compiled["jobs"]["agent"]["steps"]
+    download = next(i for i, step in enumerate(steps) if "actions/download-artifact@" in step.get("uses", "")
+                    and "run-id" in step["with"])
+    guard, = [step["run"] for step in steps[:download] if DEMO_BLOB in step.get("run", "")]
+    assert guard == yaml.safe_load(source)["steps"][0]["run"]
+    assert '.private == false and .visibility == "public"' in guard
+    assert '.has_pages | type == "boolean"' in guard and ".has_pages == false" not in guard
+    assert '.build_type == "workflow"' in guard and 'pages' in compiled["jobs"]["agent"]["permissions"]
+    assert "contents/data/data-source.json?ref=main" in guard
+    assert '.head_branch' in guard and '.status' in guard and '.path' in guard
+
+
+def test_private_pages_requires_pinned_demo_and_restricted_site():
+    root = "repos/example/demo"
+    source = root + "/contents/data/data-source.json?ref=main"
+    site = root + "/pages"
+    info = {root: {"private": True, "has_pages": True}, source: {"sha": DEMO_BLOB},
+            site: {"public": False, "build_type": "workflow"}}
+    assert check_repository(root, info.get)
+    assert not check_repository(root, {root: {"private": True, "has_pages": False}}.get)
+    for key, patch in [(root, {"private": False}), (root, {"has_pages": None}),
+                       (source, {"sha": "real"}), (source, {"sha": None}),
+                       (site, {"public": True}), (site, {"public": None}), (site, {"build_type": "legacy"})]:
+        with pytest.raises(ValueError):
+            check_repository(root, (info | {key: info[key] | patch}).get)
+    assert subprocess.check_output(["git", "hash-object", "data/demo/data-source.json"], text=True).strip() == DEMO_BLOB
+
+
+def test_approved_result_only_and_hold():
+    issue = {"number": 8, "state": "open"}
+    bot = {"login": "github-actions[bot]"}
+    pr = {"number": 9, "user": bot, "head": {"ref": "research/result-8-22", "repo": {"full_name": "o/r"}},
+          "base": {"ref": "main"}, "state": "closed", "merged_at": "2026-12-16", "merge_commit_sha": "abc",
+          "merged_by": {"type": "User"}}
+    hold = [{"user": bot, "body": "<!-- research-plan-result:attempt:1 -->\n연구 계획 보류"}]
+    assert atlas.stage(issue, [], hold)[0] == "보류"
+    for reason, state in (("공개 논문 딥리서치와 근거 확인", "딥리서치 실패"), ("PR 생성 권한 없음", "권한 부족")):
+        comment = {"user": bot, "body": f"<!-- research-plan-result:attempt:3 -->\n중단: {reason}"}
+        assert atlas.stage(issue, [], [comment])[0] == state
+        assert atlas.stage(issue, [], [comment | {"user": {"login": "other"}}])[0] == "요청 접수"
+    restart = {"user": bot, "body": "<!-- research-plan-start:1:2 -->\n기존 조건 재개 요청"}
+    assert atlas.stage(issue, [], [*hold, restart])[0] == "사전 조사 중"
+    plan = pr | {"head": {"ref": "research/plan-8-21-1"}}
+    assert atlas.stage(issue, [plan], [{"user": bot, "body": "### 연구 실행에 실패했습니다"}])[0] == "실행 실패"
+    assert atlas.stage(issue, [pr | {"state": "open", "merged_at": None}], hold)[0] == "결과 검토"
+    assert atlas.approved(pr, "o/r", 8)
+    for patch in ({"merged_by": {"type": "Bot"}}, {"merged_at": None}, {"base": {"ref": "dev"}}):
+        assert not atlas.approved(pr | patch, "o/r", 8)
+    assert not atlas.approved(pr, "o/r", 80)
+
+
+@pytest.mark.parametrize("step,status,expected", [
+    ("신규 후보 없음", "success", "신규 후보 없음"),
+    ("공개 논문 수집과 중복 제외", "failure", "검색 실패"),
+    ("PR 생성 권한 없음", "success", "권한 부족"),
+    ("신규 후보 없음", "skipped", "수집 완료"),
+])
+def test_collection_status_from_actual_steps(monkeypatch, step, status, expected):
+    workflow = yaml.safe_load(Path("harness/recommend/research-collect.yml.in").read_bytes())
+    assert step in [s.get("name") for s in workflow["jobs"]["collect"]["steps"]]
+    run = {"id": 51, "conclusion": "failure" if expected in ("검색 실패", "권한 부족") else "success"}
+    monkeypatch.setattr(atlas, "api", lambda path: {"workflow_runs": [run]} if "workflows/" in path
+                        else {"jobs": [{"steps": [{"name": step, "conclusion": status}]}]})
+    info = atlas.collection("repos/example/demo")
+    assert info["run"] == 51 and expected in info["message"]
+
+
+def test_atlas_preserves_daily_history_and_deduplicates_sources():
+    history = sample()
+    extra = dict(history[0][2]["candidates"][0], id="pubmed:99", title="New study",
+                 url="https://pubmed.ncbi.nlm.nih.gov/99/", authors=["Kim"], abstract="")
+    rows = atlas.candidates(history + [(7, "2026-12-17", {"candidates": [extra, extra]})],
+                            "https://github.com/o/r")
+    assert len(rows) == 21 and rows[0]["authors"] == ["Kim"]
+    assert not rows[0]["request"] and rows[0]["intro"] == "공개 초록 없음"
+    assert len({r["id"] for r in rows}) == 21
+
+
+def test_workflow_and_standalone_dashboard(tmp_path):
+    cfg = tmp_path / "config.json"
+    cfg.write_text("{}")
+    scaffold_workflows(cfg, root=tmp_path)
+    wf = yaml.safe_load((tmp_path / ".github/workflows/research-atlas.yml").read_bytes())
+    assert "workflow_run" in wf[True] and set(wf["permissions"].values()) == {"read"}
+    assert "pull_request_target" not in wf[True]
+    assert wf["jobs"]["deploy"]["permissions"] == {
+        "contents": "read", "pull-requests": "read", "pages": "write", "id-token": "write"}
+    assert "restricted" in wf["jobs"]["deploy"]["if"]
+    assert "actions/upload-artifact@" not in str(wf)
+    report = yaml.safe_load((tmp_path / ".github/workflows/research-report.yml").read_bytes())
+    assert "pull_request" in report[True] and "merged" in report["jobs"]["final"]["if"]
+    assert "github.event.repository.private" not in report["jobs"]["final"]["if"]
+    assert {"Candidate CI resume", "Research collect"} <= set(wf[True]["workflow_run"]["workflows"])
+    assert "research/recommended/**" in wf[True]["push"]["paths"]
+    assert "upload-artifact" not in str(report["jobs"]["rebuild"])
+    upload, = [s for s in report["jobs"]["final"]["steps"] if "upload-artifact" in s.get("uses", "")]
+    assert upload["with"]["path"] == "${{ runner.temp }}/final/index.html"
+    assert "deploy-pages" not in str(report) and "upload-pages-artifact" not in str(report)
+    assert "public" in wf["jobs"]["deploy"]["if"]
+    assert wf["jobs"]["notify"]["needs"] == ["snapshot", "deploy"]
+    assert "page_url" in str(wf["jobs"]["notify"])
+    assert wf["jobs"]["snapshot"]["permissions"]["pages"] == "read"
+    run = yaml.safe_load((tmp_path / ".github/workflows/research-run.yml").read_bytes())
+    assert "upload-artifact" not in str(run["jobs"]["run"])
+    assert "result-input-" in str(run["jobs"]["result_review"])
+    model = {"repo": "https://github.com/o/r", "papers": atlas.candidates(sample(), "https://github.com/o/r"),
+             "studies": [], "environment": {"분야": "</script><img src=x>"}, "updated": "2026-12-16"}
+    page = atlas.render(model)
+    assert "</script><img" not in page and "https://cdn." not in page and "fetch(" not in page
+    assert len(atlas.sections(_ai_dive())) == 7
+
+
+def demo_snapshot(tmp_path, monkeypatch, restricted=False):
+    monkeypatch.chdir(tmp_path)
+    root = Path("research/analysis/8")
+    root.mkdir(parents=True)
+    history = sample()
+    paper = history[0][2]["candidates"][0]
+    paper.update(title="연령대별 기록 분포를 어떻게 비교할까?", abstract="합성 예시 초록입니다.", authors=["예시 연구팀"])
+    directory = Path("research/recommended/2026-12-16")
+    directory.mkdir(parents=True)
+    save = atlas.probing.save
+    save(directory / "candidates.json", history[0][2])
+    Path("data").mkdir()
+    Path("data/data-source.json").write_bytes(atlas.DEMO.read_bytes().replace(b"\r\n", b"\n"))
+    save(Path("research/config.json"), {"specialty": "합성 실습", "comparison": {"column": "age"}})
+    labels = ["0-39", "40-79", "80+"]
+    save(root / "plan.json", {"reference_paper": paper["id"], "research_question": "연령대별 기록 수 비교",
+         "comparisons": [{"column": "age", "name": "연령대", "values": labels}],
+         "planned_model": {"name": "none", "runtime": "none", "is_substitute": False},
+         "issue_number": 8, "created_at": "2026-12-16", "record_unit": "영상 한 장",
+         "metrics": ["건수"], "limitations": ["합성 자료로 실제 환자의 분포를 추정할 수 없습니다."],
+         "cannot_conclude": ["분포의 차이는 원인을 설명하지 않습니다."],
+         "cohort_criteria": {"inclusion": ["전체"], "exclusion": []}})
+    save(root / "probing.json", {"answer": {"url": paper["url"]}})
+    save(root / "analysis.json", {"disclosure_status": "publishable", "issue_number": 8, "generated_at": "2026-12-16",
+         "verdict": "applicable", "verdict_reason": "승인 집계 완료", "evidence": [{"claim": "그룹별 건수", "source_ref": "research/queries/approved.sql"}],
+         "model_request": {"required": False, "target_runtime": "none", "conditions": []},
+         "query_results": [{"query_name": "approved", "params": {}, "summary": "그룹별 기록 수",
+                            "rows": [{"comparison_group": k, "n_records": n} for k, n in zip(labels, [27, 52, 21])]}]})
+    save(root / "execution-result.json", {"issue_number": 8, "status": "not_applicable", "runtime": "none",
+         "model": {"name": "none", "version": "0.0.0", "is_substitute": False}, "disclosure_status": "not_run",
+         "conditions": [], "limitations": ["HIDDEN"], "executed_at": "2026-12-16", "delivery": "artifact"})
+    save(root / "verification.json", {"issue_number": 8, "verified_at": "2026-12-16", "target_file": "research/analysis/8/analysis.json",
+         "passed": True, "blocking_issues": [], "checks": [{"id": "v-scope", "category": "scope_compliance", "passed": True, "detail": "확인"}]})
+    summary = ["연령대별 기록 수를 살핍니다.", "입력은 합성 영상 기록입니다.", "기록을 세 그룹으로 나눕니다.",
+               "각 그룹의 기록 수를 셉니다.", "그룹 차이의 원인은 판단하지 않습니다."]
+    dive = _ai_dive() | {"issue_number": 8, "title": paper["title"], "url": paper["url"], "overview5": summary,
+                         "sources": [{"label": "예시 서지", "url": paper["url"]}], "paper_results": "합성 예시로 실제 논문 결과는 없습니다.",
+                         "diffs": [{"ok": False, "text": "현황 설명용 합성 자료입니다."}]}
+    dive["eli5"].update(goal=summary[0], summary5=summary, flow={"input": "합성 기록", "process": ["연령대 구분", "그룹 집계"], "output": "건수"},
+                        steps=[{"title": "연령대 구분", "kid": "나이별로 상자를 나눕니다.", "expert": "지정된 연령 구간으로 분류합니다."},
+                               {"title": "그룹 집계", "kid": "상자마다 몇 개가 있는지 셉니다.", "expert": "구간별 기록 수를 집계합니다."}],
+                        why=[{"alternative": "전체 합계", "comparison": "그룹별 분포를 알 수 없습니다."}],
+                        failures=[{"case": "누락", "reason": "연령이 없으면 분류할 수 없습니다."}])
+    save(root / "paper-dive.json", dive)
+    def run(*args):
+        return subprocess.check_output(["git", *args], text=True).strip()
+    run("init", "-q")
+    run("add", "research", "data")
+    run("-c", "user.name=Test", "-c", "user.email=test@example.org", "commit", "--no-gpg-sign", "-qm", "synthetic")
+    sha = run("rev-parse", "HEAD")
+    bot = {"login": "github-actions[bot]"}
+    pr = {"number": 9, "title": "[연구 결과와 검증] 실습 (#8)", "user": bot, "state": "closed", "base": {"ref": "main"},
+          "head": {"ref": "research/result-8-22", "repo": {"full_name": "example/demo"}, "sha": sha},
+          "merged_at": "2026-12-16", "merged_by": {"type": "User"}, "merge_commit_sha": sha}
+    def pages(path):
+        if "/pulls?" in path:
+            return [[pr]]
+        if "/issues?" in path:
+            return [[{"number": n, "title": "[논문 분석 요청] HIDDEN", "state": "open"} for n in (8, 10)]]
+        if "/issues/10/" in path:
+            return [[{"user": bot, "body": "<!-- research-plan-result:attempt:1 -->\n연구 계획 보류"}]]
+        return [[]]
+    monkeypatch.setattr(atlas, "pages", pages)
+    endpoints = {"repos/example/demo": {"private": True, "has_pages": restricted},
+                 "repos/example/demo/actions/workflows/research-collect.yml/runs?branch=main&per_page=1": {"workflow_runs": []},
+                 "repos/example/demo/pulls/9": pr,
+                 "repos/example/demo/pages": {"public": False, "build_type": "workflow"},
+                 "repos/example/demo/contents/data/data-source.json?ref=main": {"sha": DEMO_BLOB}}
+    monkeypatch.setattr(atlas, "api", endpoints.__getitem__)
+    monkeypatch.setattr(atlas.inbox, "batches", lambda: history)
+    return atlas.snapshot("example/demo")
+
+
+@pytest.mark.parametrize("restricted", [False, True])
+def test_merged_snapshot_end_to_end(tmp_path, monkeypatch, restricted):
+    model = demo_snapshot(tmp_path, monkeypatch, restricted)
+    assert model["restricted"] is restricted
+    assert len(model["papers"]) == 20 and model["studies"][1]["status"] == "보류"
+    result = model["studies"][0]["result"]
+    assert len(result["sections"]) == 7 and sum(r["n_records"] for r in result["counts"]) == 100
+    assert "HIDDEN" not in atlas.render(model)
+    assert "AI 미검토" in result["review"]
+
+
+def test_pages_rejects_mixed_history(tmp_path, monkeypatch):
+    demo_snapshot(tmp_path, monkeypatch, True)
+    source = Path("data/data-source.json")
+    original = source.read_bytes()
+    for contents in (b'{"type":"csv"}', original):
+        source.write_bytes(contents)
+        subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.org",
+                        "commit", "--no-gpg-sign", "-qam", "switch"], check=True)
+    with pytest.raises(ValueError, match="합성 전용"):
+        atlas.snapshot("example/demo")
+
+
+def test_public_pages_needs_both_approval_records(tmp_path, monkeypatch):
+    from harness.recommend import public_site
+
+    demo_snapshot(tmp_path, monkeypatch)
+    source = atlas.git("rev-parse", "HEAD")
+    atlas.probing.PROFILE.parent.mkdir()
+    atlas.probing.save(atlas.probing.PROFILE, {})
+    atlas.git("add", atlas.probing.PROFILE.as_posix())
+    atlas.git("-c", "user.name=Test", "-c", "user.email=test@example.org",
+              "commit", "--no-gpg-sign", "-qm", "profile")
+    profile = atlas.git("rev-parse", "HEAD")
+    repo = "example/demo"
+    root = "repos/" + repo
+    info = {root: {"private": False, "visibility": "public", "has_pages": True, "owner": {"type": "User"}},
+            root + "/pages": {"public": True, "build_type": "workflow"},
+            root + "/contents/data/data-source.json?ref=main": {"sha": DEMO_BLOB}}
+    for i, (sha, branch) in enumerate(((source, "gate0/demo-1"), (profile, "profile/data-profile")), 1):
+        pr = {"number": i, "merged": True, "merge_commit_sha": sha, "base": {"ref": "main"},
+              "head": {"ref": branch, "repo": {"full_name": repo}},
+              "user": {"login": atlas.BOT}, "merged_by": {"type": "User"}}
+        info[f"{root}/commits/{sha}/pulls"] = [pr]
+        info[f"{root}/pulls/{i}"] = pr
+    monkeypatch.setattr(public_site, "api", info.__getitem__)
+    public_site.verify_demo(repo)
+    for i in (1, 2):
+        key = f"{root}/pulls/{i}"
+        monkeypatch.setattr(public_site, "api", (info | {key: info[key] | {"merged": False}}).__getitem__)
+        with pytest.raises(ValueError):
+            public_site.verify_demo(repo)
+
+
+@pytest.mark.parametrize("conclusion,expected", [("skipped", False), ("success", True), ("failure", True)])
+def test_resume_requires_post_merge_step(monkeypatch, conclusion, expected):
+    steps = [{"name": "반영 후 main 검사", "conclusion": conclusion}]
+    monkeypatch.setattr(atlas, "api", lambda path: {"jobs": [{"name": "resume", "steps": steps}]})
+    assert atlas.resumed_merge("example/demo", "12", "1") is expected
+    steps.clear()
+    assert not atlas.resumed_merge("example/demo", "12", "1")
+
+
+def test_only_confirmed_deployment_notifies_once(monkeypatch):
+    from harness.recommend import public_site
+
+    site = "https://example.github.io/demo/"
+    monkeypatch.setattr(public_site, "verify_demo", lambda repo: None)
+    monkeypatch.setattr(public_site, "api", lambda path: {"html_url": site})
+    notices, comments = [], []
+    monkeypatch.setattr(atlas.inbox, "sync", notices.append)
+    monkeypatch.setattr(atlas.inbox, "listing", lambda path: comments)
+    monkeypatch.setattr(atlas.inbox, "write", lambda method, path, **fields: comments.append(fields))
+    with pytest.raises(ValueError):
+        public_site.notify("example/demo", "https://example.github.io/other/", [8])
+    assert not notices and not comments
+    public_site.notify("example/demo", site, [])
+    assert notices == [site] and not comments
+    for _ in range(2):
+        public_site.notify("example/demo", site, [8])
+    assert len(comments) == 1 and f"{site}studies/8/" in comments[0]["body"]
+
+
+def test_first_atlas_requires_merged_candidates(tmp_path, monkeypatch):
+    from harness.recommend import public_site
+
+    monkeypatch.chdir(tmp_path)
+    folder = tmp_path / "web"
+    history = []
+    monkeypatch.setattr(atlas.inbox, "batches", lambda *, verified: history if verified else pytest.fail())
+    assert public_site.build("example/demo", folder) is None and not folder.exists()
+    history.extend(sample())
+    monkeypatch.setattr(public_site, "verify_demo", lambda repo: None)
+    monkeypatch.setattr(atlas, "progress", lambda root, repo: ([], []))
+    monkeypatch.setattr(atlas, "collection", lambda root: {"run": 42, "message": "수집 진행 중"})
+    atlas.probing.CONFIG.parent.mkdir()
+    atlas.probing.save(atlas.probing.CONFIG, {"comparison": {"column": "age"}, "research_question": "HIDDEN"})
+    assert public_site.build("example/demo", folder) == []
+    html = (folder / "index.html").read_text(encoding="utf-8")
+    model = json.loads(html.split('id="data">')[1].split('</script>')[0])
+    assert len(model["papers"]) == 20 and not model["studies"] and "HIDDEN" not in html
+
+
+def test_public_site_rebuilds_only_human_merged_counts(tmp_path, monkeypatch):
+    from harness.recommend import public_site
+
+    demo_snapshot(tmp_path, monkeypatch)
+    repo = "example/demo"
+    pr = atlas.api("repos/example/demo/pulls/9")
+    previous = pr | {"number": 6, "head": pr["head"] | {"ref": "research/result-5-12"}}
+    history = atlas.inbox.batches()
+    monkeypatch.setattr(atlas.inbox, "batches", lambda *, verified: history)
+    monkeypatch.setattr(atlas, "progress", lambda root, repo: ([], [pr, previous]))
+    Path("research/analysis/5").mkdir()
+    atlas.probing.save(Path("research/analysis/5/plan.json"), atlas.probing.read(Path("research/analysis/8/plan.json")))
+    monkeypatch.setattr(public_site, "api", lambda path: pr if path.endswith("/9") else previous)
+    monkeypatch.setattr(public_site, "verify_demo", lambda repo: None)
+    monkeypatch.setattr(atlas.probing, "verify_merge", lambda base, number, *, historical: None)
+    data = atlas.result(8, pr, []) | {"query": "demo_cohort_by_age", "title": "<script>HIDDEN</script>"}
+    monkeypatch.setattr(atlas, "result", lambda number, pr, history: data)
+    folder = tmp_path / "web"
+    assert public_site.build(repo, folder) == [8, 5]
+    assert "HIDDEN" not in (folder / "index.html").read_text(encoding="utf-8")
+    assert {p.relative_to(folder).as_posix() for p in folder.rglob("*.html")} == {
+        "index.html", "studies/5/index.html", "studies/8/index.html"}
+    html = (folder / "studies/8/index.html").read_text(encoding="utf-8")
+    assert "27.0%" in html and "52.0%" in html and "21.0%" in html
+    assert all(s not in html for s in ("HIDDEN", "<script", "AI 미검토", "pubmed", "conditions"))
+    for i, patch in enumerate(({"merged_at": None}, {"merged_by": {"type": "Bot"}}, {"user": {"login": "other"}})):
+        monkeypatch.setattr(public_site, "api", lambda path: pr | patch)
+        with pytest.raises(ValueError):
+            public_site.build(repo, tmp_path / f"invalid{i}")
+    for patch in ({"label": "<img>"}, {"n_records": True}, {"n_records": -1}):
+        with pytest.raises(ValueError):
+            public_site.render(8, data | {"counts": [data["counts"][0] | patch]})
+
+
+@pytest.mark.parametrize("private", [True, False])
+def test_final_file_is_independent_of_portal_and_pages(tmp_path, monkeypatch, private):
+    demo_snapshot(tmp_path, monkeypatch)
+    monkeypatch.setattr(atlas.inbox, "batches", lambda: pytest.fail("추천 목록 조회"))
+    read = atlas.api
+    def api(path):
+        assert "/pages" not in path
+        if not private and path == "repos/example/demo":
+            return {"private": False, "visibility": "public", "has_pages": False}
+        return read(path)
+    monkeypatch.setattr(atlas, "api", api)
+    folder = tmp_path / "final"
+    assert atlas.final_report("example/demo", 9, folder) == 8
+    assert list(folder.iterdir()) == [folder / "index.html"]
+    html = (folder / "index.html").read_text(encoding="utf-8")
+    for text in ("[0] 전체 요약", "[6] 전체 요약", "AI 미검토", "분포의 차이", "전문가 버전", "분석 근거표"):
+        assert text in html
+    for text in ("HIDDEN", "영상 연구 2", "논문 탐색", "연구 진행", "issues/new", "보류 상담", "fetch(", "script src"):
+        assert text not in html
+    payload = json.loads(html.split('id="data">')[1].split('</script>')[0])
+    assert set(payload) == {"studies"} and len(payload["studies"]) == 1
+    study, = payload["studies"]
+    assert set(study) == {"number", "result"} and study["number"] == 8
+    assert [row["n_records"] for row in study["result"]["counts"]] == [27, 52, 21]
+    portal = atlas.render(payload | {"papers": [], "repo": "https://github.com/example/demo"})
+    for tag in ("style", "script"):
+        assert html.split(f"<{tag}>")[1].split(f"</{tag}>")[0] == portal.split(f"<{tag}>")[1].split(f"</{tag}>")[0]
+    assert "default-src 'none'" in html and "script-src 'sha256-" in html
+    for patch in ({"merged_at": None}, {"merged_by": {"type": "Bot"}}, {"user": {"login": "other"}}):
+        monkeypatch.setattr(atlas, "api", lambda path: api(path) | patch if "/pulls/" in path else api(path))
+        with pytest.raises(ValueError):
+            atlas.final_report("example/demo", 9, tmp_path / "reject")
+        assert not (tmp_path / "reject").exists()
