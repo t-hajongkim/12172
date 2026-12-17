@@ -1,0 +1,22 @@
+{
+  "issue_number": 14,
+  "verified_at": "2026-12-17T12:29:12+00:00",
+  "target_file": "research/analysis/14/analysis.json",
+  "verifier": "자동 코드 검사 (AI 독립 검토 미수행)",
+  "passed": true,
+  "checks": [
+    {
+      "id": "v-scope",
+      "category": "scope_compliance",
+      "passed": true,
+      "detail": "승인 계획의 이슈 번호와 승인 쿼리(demo_cohort_by_view) 실행 일치"
+    },
+    {
+      "id": "v-privacy",
+      "category": "privacy_suppression",
+      "passed": true,
+      "detail": "주민번호와 전화, 이메일 패턴 없음"
+    }
+  ],
+  "blocking_issues": []
+}

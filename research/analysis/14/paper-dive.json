@@ -1,0 +1,313 @@
+{
+  "issue_number": 14,
+  "generated_by": "ai-deep-dive",
+  "generated_at": "2026-12-17T12:32:51+00:00",
+  "title": "A review of longitudinal radiology report generation: Dataset composition, methods, and performance evaluation.",
+  "authors": [
+    "Zhou",
+    "Li",
+    "Liu",
+    "Liu",
+    "Wang"
+  ],
+  "venue": "Medical image analysis",
+  "year": 2027,
+  "url": "https://pubmed.ncbi.nlm.nih.gov/42743860/",
+  "abstract": "Chest X-ray imaging is a widely used diagnostic tool in modern medicine, and its high utilization creates substantial workloads for radiologists. To alleviate this burden, vision-language models are increasingly applied to automate Chest X-ray radiology report generation (CXR-RRG), aiming for clinically accurate descriptions while reducing manual effort. Conventional approaches, however, typically rely on single image, failing to capture the longitudinal context necessary for producing clinically faithful comparison statements. Recently, growing attention has been directed toward incorporating longitudinal data into CXR-RRG, enabling models to leverage historical studies in ways that mirror radiologists' diagnostic workflows. Nevertheless, existing surveys primarily address single image CXR-RRG and offer limited guidance for longitudinal settings, leaving researchers without a systematic framework for model design. To address this gap, this survey provides the first comprehensive review of longitudinal radiology report generation (LRRG). Specifically, we examine dataset construction strategies, report generation architectures alongside longitudinally tailored designs, and evaluation protocols encompassing both longitudinal-specific measures and widely used benchmarks. We further summarize LRRG methods' performance, alongside analyses of different ablation studies, which collectively highlight the critical role of longitudinal information and architectural design choices in im",
+  "scope": "초록 기반 제한 분석",
+  "summary": "종단 흉부 X선 보고서 생성 연구를 정리한 리뷰로, 이전 검사를 활용하는 모델 설계의 배경을 파악하는 데 도움이 됩니다. 다만 초록만 읽었고 본 연구의 ZeroR 기준선 집계와 직접 비교할 수 있는 성능 수치는 없습니다.",
+  "diffs": [
+    {
+      "ok": false,
+      "text": "논문은 종단(이전·현재) 영상 보고서 생성 리뷰이고, 우리 연구는 AP 88건, PA 184건의 촬영 방향별 ZeroR 기준선 집계라 과제가 다릅니다."
+    },
+    {
+      "ok": false,
+      "text": "논문 성능과 우리 집계 빈도 또는 대체 모델 점수는 직접 비교할 수 없습니다."
+    }
+  ],
+  "requirements": [
+    "환자별 이전·현재 영상 쌍과 시점 정보(비식별)",
+    "전문의 검증 판독문 라벨",
+    "논문 본문과 개별 방법의 성능 표 확인",
+    "시각-언어 모델 추론 환경과 승인"
+  ],
+  "other_candidates": [
+    {
+      "id": "pubmed:42849298",
+      "title": "Med-REDUCE: Representation transfer and efficiency under resolution constraints.",
+      "venue": "Medical image analysis",
+      "year": 2027,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42849298/",
+      "intro": "Vision foundation models achieve strong transfer performance but are typically evaluated at fixed spatial resolutions, leaving unclear how their representations degrade when input resolution is reduced, a common constraint in mobile clinical applications, telemedicine, and point-of-care devices."
+    },
+    {
+      "id": "pubmed:42715717",
+      "title": "Lesion-aware visio-linguistic context regularization for radiology report generation.",
+      "venue": "Medical image analysis",
+      "year": 2027,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42715717/",
+      "intro": "While Large Language Models (LLMs) have revolutionized image captioning, their direct application to radiology report generation (RRG) faces two key challenges: the semantic dilution of lesion features due to indiscriminate global image encoding, and the stylistic drift resulting from LLMs' lack of strict clinical cons"
+    },
+    {
+      "id": "pubmed:43171026",
+      "title": "ESR Essentials: Characterisation of renal masses-practice recommendations by the European Society of Urogenital Radiology.",
+      "venue": "European radiology",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43171026/",
+      "intro": "The widespread use of cross-sectional abdominal imaging has led to an increase in the detection of incidental renal masses, most of which are small and asymptomatic. The majority of incidentally detected renal lesions are cysts."
+    },
+    {
+      "id": "pubmed:43166331",
+      "title": "From learning to grounding: Waterjet Scale Probe framework for metric reconstruction in monocular endoscopy.",
+      "venue": "Medical image analysis",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43166331/",
+      "intro": "Metric surgical scene reconstruction in monocular endoscopy is essential for anatomical measurement, lesion quantification, and surgical robot navigation, yet monocular vision remains inherently ambiguous in absolute scale."
+    },
+    {
+      "id": "pubmed:43148345",
+      "title": "Clinically admissible counterfactual decoding for hallucination-robust medical vision-language models.",
+      "venue": "Medical image analysis",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43148345/",
+      "intro": "Hallucinations in medical vision-language models can appear as clinically fluent but image-unsupported statements, particularly when weak visual evidence is outweighed by learned textual or co-occurrence priors."
+    },
+    {
+      "id": "pubmed:43137773",
+      "title": "Evaluation of fine-tuned open-weight large language models for report-level risk triage using the maximum TI-RADS category from free-text thyroid ultrasound reports.",
+      "venue": "European radiology",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43137773/",
+      "intro": "To evaluate the feasibility of fine-tuned open-weight large language models (LLMs) for report-level quality assurance using the maximum American College of Radiology Thyroid Imaging Reporting and Data System (TI-RADS) category extracted from free-text thyroid ultrasound reports."
+    },
+    {
+      "id": "pubmed:42680937",
+      "title": "From digital bench to bedside: exaggerated risks, realistic expectations, and genuine challenges of medical AI.",
+      "venue": "European radiology",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42680937/",
+      "intro": "Artificial intelligence (AI) has become an increasingly prominent force in medicine, driven by rapid technical advances and a growing number of clinical applications. As the field matures, it now increasingly moves from experimental development toward a phase of broader implementation."
+    },
+    {
+      "id": "pubmed:42484896",
+      "title": "Reply to the Letter to the Editor: In-context learning in LLM-assisted radiology reporting: opportunities and risks.",
+      "venue": "European radiology",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42484896/",
+      "intro": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요"
+    },
+    {
+      "id": "pubmed:42481821",
+      "title": "Demonstrating the real-world impact of an artificial intelligence tool in radiology: are we focusing our efforts in the proper direction?",
+      "venue": "European radiology",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42481821/",
+      "intro": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요"
+    },
+    {
+      "id": "pubmed:42455349",
+      "title": "Beyond faster reporting: risk-aware implementation of large language models in radiology.",
+      "venue": "European radiology",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42455349/",
+      "intro": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요"
+    },
+    {
+      "id": "pubmed:42448899",
+      "title": "Scientific evidence of commercial artificial intelligence products for pulmonary nodule assessment on CT scans: a systematic review.",
+      "venue": "European radiology",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42448899/",
+      "intro": "This systematic review evaluates the available evidence on the efficacy of commercially available AI-software applications for lung nodule assessment on CT scans."
+    },
+    {
+      "id": "pubmed:43071113",
+      "title": "Proposed quantitative workflow for localization and characterization of parathyroid adenoma using dual-energy 4D CT.",
+      "venue": "European radiology",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43071113/",
+      "intro": "To construct an imaging workflow using 4D DECT for the localization and characterization of parathyroid adenomas. This IRB-approved, HIPAA-compliant retrospective study included patients who underwent DECT of the neck between June 1, 2023, and May 30, 2024, with pathology-confirmed parathyroid adenomas."
+    },
+    {
+      "id": "pubmed:42998164",
+      "title": "Accuracy and reliability of privacy-compliant large language models for MRI protocol selection in radiological workflows.",
+      "venue": "European radiology",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42998164/",
+      "intro": "Accurate MRI protocolling is essential for diagnostic quality and workflow efficiency, yet manual protocol selection is time-consuming and variable. This study evaluated four contemporary open-weight large language models (LLMs) for MRI protocol and optional sequence selection from real-world clinical referrals."
+    },
+    {
+      "id": "pubmed:42995280",
+      "title": "Evolving role of cryoablation and cryoneurolysis for interventional pain management.",
+      "venue": "European radiology",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42995280/",
+      "intro": "Despite advances in pain management, pain remains a major global health challenge in both oncological and non-oncological patients."
+    },
+    {
+      "id": "pubmed:42993301",
+      "title": "CT and MRI in periprocedural transcatheter mitral valve replacement: expert recommendations by the European Society of Cardiovascular Radiology (ESCR) and the North American Society for Cardiovascular Imaging (NASCI).",
+      "venue": "European radiology",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42993301/",
+      "intro": "Transcatheter mitral valve replacement (TMVR) is a minimally invasive treatment option for symptomatic patients with severe mitral valve disease who are at high surgical risk or ineligible for open-heart surgery."
+    },
+    {
+      "id": "pubmed:42977844",
+      "title": "The mismatch between PRISMA and AMSTAR-2: Does adherence to one standard set authors up to fail another?",
+      "venue": "European radiology",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42977844/",
+      "intro": "The Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) 2020 statement and AMSTAR-2 are widely used to support the reporting and methodological appraisal of systematic reviews, respectively. Although conceptually complementary, the frameworks are not fully aligned."
+    },
+    {
+      "id": "pubmed:42975709",
+      "title": "ESR Essentials: MRI of the scrotum-practice recommendations by the European Society of Urogenital Radiology.",
+      "venue": "European radiology",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42975709/",
+      "intro": "While conventional ultrasonography (US) remains the first-line imaging modality for scrotal pathology, multiparametric magnetic resonance imaging (mpMRI) has emerged as a valuable problem-solving tool for indeterminate US findings."
+    },
+    {
+      "id": "pubmed:43082295",
+      "title": "Modular Automation in Radiology: Multiagent BT-RADS Classification.",
+      "venue": "Radiology. Artificial intelligence",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43082295/",
+      "intro": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요"
+    },
+    {
+      "id": "pubmed:42949520",
+      "title": "Automation Bias and Deskilling in Radiology AI: A Confidence-stratified Triage Model for Workflow Integration.",
+      "venue": "Radiology. Artificial intelligence",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42949520/",
+      "intro": "Radiology is adopting artificial intelligence (AI) faster than it is studying what AI does to radiologists' perceptual expertise and interpretive skill. The question has partly shifted from whether these tools perform well on benchmark tasks to what happens to clinical judgment when use of these tools becomes routine."
+    }
+  ],
+  "overview5": [
+    "이 논문은 종단 방사선 보고서 생성(LRRG)을 다룬 첫 포괄적 리뷰라고 주장합니다.",
+    "기존 방법은 단일 영상에 의존해 비교 문장을 충실히 만들기 어렵다고 지적합니다.",
+    "데이터셋 구축, 생성 구조, 평가 프로토콜을 체계적으로 검토합니다.",
+    "방법별 성능과 소거 분석을 요약해 종단 정보의 역할을 강조합니다.",
+    "초록이 중간에서 끊겨 구체적 결론과 수치는 확인하지 못했습니다."
+  ],
+  "eli5": {
+    "goal": "흉부 X선 판독문 자동 생성에서 과거 검사와의 비교 서술을 제대로 만들기 위해 종단 정보를 활용하는 연구를 정리합니다. 기존 리뷰가 단일 영상 중심이라 종단 설정의 설계 지침이 부족했다는 점이 출발점입니다.",
+    "flow": {
+      "input": "현재 흉부 X선과 이전 검사 영상, 판독문(리뷰 대상 연구들의 입력)",
+      "process": [
+        "데이터셋 구축",
+        "생성 구조 설계",
+        "평가 방식",
+        "성능과 소거 분석"
+      ],
+      "output": "종단 방법의 분류 체계, 성능 요약과 설계 시사점"
+    },
+    "steps": [
+      {
+        "title": "데이터셋 구축",
+        "kid": "이전 검사와 현재 검사를 한 짝으로 묶어 두는 앨범 정리와 같습니다. 어떤 사진끼리 짝을 지을지 정해야 비교할 수 있습니다.",
+        "expert": "초록은 종단 보고서 생성 연구의 데이터셋 구축 전략을 검토한다고만 밝힙니다. 구체적인 데이터셋 이름, 규모, 짝짓기 기준은 초록에 없어 확인하지 못했습니다."
+      },
+      {
+        "title": "생성 구조 설계",
+        "kid": "옛날 사진과 지금 사진을 함께 보고 무엇이 달라졌는지 말로 적어 주는 도우미를 만드는 일입니다.",
+        "expert": "시각-언어 모델 기반 보고서 생성 구조와 종단 정보를 쓰기 위한 맞춤 설계를 정리한다고 서술합니다. 세부 모듈, 손실 함수, 변수 정의는 초록에 없어 확인하지 못했습니다."
+      },
+      {
+        "title": "평가 방식",
+        "kid": "도우미가 쓴 글이 정답 글과 얼마나 비슷한지, 변화 설명을 제대로 했는지 점수를 매기는 시험입니다.",
+        "expert": "종단 특화 측정치와 널리 쓰이는 벤치마크 지표를 함께 다루는 평가 프로토콜을 검토합니다. 개별 지표 이름과 수식은 확인하지 못했습니다."
+      },
+      {
+        "title": "성능과 소거 분석",
+        "kid": "어떤 부품을 빼면 성적이 얼마나 떨어지는지 살펴 중요한 부품을 찾는 일입니다.",
+        "expert": "방법들의 성능을 요약하고 소거 연구를 분석해 종단 정보와 구조 선택의 중요성을 강조한다고 합니다. 초록이 중간에서 끊겨 결론 문장과 수치는 확인하지 못했습니다."
+      }
+    ],
+    "why": [
+      {
+        "alternative": "단일 영상 기반 보고서 생성",
+        "comparison": "초록은 단일 영상 방식이 비교 문장에 필요한 종단 맥락을 잡지 못한다고 설명합니다. 정량 비교 수치는 확인하지 못했습니다."
+      },
+      {
+        "alternative": "기존의 단일 영상 중심 리뷰",
+        "comparison": "초록은 기존 리뷰가 종단 설정에 대한 안내가 제한적이어서 체계적 설계 틀이 없었다고 주장합니다."
+      }
+    ],
+    "failures": [
+      {
+        "case": "초록만으로는 개별 방법의 실패 사례를 확인할 수 없음",
+        "reason": "제공된 근거가 초록 일부이며 중간에서 끊겨 있어 한계 분석과 실패 사례는 확인하지 못했습니다."
+      }
+    ],
+    "summary5": [
+      "종단 정보를 쓰면 비교 문장을 임상적으로 더 충실하게 만들 수 있다는 것이 리뷰의 출발 가정입니다.",
+      "리뷰는 데이터셋, 구조, 평가를 한 틀로 정리한다고 밝힙니다.",
+      "소거 분석이 종단 정보와 구조 선택의 중요성을 보여 준다고 주장하나 세부 근거는 확인하지 못했습니다.",
+      "리뷰 논문이므로 보고된 성능은 원 연구들의 결과이며 조건이 서로 다를 수 있어 직접 비교에 주의가 필요합니다.",
+      "본문 확인과 독립적 재현으로 주장을 검증하는 후속 작업이 필요합니다."
+    ]
+  },
+  "paper_results": "제공된 근거는 초록뿐이며 중간에서 끊겨 있습니다. 논문은 LRRG 방법들의 성능을 요약하고 소거 연구를 분석했으며, 종단 정보와 구조 설계가 중요하다고 강조한다고 밝힙니다. 표본, 지표별 수치, 불확실성, 약한 결과는 확인하지 못했습니다.",
+  "critique": {
+    "background": "기존 방식은 단일 영상에 의존해 종단 맥락이 필요한 비교 문장을 충실히 만들지 못하며, 기존 리뷰도 종단 설정을 충분히 다루지 않았다고 초록은 설명합니다.",
+    "observation": "방사선과 의사는 과거 검사를 참조해 판독한다는 점에서 모델도 이력을 활용해야 한다는 관찰이 바탕에 있습니다.",
+    "contribution": "종단 보고서 생성의 데이터셋, 구조, 평가를 처음으로 포괄 정리했다고 주장합니다.",
+    "example": "가정 사례입니다. 현재 영상만 입력하면 단순 소견 서술에 그치지만, 이전 영상을 함께 넣으면 변화나 안정 여부를 서술할 수 있다는 방향입니다. 실제 관찰 사례는 초록에서 확인하지 못했습니다.",
+    "interpretation": "AI 해석입니다. 초록만으로는 종단 정보의 이득 크기를 판단할 수 없고, 리뷰의 분류와 성능 요약이 얼마나 공정한지는 본문 확인이 필요합니다.",
+    "risk": "리뷰어 관점의 위험으로, 원 연구들의 데이터셋·지표·분할이 달라 성능 비교가 혼란변수를 포함할 수 있고, 출판 편향과 선택 편향이 있을 수 있습니다. 이는 실제 심사 의견이 아닙니다.",
+    "experiment": "동일 데이터와 분할에서 단일 영상 모델과 종단 모델을 같은 지표로 비교하고, 이전 영상을 제거하거나 섞는 소거 실험을 수행합니다. 종단 지표에서 일관된 개선이 있을 때 종단 정보의 효과로 판단합니다.",
+    "assessment": "주제의 필요성은 초록에서 설득력이 있으나 본문을 읽지 못해 방법과 결과의 타당성은 평가할 수 없습니다. 제한적 평가입니다.",
+    "references": [
+      {
+        "unit": "Abstract",
+        "quote": "typically rely on single image, failing to capture the longitudinal context necessary for producing clinically faithful comparison statements",
+        "parts": [
+          1,
+          2
+        ]
+      },
+      {
+        "unit": "Abstract",
+        "quote": "existing surveys primarily address single image CXR-RRG and offer limited guidance for longitudinal settings",
+        "parts": [
+          1
+        ]
+      },
+      {
+        "unit": "Abstract",
+        "quote": "this survey provides the first comprehensive review of longitudinal radiology report generation (LRRG)",
+        "parts": [
+          1,
+          3
+        ]
+      },
+      {
+        "unit": "Abstract",
+        "quote": "we examine dataset construction strategies, report generation architectures alongside longitudinally tailored designs, and evaluation protocols",
+        "parts": [
+          3,
+          4
+        ]
+      },
+      {
+        "unit": "Abstract",
+        "quote": "We further summarize LRRG methods' performance, alongside analyses of different ablation studies",
+        "parts": [
+          5
+        ]
+      }
+    ],
+    "comparisons": [],
+    "unavailable": "초록에 논문 성능 수치가 없어 비교 행을 만들 수 없습니다."
+  },
+  "sources": [
+    {
+      "label": "A review of longitudinal radiology report generation: Dataset composition, methods, and performance evaluation.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42743860/"
+    }
+  ]
+}
