@@ -156,7 +156,10 @@ def api(path: str, *, token: str = "", payload: dict | None = None) -> dict:
     env.pop("RUN_AGENT_TOKEN", None)
     if token:
         env["GH_TOKEN"] = token
-    args = ["gh", "api", "-H", "X-GitHub-Api-Version: 2026-03-10", path]
+    # 2026-03-10의 PR 응답에는 승인 이력 대조에 필요한 merge_commit_sha가 없다.
+    pull = re.fullmatch(r"repos/[^/]+/[^/]+/(?:commits/[^/]+/pulls|pulls/[0-9]+)", path)
+    version = "2022-11-28" if pull else "2026-03-10"
+    args = ["gh", "api", "-H", f"X-GitHub-Api-Version: {version}", path]
     if payload is not None:
         args.extend(["--method", "POST", "--input", "-"])
     return json.loads(subprocess.check_output(args, env=env, input=json.dumps(payload).encode() if payload else None))

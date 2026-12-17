@@ -6,20 +6,28 @@ import re
 import subprocess
 import sys
 import time
+from typing import Literal
 
 
 def api(endpoint: str, *args: str) -> dict | list:
     path = f"repos/{os.environ['GITHUB_REPOSITORY']}/{endpoint}"
+    version = "2022-11-28" if endpoint.startswith("pulls/") else "2026-03-10"
     return json.loads(subprocess.check_output(
-        ["gh", "api", path, "-H", "X-GitHub-Api-Version: 2026-03-10", *args], timeout=30))
+        ["gh", "api", path, "-H", f"X-GitHub-Api-Version: {version}", *args], timeout=30))
 
 
-def check_head(number: str, branch: str, sha: str) -> dict:
+def check_head(number: str, branch: str, sha: str) -> dict | None:
+    """동일 후보가 이미 main에 병합된 경우에만 None을 반환한다."""
     pr = api(f"pulls/{number}")
-    if (pr["state"] != "open" or pr["base"]["ref"] != "main"
+    if (pr["number"] != int(number) or pr["base"]["ref"] != "main"
             or pr["draft"] or pr["user"]["login"] != "github-actions[bot]"
             or pr["head"]["repo"]["full_name"] != os.environ["GITHUB_REPOSITORY"]
             or pr["head"]["ref"] != branch or pr["head"]["sha"] != sha):
+        raise RuntimeError("후보 PR 상태 또는 커밋 변경")
+    if pr["state"] == "closed" and pr.get("merged") is True and pr.get("merged_at") and re.fullmatch(
+            "[a-f0-9]{40}", pr.get("merge_commit_sha") or ""):
+        return None
+    if pr["state"] != "open" or pr.get("merged") or pr.get("merged_at"):
         raise RuntimeError("후보 PR 상태 또는 커밋 변경")
     return pr
 
@@ -51,8 +59,9 @@ def lookup(event: str, sha: str) -> dict | None:
     return runs[0] if runs else None
 
 
-def check(number: str, branch: str, sha: str) -> tuple[int, int] | None:
-    check_head(number, branch, sha)
+def check(number: str, branch: str, sha: str) -> tuple[int, int] | Literal["merged"] | None:
+    if check_head(number, branch, sha) is None:
+        return "merged"
     # 기본 토큰으로 만든 PR은 pull_request 이벤트가 발생하지 않을 수도 있다.
     dispatch = api("actions/workflows/ci.yml/dispatches", "-X", "POST", "-f", f"ref={branch}")
     run_id = dispatch.get("workflow_run_id")
@@ -62,7 +71,8 @@ def check(number: str, branch: str, sha: str) -> tuple[int, int] | None:
     seen = None
     ready = False
     for _ in range(60):
-        check_head(number, branch, sha)
+        if check_head(number, branch, sha) is None:
+            return "merged"
         run = api(f"actions/runs/{run_id}")
         if run["id"] != run_id:
             raise RuntimeError("후보 CI 실행 번호 불일치")
@@ -76,12 +86,14 @@ def check(number: str, branch: str, sha: str) -> tuple[int, int] | None:
                 raise RuntimeError("PR 검사 목록 누락")
             if pull and (pull["conclusion"] == "action_required" or pull["status"] == "action_required"):
                 validate_run(pull, "pull_request", branch, sha)
-                check_head(number, branch, sha)
+                if check_head(number, branch, sha) is None:
+                    return "merged"
                 return run_id, pull["id"]
             # 늦게 등록된 PR 검사도 병합 직전에 다시 확인한다.
             success = not pull or passed(pull, "pull_request", branch, sha)
             if ready and success and current == seen:
-                check_head(number, branch, sha)
+                if check_head(number, branch, sha) is None:
+                    return "merged"
                 return
             seen, ready = current, success
         else:
@@ -138,6 +150,8 @@ def resume(event: dict) -> tuple[int, str] | None:
         if i and collection_run(collection, attempt)["head_sha"] != base:
             raise RuntimeError("수집 실행 변경")
         pr = check_head(number, branch, sha)
+        if pr is None:
+            return None
         if pr["base"]["sha"] != base or pr["commits"] != 1:
             raise RuntimeError("수집 기준 또는 후보 커밋 변경")
         files = api(f"pulls/{number}/files")
@@ -154,7 +168,10 @@ def resume(event: dict) -> tuple[int, str] | None:
                     or (kind == "pull_request" and run["run_attempt"] != event["run_attempt"])
                     or not passed(run, kind, branch, sha)):
                 raise RuntimeError(f"{kind} 최신 검사 성공 미확인")
-    if check_head(number, branch, sha)["base"]["sha"] != base:
+    pr = check_head(number, branch, sha)
+    if pr is None:
+        return None
+    if pr["base"]["sha"] != base:
         raise RuntimeError("수집 기준 변경")
     return int(number), base if source["event"] == "push" else ""
 
@@ -168,5 +185,7 @@ if __name__ == "__main__":
                 print(f"number={target[0]}\nbuild_sha={target[1]}", file=output)
     else:
         waiting = check(*sys.argv[1:])
-        if waiting:
+        if waiting == "merged":
+            Path(os.environ["RUNNER_TEMP"], "candidate-merged").touch()
+        elif waiting:
             Path(os.environ["RUNNER_TEMP"], "approval").write_text(f"{waiting[0]}-{waiting[1]}", encoding="ascii")

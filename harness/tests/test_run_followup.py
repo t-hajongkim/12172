@@ -8,6 +8,17 @@ from harness.recommend import paper_only, probing, run_followup
 from harness.tests.test_paper_dive import _ai_dive, critique
 
 
+@pytest.mark.parametrize("path", ["commits/abc/pulls", "pulls/3", "actions/runs/1"])
+def test_merge_sha_api_version(monkeypatch, path):
+    def read(args, **kwargs):
+        version = "2026-03-10" if path.startswith("actions/") else "2022-11-28"
+        assert f"X-GitHub-Api-Version: {version}" in args
+        return b"{}"
+
+    monkeypatch.setattr(run_followup.subprocess, "check_output", read)
+    run_followup.api(f"repos/o/r/{path}")
+
+
 def test_explicit_scope_commands_only():
     assert run_followup.resume_axis("@copilot 그러면 기존에 승인한 성별 기준으로 진행해줘") == "sex"
     for text in ("그냥 진행", "그럼 어떤 분석이 가능해?", "기존에 승인한 성별 기준으로 진행해줘?", "기존 승인 범위로 진행하지 마",

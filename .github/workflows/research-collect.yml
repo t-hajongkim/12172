@@ -143,6 +143,10 @@ jobs:
             gh pr comment "$PR_URL" --body "$STATUS — 자동 반영 보류: [최신 검사]($PR_URL/checks)에서 실패, 취소 또는 변경 내역을 확인하세요. [실행 기록]($RUN_URL)"
             exit 1
           fi
+          if [ -f "$RUNNER_TEMP/candidate-merged" ]; then
+            echo "STATE=동일한 후보 커밋이 main에 이미 반영되어 자동 병합을 생략했습니다." >> "$GITHUB_ENV"
+            exit 0
+          fi
           if [ -s "$RUNNER_TEMP/approval" ]; then
             IDS="$(cat "$RUNNER_TEMP/approval")"
             [[ "$IDS" =~ ^[0-9]+-[0-9]+$ ]]
