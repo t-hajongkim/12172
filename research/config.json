@@ -1,0 +1,24 @@
+{
+  "specialty": "영상의학과",
+  "preset": "radiology",
+  "research_question": "AP와 PA 흉부 X선 영상에서 ZeroR 기준선의 예측 오류가 어떻게 다른가요?",
+  "extra_keywords": [],
+  "extra_venues": [],
+  "extra_conferences": [],
+  "collect_schedule": "0 0 * * *",
+  "comparison_preset": "view",
+  "fixed_model": {
+    "target": "github-actions-cpu",
+    "name": "demo-cpu-majority-baseline"
+  },
+  "comparison": {
+    "name": "촬영 방향",
+    "column": "view_position",
+    "values": [
+      "AP",
+      "PA"
+    ]
+  },
+  "query_name": "demo_cohort_by_view",
+  "record_unit": "흉부 X선 영상 1장"
+}
