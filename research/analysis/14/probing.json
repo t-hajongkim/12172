@@ -1,0 +1,159 @@
+{
+  "basis": {
+    "issue_hash": "581b8923c22f8b804c3dd5c78584743e9730eaf6a1f16e38882bdada7e924d51",
+    "history": "research/recommended/2026-12-17/candidates.json",
+    "question": "미입력",
+    "query": "demo_cohort_by_view",
+    "focus": "전체 비교",
+    "extra": "없음",
+    "inputs": {
+      "research/config.json": "b5f7c57be5964e6ff2ead1bd3bd0310e959999e664c6366fdba3d74fcc207a1f",
+      "research/analysis/_profile/data-profile.json": "81f8db1bae074e075e598921561236814b99ba60808c61a07a9b64d5c1f3573d",
+      "research/queries/demo_cohort_by_view.sql": "98f9819573ee9073e50810aef98e72542a96ba85efd17723508d1e0c65edc46b",
+      "research/scripts/prepare_model_input.sh": "48c6033f8cebba0dc0ad12165e054759fc67893da7b44e5289924176f103f825"
+    },
+    "request_hash": "6ff1194bfe18764ef75f8077828f447f45069f5e3c0debb1657771191e749315"
+  },
+  "answer": {
+    "id": "pubmed:42743860",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42743860/",
+    "column": "view_position",
+    "evidence": "this survey provides the first comprehensive review of longitudinal radiology report generation (LRRG)",
+    "scope": "범위 내",
+    "feasibility": "부분 가능",
+    "purpose": "종단 흉부 X선 판독문 생성(LRRG) 연구의 데이터셋 구성, 모델 구조, 평가 방식을 처음으로 체계적으로 정리하는 것이다.",
+    "method": "대상은 기존 LRRG 연구들이며, 데이터 구축, 보고서 생성 구조, 평가 프로토콜, 성능과 절제 연구를 문헌으로 검토한 리뷰다.",
+    "unit": "개별 표본 단위는 없고 검토 대상 연구와 데이터셋이 단위다. 초록만으로는 영상 단위 정의를 확인할 수 없다.",
+    "labels": "초록에는 정답 라벨 정의가 없어 미확인이다. 판독문 생성 평가가 중심이라 소견 라벨과 직접 대응하는지 알 수 없다.",
+    "metrics": "초록은 종단 특화 지표와 널리 쓰이는 벤치마크 지표를 언급하지만 구체적 지표명은 미확인이다.",
+    "mapping": "승인 열 view_position(AP/PA)과 findings_label만 사용한다. 논문은 과거 검사 활용을 다루고 이 열은 촬영 방향이라 직접 대응하지 않는다.",
+    "reason": "승인된 영상 건수, 소견 없음 비율, ZeroR 지표로 촬영 방향별 집계 비교는 가능하다. 논문의 보고서 생성 성능 재현이나 비교는 불가하여 부분 가능이다.",
+    "requirements": "추가 자료는 필수가 아니다. 논문 방법과 비교하려면 판독문 생성 모델, 종단 쌍 구성, 해당 평가 지표에 대한 별도 결정이 필요하다.",
+    "limitations": "ZeroR은 가장 흔한 라벨의 기준선이며 영상 판독이 아니다. 라벨 빈도와 기준선 성능을 직접 비교하지 않고, 논문 성능과도 비교하지 않으며 인과는 단정하지 않는다.",
+    "visual": "막대그래프: X축 AP와 PA, Y축 영상 건수와 소견 없음 라벨 비율을 나란히 표시한다. 별도 표: 행 AP, PA, 열 ZeroR 정확도, 민감도, 특이도. 수치는 미생성이다."
+  },
+  "public_paper": {
+    "id": "pubmed:42743860",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42743860/",
+    "scope": "초록 기반 제한 분석",
+    "evidence": "this survey provides the first comprehensive review of longitudinal radiology report generation (LRRG)",
+    "overview5": [
+      "흉부 X선 판독문 자동 생성에서 과거 검사를 함께 쓰는 종적(longitudinal) 방식을 다룬 서베이다.",
+      "기존 방법은 단일 영상에 의존해 이전 검사와의 비교 문장을 충실히 쓰기 어렵다고 지적한다.",
+      "데이터셋 구축 전략, 모델 구조와 종적 맞춤 설계, 평가 방식을 체계적으로 정리한다고 밝힌다.",
+      "방법별 성능과 절제(ablation) 분석을 요약해 종적 정보와 구조 선택의 중요성을 보인다고 한다.",
+      "다만 제공된 초록은 중간에서 잘려 있어 구체적 수치와 세부 결론은 확인하지 못했다."
+    ],
+    "paper_results": "공개된 초록만으로 확인되는 결과는 정성적 진술에 한정된다. 저자들은 종적 방사선 보고서 생성(LRRG)을 다룬 첫 포괄적 리뷰라고 주장하며, 방법들의 성능과 여러 절제 연구를 요약한 결과 종적 정보와 구조 설계 선택이 중요한 역할을 한다고 서술한다. 표본 수, 비교군, 지표 값, 불확실성, 약한 결과나 실패 사례는 초록에 없거나 잘려 있어 미확인이다.",
+    "eli5": {
+      "goal": "과거 흉부 X선 사진까지 함께 보며 판독문을 쓰는 AI 연구들을 한곳에 정리해, 연구자가 모델을 설계할 때 참고할 체계적 틀을 제공하는 것이다.",
+      "flow": {
+        "input": "종적 흉부 X선 판독문 생성 관련 기존 연구들",
+        "process": [
+          "데이터셋 구성 검토",
+          "모델 구조 분석",
+          "평가 방식 정리",
+          "성능 및 절제 분석 요약"
+        ],
+        "output": "종적 정보와 설계 선택의 영향에 대한 종합 정리"
+      },
+      "steps": [
+        {
+          "title": "데이터셋 구성 검토",
+          "kid": "여러 날 찍은 사진 앨범을 어떻게 묶어 모았는지 살펴보는 일이다.",
+          "expert": "초록은 데이터셋 구축 전략을 검토한다고만 밝힌다. 이전 검사와 현재 검사를 짝짓는 방식 등 세부 기준은 확인하지 못함."
+        },
+        {
+          "title": "모델 구조 분석",
+          "kid": "요리법을 비교하듯 어떤 재료와 순서로 AI를 만들었는지 본다.",
+          "expert": "보고서 생성 구조와 종적 맞춤 설계를 함께 분석한다고 한다. 과거 영상 인코딩이나 융합 방식 같은 구체 구성은 초록에 없어 미확인."
+        },
+        {
+          "title": "평가 방식 정리",
+          "kid": "시험 채점 기준표를 모아 어떤 점수가 있는지 정리한다.",
+          "expert": "종적 특화 지표와 널리 쓰이는 벤치마크 지표를 모두 다룬다고 한다. 개별 지표의 정의와 값은 확인하지 못함."
+        },
+        {
+          "title": "성능 및 절제 분석 요약",
+          "kid": "부품을 빼 보았을 때 성적이 어떻게 변하는지 모아 보는 일이다.",
+          "expert": "방법별 성능과 절제 연구를 요약해 종적 정보와 구조 선택의 중요성을 강조한다고 한다. 효과 크기와 통계적 불확실성은 미확인."
+        }
+      ],
+      "why": [
+        {
+          "alternative": "단일 영상 기반 보고서 생성",
+          "comparison": "구조가 단순하고 데이터 확보가 쉽다는 점은 일반적 상식이나 초록에는 없다. 초록은 이 방식이 비교 문장 생성에 필요한 종적 맥락을 담지 못한다고 지적한다. 실험 비교 결과는 확인하지 못함."
+        },
+        {
+          "alternative": "기존 단일 영상 중심 서베이",
+          "comparison": "초록은 기존 서베이가 종적 설정에 대한 지침이 부족하다고 주장하므로 종적 설정을 전담하는 리뷰를 제안한다. 이는 저자의 주장이며 독립 검증은 미확인."
+        }
+      ],
+      "failures": [
+        {
+          "case": "초록 잘림과 본문 부재",
+          "reason": "초록이 중간에서 끝나고 본문이 없어 수치, 방법별 결과, 한계 논의를 확인할 수 없다."
+        },
+        {
+          "case": "서베이 자체의 한계",
+          "reason": "문헌 선정 기준과 검색 범위, 선택 편향 여부가 초록에 없어 미확인이다."
+        }
+      ],
+      "summary5": [
+        "이 글은 종적 판독문 생성 분야의 지도를 그리려는 서베이로 제시된다.",
+        "핵심 논점은 과거 검사를 쓰면 비교 문장의 임상적 충실성이 높아진다는 것이다.",
+        "정리 축은 데이터, 구조, 평가, 성능과 절제 분석 네 가지다.",
+        "남는 반론은 선정 방법과 정량 근거가 초록만으로 검증되지 않는다는 점이다.",
+        "다음 검증은 본문에서 지표별 수치와 문헌 선정 절차를 확인하는 것이다."
+      ]
+    },
+    "critique": {
+      "background": "기존 흉부 X선 판독문 생성은 대체로 단일 영상에 의존해, 이전 검사와의 비교 진술처럼 종적 맥락이 필요한 내용을 충실히 만들기 어렵다. 또한 기존 서베이는 단일 영상 설정 위주여서 종적 설정의 모델 설계 지침이 부족하다고 저자들은 주장한다.",
+      "observation": "저자들은 방사선과 의사가 과거 검사를 참고해 진단하는 흐름을 모델이 모사해야 한다고 본다. 또한 절제 분석에서 종적 정보와 구조 선택이 성능에 중요하다고 정리했다고 서술한다. 구체 수치는 확인하지 못함.",
+      "contribution": "종적 방사선 보고서 생성에 대한 첫 포괄적 리뷰를 표방하며, 데이터셋 구축, 생성 구조와 종적 맞춤 설계, 종적 특화 및 일반 평가 지표를 정리하고 방법별 성능과 절제 분석을 요약한다.",
+      "example": "초록에는 실제 입력 사례가 없어 확인하지 못함. 설명용 가정: 현재 흉부 X선과 이전 X선이 입력되면 모델이 두 영상의 차이를 반영해 이전보다 호전되었다는 식의 비교 문장을 생성하며, 단일 영상 모델은 이런 문장을 근거 없이 쓰기 어렵다. 이는 가정이며 논문 관찰이 아니다.",
+      "interpretation": "AI 해석: 이 서베이의 가치는 종적 설정을 별도 문제로 정의하고 평가 관행을 정리하는 데 있을 것으로 보인다. 다만 초록만으로는 종적 정보의 효과 크기를 판단할 수 없다.",
+      "risk": "리뷰어 관점의 위험: 문헌 선정 편향, 출판 편향, 서로 다른 데이터 분할과 지표를 쓰는 연구들을 직접 비교할 때의 혼란변수, 첫 리뷰라는 주장의 검증 가능성이 있다. 이들은 초록에서 다뤄졌는지 미확인이다.",
+      "experiment": "동일 데이터 분할과 동일 백본에서 단일 영상 대 이전 검사 포함 조건을 대조하고, 비교 문장 정확도와 일반 지표를 따로 측정하면 종적 정보의 기여를 판별할 수 있다. 과거 영상을 무작위 영상으로 바꾸는 대조도 유용하다.",
+      "assessment": "초록 기반으로는 주제 적합성과 구성이 명확한 서베이로 보이나, 정량 근거와 방법론적 엄밀성은 확인하지 못했다. 본문 확인 전까지 결론은 잠정적이다.",
+      "references": [
+        {
+          "unit": "Abstract",
+          "quote": "Conventional approaches, however, typically rely on single image, failing to capture the longitudinal context",
+          "parts": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "unit": "Abstract",
+          "quote": "this survey provides the first comprehensive review of longitudinal radiology report generation (LRRG)",
+          "parts": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "unit": "Abstract",
+          "quote": "we examine dataset construction strategies, report generation architectures alongside longitudinally tailored designs, and evaluation protocols",
+          "parts": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "unit": "Abstract",
+          "quote": "analyses of different ablation studies, which collectively highlight the critical role of longitudinal information",
+          "parts": [
+            5
+          ]
+        }
+      ],
+      "comparisons": [],
+      "unavailable": "초록에 수치 결과가 없고 잘려 있어 비교 가능한 기준값과 결과값을 확인하지 못함."
+    }
+  }
+}
