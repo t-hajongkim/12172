@@ -1,0 +1,35 @@
+{
+  "issue_number": 8,
+  "generated_at": "2026-12-17T11:02:03+00:00",
+  "verdict": "applicable",
+  "verdict_reason": "집계된 2행을 모두 보고합니다.",
+  "disclosure_status": "publishable",
+  "query_results": [
+    {
+      "query_name": "demo_cohort_by_view",
+      "params": {},
+      "summary": "2행",
+      "rows": [
+        {
+          "comparison_group": "AP",
+          "n_records": 88
+        },
+        {
+          "comparison_group": "PA",
+          "n_records": 184
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "승인 쿼리 demo_cohort_by_view 결과 (2행)",
+      "source_ref": "research/queries/demo_cohort_by_view.sql"
+    }
+  ],
+  "model_request": {
+    "required": true,
+    "target_runtime": "github-actions-cpu",
+    "conditions": []
+  }
+}
