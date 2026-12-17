@@ -1,7 +1,7 @@
 {
   "issue_number": 8,
-  "generated_by": "placeholder",
-  "generated_at": "2026-12-17T11:02:22+00:00",
+  "generated_by": "ai-deep-dive",
+  "generated_at": "2026-12-17T12:07:27+00:00",
   "title": "Med-REDUCE: Representation transfer and efficiency under resolution constraints.",
   "authors": [
     "Bikia",
@@ -14,22 +14,24 @@
   "year": 2027,
   "url": "https://pubmed.ncbi.nlm.nih.gov/42849298/",
   "abstract": "Vision foundation models achieve strong transfer performance but are typically evaluated at fixed spatial resolutions, leaving unclear how their representations degrade when input resolution is reduced, a common constraint in mobile clinical applications, telemedicine, and point-of-care devices. We present Med-REDUCE, a controlled framework that disentangles two axes of medical representation learning across dermatology, histopathology, and radiology: the resolution robustness of frozen foundation-model features and the parameter efficiency gained by distilling large teachers into compact students. Using linear probing across resolution ladders from 512 to 64 pixels (an 8× reduction in spatial scale), we evaluate three frozen teachers: a self-supervised DINOv3 (ViT-S/16, 21M parameters), a supervised ViT-B/16 (86M), and the medical vision-language encoder BiomedCLIP (86M), together with two distilled students (ResNet-50 and TinyViT-21M). All three teachers degrade gracefully, losing at most 0.043 domain-level AUROC from 512 to 64 pixels (0.007-0.043 across teachers and domains), although which domain degrades most steeply depends on the teacher. The smallest teacher, DINOv3, consistently achieves the strongest performance across the evaluated domains, showing that greater parameter count alone does not predict stronger frozen transfer. Under embedding distillation, the compact students match or exceed their teacher at full resolution in 39 of the 42 teacher-task-student combi",
-  "scope": "공개 초록과 승인 요약표 기준 (AI 딥리서치 실행 전)",
-  "summary": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+  "scope": "초록 기반 제한 분석",
+  "summary": "이 논문은 해상도를 낮춘 영상에서 사전학습 모델 특징이 얼마나 유지되는지를 다룹니다. 우리 연구는 AP와 PA 흉부 X선의 ZeroR 기준선 비교이므로 논문 성능과 직접 비교할 수 없고 설계 참고 수준입니다.",
   "diffs": [
     {
-      "ok": true,
-      "text": "승인된 요약표와 비교 그룹 열을 보유함"
+      "ok": false,
+      "text": "논문은 피부과, 병리, 영상의학의 해상도와 증류를 다루고 우리 계획은 AP와 PA 흉부 X선 ZeroR 비교입니다. 직접 비교할 수 없습니다."
     },
     {
-      "ok": false,
-      "text": "원본 영상 픽셀 또는 전문의 확정 정답 라벨 추가 확인 필요"
+      "ok": true,
+      "text": "승인 집계는 AP 88건, PA 184건으로 비교 그룹을 갖추었으나 해상도 실험은 포함하지 않습니다."
     }
   ],
   "requirements": [
-    "비식별 원천 데이터 추가 열 확인",
-    "전문의 검증 라벨 확보",
-    "필요 시 Azure AI Foundry 추론 환경 연결"
+    "승인된 비식별 영상 접근",
+    "전문의 검증 라벨",
+    "고정 교사 모델 추론 환경",
+    "선형 탐침 학습과 시드 반복",
+    "원문에서 데이터셋과 표본 수 확인"
   ],
   "other_candidates": [
     {
@@ -183,6 +185,142 @@
       "year": 2026,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42949520/",
       "intro": "Radiology is adopting artificial intelligence (AI) faster than it is studying what AI does to radiologists' perceptual expertise and interpretive skill. The question has partly shifted from whether these tools perform well on benchmark tasks to what happens to clinical judgment when use of these tools becomes routine."
+    }
+  ],
+  "overview5": [
+    "Med-REDUCE는 피부과, 병리, 영상의학에서 해상도를 512에서 64픽셀로 낮출 때 고정 기반 모델 특징의 변화를 통제 실험으로 봅니다.",
+    "교사는 DINOv3 ViT-S/16(21M), 지도학습 ViT-B/16(86M), BiomedCLIP(86M)입니다.",
+    "선형 탐침에서 세 교사의 도메인 수준 AUROC 감소는 최대 0.043이었습니다.",
+    "가장 작은 DINOv3가 평가 도메인에서 일관되게 가장 강했다고 보고합니다.",
+    "학생 모델은 42개 조합 중 39개에서 전체 해상도 교사와 같거나 더 좋았다고 하나 초록이 잘려 이후는 확인하지 못했습니다."
+  ],
+  "eli5": {
+    "goal": "저해상도 입력이 흔한 모바일 진료와 원격 진료에서 대형 기반 모델 특징이 얼마나 견디는지는 불명확했습니다. 이 논문은 해상도 강건성과 증류 효율을 분리해 통제 평가합니다.",
+    "flow": {
+      "input": "세 영역의 영상, 512에서 64픽셀 해상도 사다리, 고정 교사 모델 세 종류",
+      "process": [
+        "해상도 사다리",
+        "교사 특징 추출",
+        "선형 탐침 평가",
+        "임베딩 증류"
+      ],
+      "output": "해상도별 AUROC 변화와 학생 모델의 교사 대비 성능"
+    },
+    "steps": [
+      {
+        "title": "해상도 사다리",
+        "kid": "같은 사진을 점점 작게 줄여 어디까지 알아보는지 시험합니다.",
+        "expert": "입력을 512에서 64픽셀까지 낮춰 8배 축소를 다룹니다. 중간 단계 값은 확인하지 못했습니다."
+      },
+      {
+        "title": "교사 특징 추출",
+        "kid": "공부를 마친 선생님 모델이 사진의 요점을 적어 줍니다.",
+        "expert": "가중치를 고정한 세 교사에서 임베딩을 추출합니다. 자기지도, 지도, 의료 비전언어 사전학습을 비교합니다."
+      },
+      {
+        "title": "선형 탐침 평가",
+        "kid": "요점만 보고 간단한 규칙으로 답을 맞히게 합니다.",
+        "expert": "고정 특징 위에 선형 분류기를 학습해 AUROC로 평가합니다. 표현 품질을 분류기 용량과 분리해 봅니다."
+      },
+      {
+        "title": "임베딩 증류",
+        "kid": "큰 선생님의 요점을 작은 학생이 따라 쓰게 가르칩니다.",
+        "expert": "ResNet-50과 TinyViT-21M이 교사 임베딩을 모방합니다. 손실 함수는 초록에서 확인하지 못했습니다."
+      }
+    ],
+    "why": [
+      {
+        "alternative": "고정 해상도 평가",
+        "comparison": "기존 평가는 저해상도 열화를 알 수 없다고 초록이 지적합니다. 사다리가 이를 직접 측정합니다."
+      },
+      {
+        "alternative": "큰 모델 선택",
+        "comparison": "21M DINOv3가 86M 모델보다 일관되게 높아 매개변수 수만으로 전이 성능을 예측할 수 없습니다. 다만 사전학습 차이가 섞여 있습니다."
+      }
+    ],
+    "failures": [
+      {
+        "case": "가장 크게 떨어지는 도메인이 교사마다 다름",
+        "reason": "한 모델이 모든 도메인에서 같게 강건하다고 말할 수 없습니다."
+      },
+      {
+        "case": "교사를 넘지 못한 3개 조합",
+        "reason": "42개 중 39개에서만 같거나 우수했으며 나머지 원인은 확인하지 못했습니다."
+      }
+    ],
+    "summary5": [
+      "저해상도에서 고정 특징의 열화를 통제된 틀로 측정합니다.",
+      "512에서 64픽셀 축소에도 AUROC 감소는 최대 0.043이었다고 보고합니다.",
+      "작은 DINOv3의 우위는 사전학습 방식 영향일 수 있으나 원인은 단정할 수 없습니다.",
+      "학생 모델이 39/42 조합에서 교사에 필적했으나 나머지 결과는 확인하지 못했습니다.",
+      "초록만 읽었으므로 표본 수와 신뢰구간은 원문에서 확인해야 합니다."
+    ]
+  },
+  "paper_results": "초록에 따르면 세 고정 교사는 512에서 64픽셀로 줄일 때 도메인 수준 AUROC가 최대 0.043 감소했고 범위는 0.007에서 0.043입니다. 가장 가파르게 떨어지는 도메인은 교사마다 다릅니다. DINOv3가 일관되게 가장 강했습니다. 학생은 42개 조합 중 39개에서 전체 해상도 교사와 같거나 더 좋았습니다. 표본 크기와 신뢰구간은 확인하지 못했습니다.",
+  "critique": {
+    "background": "기반 모델은 고정 해상도에서 평가되어 해상도 저하 시 열화가 불명확했습니다.",
+    "observation": "해상도 강건성과 증류 효율을 두 축으로 분리하면 각각 판단할 수 있다고 보았습니다.",
+    "contribution": "세 영역에서 세 교사와 두 학생을 같은 조건으로 비교하는 틀을 제시했습니다.",
+    "example": "가정한 사례입니다. 512픽셀 영상을 64픽셀로 줄여도 고정 특징 선형 분류의 AUROC가 0.043 이내로 떨어질 수 있습니다. 실제 개별 관찰이 아닙니다.",
+    "interpretation": "AI 해석: DINOv3 우위는 사전학습 목표와 데이터 영향일 수 있으며 초록만으로 크기 효과와 분리할 수 없습니다.",
+    "risk": "사전학습과 평가 데이터 중복, 도메인별 표본 수 차이, 축소 방식, 선형 탐침 설정이 혼란변수가 될 수 있습니다.",
+    "experiment": "사전학습을 통제한 같은 구조의 모델을 크기만 바꿔 여러 시드로 비교합니다. 차이가 시드 변동을 넘으면 크기 효과를 지지합니다.",
+    "assessment": "설계는 적합하나 초록이 잘려 증류 결과 전체를 평가할 수 없어 잠정적입니다.",
+    "references": [
+      {
+        "unit": "Abstract",
+        "quote": "Vision foundation models achieve strong transfer performance but are typically evaluated at fixed spatial resolutions",
+        "parts": [
+          1
+        ]
+      },
+      {
+        "unit": "Abstract",
+        "quote": "Using linear probing across resolution ladders from 512 to 64 pixels (an 8× reduction in spatial scale)",
+        "parts": [
+          2,
+          3
+        ]
+      },
+      {
+        "unit": "Abstract",
+        "quote": "losing at most 0.043 domain-level AUROC from 512 to 64 pixels (0.007-0.043 across teachers and domains)",
+        "parts": [
+          4,
+          5
+        ]
+      },
+      {
+        "unit": "Abstract",
+        "quote": "The smallest teacher, DINOv3, consistently achieves the strongest performance across the evaluated domains",
+        "parts": [
+          4,
+          5
+        ]
+      },
+      {
+        "unit": "Abstract",
+        "quote": "the compact students match or exceed their teacher at full resolution in 39 of the 42 teacher-task-student combi",
+        "parts": [
+          5
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "condition": "세 고정 교사의 512에서 64픽셀 축소 시 도메인 수준 AUROC 최대 감소",
+        "metric": "AUROC 감소폭",
+        "baseline": "미보고",
+        "result": "0.043",
+        "ref": 3
+      }
+    ],
+    "unavailable": ""
+  },
+  "sources": [
+    {
+      "label": "Med-REDUCE: Representation transfer and efficiency under resolution constraints.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42849298/"
     }
   ]
 }
