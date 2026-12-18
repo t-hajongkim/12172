@@ -1,0 +1,47 @@
+{
+  "issue_number": 20,
+  "study_id": "study-20",
+  "created_at": "2026-12-18T02:56:16+00:00",
+  "reference_paper": "pubmed:42849298",
+  "research_question": "AP와 PA 흉부 X선 영상에서 ZeroR 기준선의 예측 오류가 어떻게 다른가요?",
+  "record_unit": "흉부 X선 영상 1장",
+  "cohort_criteria": {
+    "inclusion": [
+      "승인 조회 demo_cohort_by_view의 대상"
+    ],
+    "exclusion": [
+      "승인 조회 조건 밖의 기록"
+    ]
+  },
+  "comparisons": [
+    {
+      "name": "촬영 방향",
+      "column": "view_position",
+      "values": [
+        "AP",
+        "PA"
+      ]
+    }
+  ],
+  "metrics": [
+    "그룹별 영상 건수",
+    "소견 없음(No Finding) 라벨 비율",
+    "ZeroR 정확도",
+    "ZeroR 민감도",
+    "ZeroR 특이도"
+  ],
+  "planned_model": {
+    "name": "demo-cpu-majority-baseline",
+    "runtime": "github-actions-cpu",
+    "is_substitute": true
+  },
+  "limitations": [
+    "요약표만으로 그룹별 교차 분포나 정답의 정확성을 확인할 수 없습니다."
+  ],
+  "cannot_conclude": [
+    "관찰된 차이가 원인이라는 결론을 내릴 수 없습니다.",
+    "편향의 존재나 원인을 전제하지 않으며 논문 영상 모델의 재현 여부를 판단하지 않습니다.",
+    "라벨 빈도와 기준선 성능은 직접 비교하지 않습니다.",
+    "논문 성능과 집계 빈도 또는 대체 모델 점수를 직접 비교할 수 없습니다."
+  ]
+}
