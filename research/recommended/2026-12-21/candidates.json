@@ -1,0 +1,636 @@
+{
+  "generated_at": "2026-12-21T04:43:58+00:00",
+  "specialty": "영상의학과",
+  "preset": "radiology",
+  "query": "\"chest radiograph\" OR \"radiology\" OR \"clinical validation\"",
+  "venues": [
+    "Radiology",
+    "Radiology: Artificial Intelligence",
+    "European Radiology",
+    "Medical Image Analysis",
+    "MICCAI",
+    "IPMI",
+    "MIDL"
+  ],
+  "source": "OpenAlex + arXiv + PubMed",
+  "warnings": [],
+  "candidates": [
+    {
+      "id": "arxiv:2612.30409v1",
+      "title": "One Lesion, Many Views: Disentangled Vision-Language Pretraining for Multi-Dimensional Lesion Understanding",
+      "authors": [
+        "Yifei Sun",
+        "Haibo Jin",
+        "Yuan Gao",
+        "Wei Liu",
+        "Yi Huang"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.30409v1",
+      "abstract": "Vision-Language Pretraining (VLP) has emerged as a powerful paradigm for medical image understanding by leveraging unstructured reports. However, existing medical VLP methods often fall short in fine-grained lesion understanding, primarily due to the inherent sparsity of lesion-specific information within free-text reports and the lack of explicit lesion-level anchoring during alignment. To address these limitations, we propose Lesion-CLIP, a disentangled VLP framework for multi-dimensional lesion understanding, organizing the lesion-centric VLP along three axes: (1) what to align, via multi-dimensional data decoupling that decomposes 3D CT scans and radiology reports into five distinct semantic dimensions; (2) where to align, through dimension-specific space decoupling which projects image features into distinct subspaces; (3) how to align, using asymmetric direction decoupling to perform hierarchical dimension-level and lesion-level alignment. To support this framework, we curate LiLA, a pathology-calibrated 3D CT lesion dataset spanning type, size, location, phase, and attribute. Extensive experiments on LiLA and the public MSWAL dataset demonstrate that Lesion-CLIP achieves state-of-the-art performance across both discriminative and generative tasks.",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "병변 수준 정렬을 위해 분리형 시각-언어 사전학습 Lesion-CLIP을 제안하는 연구다.",
+        "reason": "세밀한 병변 이해라는 주제는 소견 라벨 연구와 연결될 수 있다.",
+        "clinical": "병변 단위 이해의 임상 가치는 초록상 가능성이 있으나 실제 효과는 확인 불가다.",
+        "variables": "findings_label과 view_position만으로는 병변 정렬이나 보고서 텍스트를 다룰 수 없다.",
+        "model": "ZeroR은 영상 판독 모델이 아니어서 이 연구의 방법과 직접 맞지 않는다.",
+        "requirements": "영상과 보고서 쌍, 병변 수준 주석, 사전학습 자원이 추가로 필요하다.",
+        "limitations": "촬영 방향과의 관련성을 초록에서 확인할 수 없고 재현 가능성도 확인 불가다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.30349v1",
+      "title": "Semantically Grounded Reliability Estimation for Medical Vision-Language Models",
+      "authors": [
+        "Uliana Vedenina",
+        "Sebastian Kranz",
+        "Birte Glimm",
+        "Ina Vernikouskaya",
+        "Cagri Cöltekin"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.30349v1",
+      "abstract": "Vision-language models (VLMs) can detect findings on chest radiographs, but their reasoning is not transparent, and safe clinical use would require assessing the reliability of each prediction. Because errors depend on clinical context, the VLM's own description of the radiograph may indicate when its prediction can be trusted. Based on this hypothesis, we propose semantically grounded reliability estimation: the frozen VLM infers clinical features grounded in radiological knowledge, and a meta-model aggregates their values with the confidence score to estimate whether the prediction is correct and refine it, requiring only the image at inference and no manual annotation. The inferred features were noisy, but the meta-model used them effectively. It relied most on feature values that were inferred more correctly and, in line with the disease hierarchy, on clinically related findings. Across eight medical and general-purpose VLMs, 11 findings and two datasets, this estimate identified incorrect predictions significantly better than class-conditionally calibrated confidence scores (AUC 0.85-0.90 versus 0.76-0.86 for medical VLMs). Refined predictions significantly improved the mean diagnostic AUC by 0.08 and achieved significantly better Brier scores than calibration. Failure-mode analysis traced these gains to model-specific situations.",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "흉부 X선 시각-언어 모델 예측의 신뢰도를 의미 기반으로 추정하는 방법을 다룬다.",
+        "reason": "흉부 X선 소견 예측의 신뢰도라는 주제가 소견 열과 맞닿아 있다.",
+        "clinical": "예측별 신뢰도 평가는 안전한 임상 활용에 의미가 있으나 효과는 확인 불가다.",
+        "variables": "findings_label은 관련되나 view_position만으로 모델 설명 기반 신뢰도를 다룰 수 없다.",
+        "model": "ZeroR은 다수 클래스 기준선이라 시각-언어 모델 신뢰도 추정과 직접 비교하기 어렵다.",
+        "requirements": "고정된 시각-언어 모델, 모델 설명문, 영상 원본이 추가로 필요하다.",
+        "limitations": "초록에서 촬영 방향과의 관련성이 확인되지 않아 비교 기준 연결은 확인 불가다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.29117v1",
+      "title": "Juno: a Volumetric Foundation Model for Breast MRI",
+      "authors": [
+        "Vivien van Veldhuizen",
+        "Tim Veenboer",
+        "Eric Marcus",
+        "George Yiasemis",
+        "Luuk Balkenende"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.29117v1",
+      "abstract": "Breast MRI is a multi-sequence, volumetric modality for breast cancer screening, diagnosis and treatment monitoring, yet deep learning models in this domain remain limited by scarce expert annotations and single-task specialization. Existing medical imaging foundation models are trained on radiology broadly and include little or no breast MRI. No benchmark exists for evaluating such models on breast MRI tasks. We introduce Juno, a volumetric vision transformer pretrained with DINOv2-style self-supervision on 27,732 unlabeled breast MRI examinations from 11,260 patients. We evaluate the frozen representations in a unified benchmark of five datasets covering tumor, breast and fibroglandular tissue segmentation, global image attributes, lesion classification and molecular subtype prediction, and compare Juno with released general radiology and breast MRI encoders. Juno-3D-B achieves the highest mean Dice across the three primary frozen-feature segmentation tasks. Its 3D configuration exceeds its 2D counterpart on all three tasks. Whole-volume fine-tuning with increased input depth achieves mean tumor Dice similar to nnU-Net. Breast density, BMI, and implant status are accessible across several frozen encoders, while lesion detection and characterization are weakly captured, and molecular targets remain challenging under the primary protocol for all evaluated encoders. Classification shows no consistent advantage from 3D processing. Juno provides a reusable backbone for breast MR",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "유방 MRI용 용적 기반 파운데이션 모델 Juno와 평가 벤치마크를 소개한다.",
+        "reason": "유방 MRI 벤치마크 제안은 영상 모델 평가 관점에서 참고할 만하다.",
+        "clinical": "유방암 선별과 진단에 쓰일 수 있으나 실제 임상 효과는 확인 불가다.",
+        "variables": "허용된 열은 흉부 X선 소견과 촬영 방향이라 유방 MRI 과제와 맞지 않는다.",
+        "model": "ZeroR은 영상 판독이 아니어서 용적 파운데이션 모델과 비교 대상이 되기 어렵다.",
+        "requirements": "유방 MRI 용적 데이터와 다중 시퀀스 주석, 대규모 학습 자원이 필요하다.",
+        "limitations": "모달리티가 달라 비교 기준과의 관련성을 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.28685v1",
+      "title": "From Sparse and Missing Labels to Expert-Validated 3D Tumor Masks: An Iterative Semi-Automated Framework for CT",
+      "authors": [
+        "Venkata Narayana Bommanaboina",
+        "Syed Qasim Gilani",
+        "Dmytro Fishman"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.28685v1",
+      "abstract": "Accurate 3D tumor annotations are essential for training deep learning models for medical image segmentation. However, creating these annotations manually is time-consuming and requires radiology expertise. Many publicly available CT datasets also contain only weak annotations, such as lesion markings on key slices, or no lesion labels at all. To address this challenge, we propose a semi-automated human-in-the-loop framework that generates expert-validated 3D tumor annotations with minimal radiologist involvement. To the best of our knowledge, our framework is among the first to address both weakly annotated and completely unlabeled CT datasets within a single annotation pipeline. For weakly annotated datasets, nnInteractive converts 2D lesion markings into initial 3D pseudo-labels. For unlabeled datasets, organ-specific nnU-Net models generate pseudo-labels automatically. Unlike existing approaches that require repeated manual corrections, our framework only requires radiologists to accept or reject the generated annotations. Accepted cases are added to the training dataset to improve the segmentation model, while rejected cases are revisited in later iterations using the updated model. The framework was evaluated on DeepLesion and PanTS, generating 1,014 expert-validated 3D annotations with recorded average review times below one minute per case. Retraining with validated PanTS annotations improved kidney tumor segmentation and downstream performance across both evaluated t",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "희소하거나 없는 라벨에서 전문가 검증된 3D 종양 마스크를 만드는 반자동 틀을 제안한다.",
+        "reason": "주석 부족 문제를 완화하는 방법으로 데이터 구축 관점에서 참고할 수 있다.",
+        "clinical": "주석 비용 절감은 연구 기반에 도움이 되나 임상 효과는 확인 불가다.",
+        "variables": "허용된 열에는 CT 영상이나 병변 마스크가 없어 적용할 수 없다.",
+        "model": "ZeroR은 분할 모델이 아니어서 이 연구의 틀과 맞지 않는다.",
+        "requirements": "3D CT 영상, 약한 주석, 전문가 검토 인력이 추가로 필요하다.",
+        "limitations": "흉부 X선 촬영 방향과의 관련성을 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "pubmed:42701129",
+      "title": "Robot-assisted CT-guided interventions: Where are we now and where are we going?",
+      "source": "PubMed",
+      "venue": "European radiology",
+      "year": 2027,
+      "authors": [
+        "O'Dwyer",
+        "Temperley",
+        "O'Sullivan",
+        "Sheahan"
+      ],
+      "doi": "10.1007/s00330-026-12850-8",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42701129/",
+      "abstract": "Computed tomography (CT)-guided interventions are central to interventional radiology (IR) but remain highly operator-dependent. Robotic assistance has been proposed to improve needle accuracy, reproducibility and radiation safety. While robotics are well established in surgery, their role in CT-guided IR remains evolving. This review synthesises current evidence, maps robotic CT-guided interventions onto the IDEAL framework for procedural innovation, and evaluates where these systems provide measurable clinical value. A narrative review was conducted according to established recommendations for high-quality narrative reviews and informed by SANRA principles. PubMed, Scopus and clinical trial registries were searched for studies evaluating robotic CT-guided percutaneous interventions. Evidence from preclinical, feasibility and comparative clinical studies was synthesised qualitatively and interpreted using the IDEAL framework. Preclinical studies consistently demonstrate improved targeting accuracy and fewer needle adjustments compared with freehand techniques. Clinical studies and systematic reviews support feasibility and safety across biopsy and ablation applications, with current clinical evidence concentrated in the liver, lung, kidney, and musculoskeletal system, particularly for long, oblique, and out-of-plane trajectories. Operator radiation exposure is frequently reduced, while procedure time and patient dose effects are variable. Most published studies correspond to",
+      "relevance": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+      "review": {
+        "introduction": "CT 유도 중재 시술에서 로봇 보조의 현황과 전망을 근거 중심으로 정리한 리뷰다.",
+        "reason": "중재 영상의학 흐름을 파악하는 배경 자료로 쓸 수 있다.",
+        "clinical": "바늘 정확도와 방사선 안전 개선 가능성을 논의하나 효과 수치는 확인 불가다.",
+        "variables": "허용된 열과 무관한 시술 주제라 변수 적합성이 낮다.",
+        "model": "영상 판독 모델 연구가 아니라 ZeroR과 비교할 수 없다.",
+        "requirements": "시술 데이터와 로봇 장비 정보 등 별도 자료가 필요하다.",
+        "limitations": "리뷰 논문이며 촬영 방향과의 관련성을 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.27086v1",
+      "title": "BrainTRACE v2: Benchmarking Vision-Language Models and Tool-Using Agents on Multi-Disease, Longitudinal Brain MRI",
+      "authors": [
+        "Qizhen Lan",
+        "Hang Zhang",
+        "Xiangchen Guan",
+        "Jingwei Duan",
+        "Yao Zhao"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.27086v1",
+      "abstract": "Radiologists read brain MRIs through a sequence of visual judgments across patient visits and synthesize their findings into a written report. However, existing vision-language model (VLM) benchmarks only ask isolated questions on preselected 2D slices, while medical agent benchmarks restrict brain tasks to tumor cohorts and omit written reports. To bridge these gaps, we introduce BrainTRACE v2, the first benchmark to evaluate clinical brain MRI reading from initial triage to fact-scored longitudinal reports. Co-designed with physicians across 18 datasets, BrainTRACE v2 unites routine clinical scans, including normal studies, with annotated disease cohorts across 10,262 single-step questions and 35 multi-visit complete readings. Alongside the benchmark, we propose BrainReader, a radiology agentic harness with 18 specialist tools and 25 clinical reading skills. Evaluating the same frontier models on the same patients across 2D slices, a base 3D coding agent, and BrainReader reveals a clear capability gap. Frontier VLMs on 2D slices fail on over half of longitudinal reports. Crucially, granting 3D volumes and Python in a base agent brings no significant first-reading gain for four of five frontier models, proving that raw 3D access and general coding are not enough. Equipped with BrainReader, all five models jump by 21 to 26 points in first-reading accuracy, enabling open-weight models to decisively outperform closed-source frontier VLMs. We will release the benchmark, evaluati",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "다질환 종단 뇌 MRI에서 시각-언어 모델과 도구 사용 에이전트를 평가하는 BrainTRACE v2를 소개한다.",
+        "reason": "종단 판독과 보고서를 포함한 평가 설계가 참고가 된다.",
+        "clinical": "실제 판독 흐름을 반영하려는 점은 의미 있으나 임상 가치는 확인 불가다.",
+        "variables": "허용된 열에 뇌 MRI나 방문 정보가 없어 변수 적합성이 낮다.",
+        "model": "ZeroR은 영상 판독이 아니어서 벤치마크 대상 모델과 성격이 다르다.",
+        "requirements": "뇌 MRI 종단 데이터와 보고서, 평가용 에이전트 환경이 필요하다.",
+        "limitations": "모달리티가 달라 촬영 방향 기준과의 관련성을 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "pubmed:42613470",
+      "title": "Automatic extraction of structured information from brain MRI reports using an open-weight large language model.",
+      "source": "PubMed",
+      "venue": "European radiology",
+      "year": 2027,
+      "authors": [
+        "Mouheb",
+        "Pomp",
+        "Manenti",
+        "de Haan",
+        "Faghir"
+      ],
+      "doi": "10.1007/s00330-026-12821-z",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42613470/",
+      "abstract": "Automatic data extraction from free-text radiology reports enables large-scale research, but few studies assessed the performance of large language models (LLMs) on Dutch neuroradiology reports. We analyzed 947 brain MRI reports from a tertiary memory clinic (2016-2021), authored by consultant neuroradiologists. Trained medical students annotated thirty variables; 100 reports were double annotated to assess inter-rater reliability. We evaluated the performance of the open-weight LLM LLaMA 3.1 using different languages (Dutch vs English translation) and few-shot prompting with different example selection strategies. Performance was evaluated using balanced accuracy for categorical variables, accuracy and mean absolute error for counts, and text similarity for free text. Metrics were computed across 10 random splits of the 947 reports. LLaMA 3.1 demonstrated high zero-shot performance for visual rating scores (mean [95% CI]): medial temporal atrophy: 0.90 [0.77-1.00] on the left and 0.96 [0.94-0.99] on the right, Global Cortical Atrophy: 0.87 [0.83-0.91], and Fazekas: 0.94 [0.93-0.96]. Microbleed mentions were detected with 0.93 [0.92-0.95] accuracy, and infarct mentions with 0.82 [0.80-0.84]. Text similarity for lesion location reached 0.95 [0.95-0.96]. Performance was lower for numerical variables: 0.80 [0.78-0.82] for the number of microbleeds and 0.66 [0.63-0.68] for infarcts. English translation yielded comparable results. Few-shot prompting improved performance for numeri",
+      "relevance": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+      "review": {
+        "introduction": "네덜란드어 뇌 MRI 보고서에서 개방형 가중치 LLM으로 구조화 정보를 추출하는 연구다.",
+        "reason": "자유 텍스트 보고서의 구조화 가능성을 보여 소견 라벨 생성 맥락과 연결된다.",
+        "clinical": "대규모 연구용 데이터 추출에 도움이 될 수 있으나 정확도는 확인 불가다.",
+        "variables": "보고서 원문이 허용된 열에 없어 직접 적용할 수 없다.",
+        "model": "ZeroR과 LLM 추출은 성격이 달라 비교 적합성이 낮다.",
+        "requirements": "보고서 원문, 주석 변수, LLM 실행 환경이 추가로 필요하다.",
+        "limitations": "뇌 MRI 보고서 연구라 흉부 X선 촬영 방향과의 관련성을 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.26318v1",
+      "title": "Controlling Feature Reliance in Radiology Foundation Models through Representation Shaping",
+      "authors": [
+        "Tristan Gallent",
+        "Ching Fang",
+        "Vera Sorin",
+        "Maxwell Reynolds",
+        "Jack Wessell"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.26318v1",
+      "abstract": "Foundation models are entering radiology as general-purpose image encoders and vision-language report generators, yet they inherit confounding associations such as treating a chest tube as evidence of pneumothorax rather than pleural air itself. Standard fixes like rebalancing training data require scarce counterexamples, while erasing concepts from internal features discards shared clinical anatomy and cannot target generative pathways. To separate what a model encodes from what a prediction relies on, we introduce concept-invariant fine-tuning (CIFT), which locates a named confound inside internal representations and penalizes how much a decision depends on it. Across 222 naturally confounded chest X-ray classification tasks, CIFT improves balanced diagnostic discrimination in 214 while preserving median overall performance, outperforms erasure and adversarial baselines, transfers across hospitals, and mitigates paired confounds, with gains predictable beforehand. In two clinical report generators--including a reasoning model--CIFT reduces text and prompt-driven confounds, making concept reliance a controllable design choice.",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "방사선 파운데이션 모델이 교란 특징에 의존하는 것을 표현 조정으로 제어하는 방법을 다룬다.",
+        "reason": "흉부관 같은 교란 연관성 문제는 소견 해석 시 주의점을 보여 준다.",
+        "clinical": "교란 의존 감소는 안전성에 중요할 수 있으나 효과는 확인 불가다.",
+        "variables": "findings_label은 관련되나 교란 개념 주석은 허용된 열에 없다.",
+        "model": "ZeroR은 영상 특징을 쓰지 않아 표현 제어 연구와 직접 비교되지 않는다.",
+        "requirements": "파운데이션 모델, 교란 개념 주석, 반례 데이터가 추가로 필요하다.",
+        "limitations": "촬영 방향이 교란으로 다뤄지는지 초록에서 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "pubmed:42573780",
+      "title": "Letter to the Editor: Autonomous robotic thrombectomy should be considered a near-term frontier for AI-enabled interventional radiology.",
+      "source": "PubMed",
+      "venue": "European radiology",
+      "year": 2027,
+      "authors": [
+        "Robertshaw",
+        "Granados",
+        "Booth"
+      ],
+      "doi": "10.1007/s00330-026-12796-x",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42573780/",
+      "abstract": "",
+      "relevance": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+      "review": {
+        "introduction": "자율 로봇 혈전제거술을 AI 기반 중재 영상의학의 근미래 과제로 보자는 편집자 서신이다.",
+        "reason": "중재 영상의학의 AI 방향성에 대한 의견으로 배경 참고만 가능하다.",
+        "clinical": "초록이 제공되지 않아 임상 관련성은 확인 불가다.",
+        "variables": "허용된 열과 무관해 변수 적합성은 확인 불가다.",
+        "model": "영상 판독 모델 논의가 아니어서 ZeroR과 비교할 수 없다.",
+        "requirements": "본문과 시술 관련 별도 자료가 필요하나 이번 검토에서는 확인 불가다.",
+        "limitations": "초록이 없어 촬영 방향과의 관련성과 내용 대부분이 확인 불가다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.25596v1",
+      "title": "LesionRG: Quantitative-Aware, Lesion-Grounded 3D Vision-Language Modeling for PSMA PET/CT Report Generation",
+      "authors": [
+        "Yang Xing",
+        "Savas Ozdemir",
+        "Hongxu Jiang",
+        "Ying Zhang",
+        "Oge Marques"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.25596v1",
+      "abstract": "Automated PET/CT report generation requires interpreting whole-body scans while accurately characterizing individual lesions and their tracer uptake. Existing vision-language models rely primarily on scan-level representations, making it difficult to identify focal abnormalities and link each uptake measurement to the corresponding lesion. In this paper, we propose LesionRG, a lesion-grounded vision-language framework that augments the scan-level representation with visual features and uptake measurements for individual lesions. We train a dedicated lesion encoder to align local visual features with lesion descriptions via contrastive learning, then embed the maximum standardized uptake value (SUVmax) of each lesion in its visual representation. A hierarchical lesion-set fusion module models relationships among lesions to capture the overall pattern of disease. During post-training, we use clinical evaluation scores as rewards to refine the report generator. Compared with the state-of-the-art baseline on PSMA PET/CT, our framework improves BLEU-1 from 0.3617 to 0.4572, CIDEr from 0.0312 to 0.1189, and clinical macro F1 from 0.323 to 0.791. After adaptation to FDG PET/CT, our framework also outperforms existing report generation methods for this tracer. These results suggest that lesion-level grounding is a promising direction for automated radiology reporting. Code and model weights will be made publicly available.",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "PSMA PET/CT 보고서 생성을 위해 병변 기반 3D 시각-언어 틀 LesionRG를 제안한다.",
+        "reason": "병변과 섭취 수치를 연결하는 설계가 보고서 생성 연구에 참고가 된다.",
+        "clinical": "정량 인식 보고서 자동화는 유용할 수 있으나 실제 성능은 확인 불가다.",
+        "variables": "PET/CT 영상과 섭취 수치가 필요해 허용된 열과 맞지 않는다.",
+        "model": "ZeroR은 영상 판독이나 보고서 생성이 아니라 이 연구와 비교하기 어렵다.",
+        "requirements": "3D PET/CT 영상, 병변 주석, 보고서와 대규모 학습 자원이 필요하다.",
+        "limitations": "흉부 X선 촬영 방향과의 관련성을 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.22637v1",
+      "title": "Text-Bridged Contrastive Pretraining with Privileged CT Information for Chest Radiographs",
+      "authors": [
+        "João Renato Ribeiro Manesco",
+        "Yasmin Rodrigues Sobrinho",
+        "Gabriel Lino Garcia",
+        "Luiz Carlos Marques Junior",
+        "João Paulo Papa"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.22637v1",
+      "abstract": "Chest radiography is one of the most widely used diagnostic imaging modalities in clinical practice, yet multimodal representation learning from chest X-ray (CXR) images and radiology reports remains fundamentally limited by the projection nature of radiographs. Findings that are subtle or inconclusive in a radiograph may be more clearly resolved in computed tomography (CT), which provides full volumetric information. In this work, we propose a tri-modal contrastive pretraining framework that uses CT as privileged supervision to enrich CXR representations, while requiring only CXR at inference time. Our main idea is to use the radiology report as a semantic bridge between CT and CXR-specific representation spaces, where, by aligning the text embeddings each encoder derives from the same report, volumetric semantics can propagate into the radiograph encoder without requiring direct CT-to-CXR image alignment. We additionally identify a distribution gap introduced by synthetic digitally reconstructed radiographs used during pretraining and show that gradient reversal improves transfer to real clinical radiographs in the zero-shot setting. On the BRAX benchmark, the proposed full model achieves the best zero-shot performance among all evaluated methods, improving mAP from 0.6649 to 0.6744 and AUC from 0.6118 to 0.6416 over BioViL-T, while the bridge-only variant achieves the strongest fine-tuned AUC of 0.7511. These results show that CT-privileged, text-bridged pretraining is an ",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "10.1109/SIBGRAPI72550.2026.11799134",
+      "review": {
+        "introduction": "CT 정보를 특권 정보로 활용해 흉부 X선과 보고서의 대조 사전학습을 개선하려는 연구다.",
+        "reason": "흉부 X선 소견 표현 학습이라는 점에서 소견 열과 가장 가까운 주제 중 하나다.",
+        "clinical": "미세한 소견의 해소에 도움이 될 수 있다는 주장이나 효과는 확인 불가다.",
+        "variables": "findings_label은 관련되나 CT와 보고서 쌍은 허용된 열에 없다.",
+        "model": "ZeroR은 다수 클래스 기준선이라 대조 사전학습 모델과 직접 비교되지 않는다.",
+        "requirements": "흉부 X선과 보고서, 짝지어진 CT 자료와 사전학습 자원이 필요하다.",
+        "limitations": "초록에서 촬영 방향과의 관련성을 확인할 수 없어 비교 기준 연결은 확인 불가다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.22081v1",
+      "title": "MRFlow: Autoregressive 3D Brain MRI Generation from Radiology Reports",
+      "authors": [
+        "Teodora Spasojević",
+        "Jiayi Wang",
+        "Ömer Faruk Durugöl",
+        "Mischa Dombrowski",
+        "Felix Nützel"
+      ],
+      "venue": "arXiv 프리프린트 (MIDL 언급, 채택 미확인)",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.22081v1",
+      "abstract": "Collecting and sharing annotated brain MRI is costly and restricted by privacy regulations. Generative models can complement real datasets beyond what conventional augmentation offers, provided they faithfully depict the clinical findings of each patient. Radiology reports, routinely produced for every examination, describe this content in detail and therefore constitute a natural conditioning signal for generation. Existing report-to-MRI generators, however, synthesize whole volumes in the latent space of 3D autoencoders that compress the slice axis and lose detail in reconstruction. We present MRFlow, the first slice-wise autoregressive flow-matching model for report-conditioned 3D brain MRI generation. Following the autoregressive paradigm of video generation, MRFlow encodes each slice independently with a 2D autoencoder and generates the series slice by slice. Reports condition the model through token-level cross-attention and a pooled global embedding, while learned class embeddings encode sequence type and acquisition plane. On 1,000 MR-RATE test series, MRFlow reduces FVD$_{16}$ from 138.7 to 101.1 without guidance and to 78.3 with guidance, and FID-2D from 16.15 to 14.12 and 10.55, relative to the best of five report-conditioned baselines. The generated series represent report findings and a pathology classifier trained on real data recognizes them with a macro AUROC of 0.791. As a source of training data, MRFlow improves downstream pathology classification nearly twi",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "방사선 보고서로부터 자기회귀 방식으로 3D 뇌 MRI를 생성하는 MRFlow를 다룬다.",
+        "reason": "보고서 조건 생성으로 데이터 공유 제약을 보완하려는 점이 참고가 된다.",
+        "clinical": "합성 영상의 임상 유용성과 충실도는 확인 불가다.",
+        "variables": "허용된 열에 뇌 MRI나 보고서가 없어 적합하지 않다.",
+        "model": "ZeroR은 영상 생성 모델이 아니라 비교 대상이 되지 않는다.",
+        "requirements": "뇌 MRI와 보고서 쌍, 생성 모델 학습 자원이 필요하다.",
+        "limitations": "모달리티가 달라 촬영 방향 기준과의 관련성을 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.20110v2",
+      "title": "ToothFairy-VQA: Ontology-Driven Visual Question Answering on 3D Maxillofacial CBCT",
+      "authors": [
+        "Kevin Marchesini",
+        "Nicola Morelli",
+        "Costantino Grana",
+        "Federico Bolelli"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.20110v2",
+      "abstract": "Medical vision-language models (Med-VLMs) have made substantial progress in visual question answering (VQA) on 2D images, yet extending these capabilities to 3D medical imaging remains challenging due to the scarcity and high cost of annotated volumetric data. In dentistry, existing CBCT vision-language research has primarily focused on radiology report generation, with poor results, while VQA, offering a more targeted and easier-to-evaluate approach, remains unexplored. To address this gap, we introduce ToothFairy-VQA, a dataset including 140,147 question-answer pairs from 622 maxillofacial CBCT scans, coming from ToothFairy4. In order to build the dataset, we define an ontology that unifies segmentation masks and radiology reports into patient knowledge graphs. These graphs enable clinicians to resolve inconsistencies between the two annotation sources and are then queried to generate reliable question-answer pairs. Given the challenges of evaluating heterogeneous VQA answers, we also introduce ToothFairy-Bench, which defines task-specific metrics for structured answers and a clinician-calibrated metric for free-text descriptions. Using this benchmark, we evaluate four open-weight 3D medical VLMs in zero-shot and fine-tuned settings, with blind controls assessing reliance on linguistic priors. Fine-tuning on ToothFairy-VQA substantially improves performance, demonstrating the dataset's utility for adapting existing models to dental CBCT. The code is publicly released at htt",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "악안면 CBCT 3D 영상에서 온톨로지 기반 시각 질의응답 ToothFairy-VQA를 제시한다.",
+        "reason": "3D 치과 영상 VQA 데이터 구축 사례로 참고할 수 있다.",
+        "clinical": "치과 영상 판독 지원 가능성은 있으나 임상 효과는 확인 불가다.",
+        "variables": "허용된 열은 흉부 X선 관련이라 CBCT 질의응답과 맞지 않는다.",
+        "model": "ZeroR은 영상 판독이 아니어서 Med-VLM 평가와 직접 비교되지 않는다.",
+        "requirements": "3D CBCT 영상, 온톨로지 기반 질의응답 쌍과 모델 자원이 필요하다.",
+        "limitations": "촬영 방향 기준과의 관련성을 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.19862v1",
+      "title": "Anatomy-Guided Tokenization for 3D Medical Vision-Language Learning",
+      "authors": [
+        "Fabian Ozga",
+        "Wenxuan Li",
+        "Pedro R. A. S. Bassi",
+        "Zongwei Zhou",
+        "Arkadiusz Sitek"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.19862v1",
+      "abstract": "Uniform patching and raster serialization in 3D medical vision--language models allocate tokens independently of anatomy and can interleave organ-specific evidence with background. We introduce the Anatomy-Guided Vision--Language Model (AG-VLM), which uses internally predicted anatomy to guide token allocation, sequence construction, and feature aggregation. Adaptive patching allocates finer spatial resolution to anatomical structures and reduces token allocation to background regions. Anatomical token sorting groups tokens by organ identity while retaining spatial ordering within each organ, forming contiguous anatomical subsequences for a bidirectional state-space backbone. An anatomy-guided readout then aggregates contextualized organ representations for alignment with corresponding radiology report text. These components integrate anatomical localization and volumetric encoding within a single network, without requiring externally supplied segmentation masks at inference. We train AG-VLM on two publicly available datasets, Merlin and CancerVerse, and evaluate zero-shot and supervised disease classification, alongside downstream anatomical segmentation probing. Qualitative comparisons further show that AG-VLM grounds zero-shot classification in the relevant anatomy, concentrating finding-specific score contributions within the target organs, while competing VLMs exhibit more diffuse and off-organ activations. Code for AG-VLM is publicly available at https://github.com/gmum",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "해부학 정보로 토큰 배치를 유도하는 3D 의료 시각-언어 모델 AG-VLM을 제안한다.",
+        "reason": "해부학 기반 토큰화라는 구조적 아이디어가 3D 모델 설계에 참고가 된다.",
+        "clinical": "장기별 근거 분리가 판독 정확도에 기여하는지는 확인 불가다.",
+        "variables": "3D 볼륨과 해부학 정보가 필요해 허용된 열과 맞지 않는다.",
+        "model": "ZeroR은 영상 판독이 아니라 이 모델과 비교하기 어렵다.",
+        "requirements": "3D 영상, 해부학 분할 예측과 시각-언어 학습 자원이 필요하다.",
+        "limitations": "2D 흉부 X선 촬영 방향과의 관련성을 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "pubmed:43198236",
+      "title": "Generating synthetic computed tomography for radiotherapy: SynthRAD2025 challenge report.",
+      "source": "PubMed",
+      "venue": "Medical image analysis",
+      "year": 2026,
+      "authors": [
+        "Rogowski",
+        "Terpstra",
+        "Wahl",
+        "Kamp",
+        "van der Bijl"
+      ],
+      "doi": "10.1016/j.media.2026.104403",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43198236/",
+      "abstract": "Radiation therapy (RT) requires precise dose delivery to tumors while sparing surrounding healthy tissues over multiple fractions. Computed tomography (CT) is fundamental for treatment planning, providing the electron density necessary for accurate dose calculation. However, repeated CT acquisitions introduce additional radiation exposure and logistical burdens, particularly within adaptive radiotherapy workflows. While magnetic resonance imaging (MRI) offers superior soft-tissue contrast, it lacks electron density information. Conversely, cone-beam CT (CBCT) enables daily three-dimensional imaging at the treatment unit but requires correction for reliable dose calculation. Synthetic CT (sCT) generation addresses these limitations by converting MRI or CBCT into CT-equivalent images with accurate Hounsfield Unit (HU) values, enabling MRI-only RT and CBCT-based adaptive workflows. Building on the SynthRAD2023 framework, the SynthRAD2025 challenge benchmarked sCT generation methods on a significantly larger multi-center dataset. This cohort included 2362 patients from five European centers and covered three anatomically complex regions: head and neck, thorax, and abdomen. The challenge was divided into two tasks: MRI-to-CT (890 cases) and CBCT-to-CT (1472 cases). Evaluation of sCT included image similarity metrics (MAE, PSNR, MS-SSIM), automatic segmentation from sCT (Dice, HD95), and dosimetric accuracy derived from photon and proton treatment plans. The challenge attracted sub",
+      "relevance": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+      "review": {
+        "introduction": "방사선치료 계획용 합성 CT 생성을 다룬 SynthRAD2025 챌린지 보고서다.",
+        "reason": "MRI 기반 합성 CT 연구의 현황을 파악하는 참고 자료가 된다.",
+        "clinical": "반복 CT 촬영의 선량과 부담을 줄일 가능성이 있으나 결과는 확인 불가다.",
+        "variables": "허용된 열은 합성 CT 과제와 무관하다.",
+        "model": "ZeroR은 영상 생성 모델이 아니라 비교 대상이 되지 않는다.",
+        "requirements": "짝지어진 MRI와 CT, 선량 계산 평가 체계가 필요하다.",
+        "limitations": "흉부 X선 촬영 방향과의 관련성을 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.19815v1",
+      "title": "LesionParse: Learning 3D Lesion Segmentation from Masks and Routine Radiology Reports through Visual Understanding",
+      "authors": [
+        "Maximilian Rokuss",
+        "Jeya Maria Jose Valanarasu",
+        "Naoto Usuyama",
+        "Juan Manuel Zambrano Chaves",
+        "Theodore Zhengde Zhao"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.19815v1",
+      "abstract": "Delineating lesions in 3D CT underpins cancer staging and treatment monitoring, but models generally learn this task from annotated voxel masks, which are costly and teach models where lesions are without necessarily teaching them what they represent. In contrast, routine radiology reports provide rich, largely untapped clinical supervision, describing the location, appearance, and characteristics of lesions, as well as clinically relevant negative findings. Yet only a small fraction of CT exams have segmentation masks, while most have reports. We present LesionParse, a framework that learns 3D lesion segmentation jointly from both sources through visual understanding. We formulate segmentation and report understanding as question answering, so that the model learns what to look for alongside where to segment. To connect these tasks, we introduce query-conditioned spatial gates that focus shared 3D features on relevant regions, so that report answers train the same features from which masks are decoded. Trained on 21.7K annotated volumes and 315K real-world CT-report pairs from 70K cancer patients, LesionParse sets a new state of the art on seven held-out CT cohorts, surpassing the previous best model by 9.8 mean Dice and 8.8 lesion-wise detection F1. It nearly doubles the strongest prior model when asked separately for primary tumors, lymph nodes, and metastases in the same scan, and leads at every rarely annotated anatomical site. Compared with training on masks alone, addi",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "마스크와 일상 보고서로부터 3D CT 병변 분할을 학습하는 LesionParse를 제안한다.",
+        "reason": "보고서를 분할 학습의 감독 신호로 쓰는 점이 참고가 된다.",
+        "clinical": "암 병기 설정과 치료 모니터링에 관련되나 실제 효과는 확인 불가다.",
+        "variables": "3D CT와 마스크, 보고서가 필요해 허용된 열과 맞지 않는다.",
+        "model": "ZeroR은 분할 모델이 아니라 이 연구와 비교하기 어렵다.",
+        "requirements": "3D CT 영상, 병변 마스크와 보고서 및 학습 자원이 필요하다.",
+        "limitations": "촬영 방향 기준과의 관련성을 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.19564v1",
+      "title": "RACE: Reliability-Aware Clinical Evidence Collaboration for Longitudinal Radiology Report Generation",
+      "authors": [
+        "Qingqing Gao",
+        "Yijian Fan",
+        "Tengfei Liu",
+        "Boyue Wang",
+        "Zhongfan Sun"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.19564v1",
+      "abstract": "Radiology report generation (RRG) aims to produce clinically accurate diagnostic descriptions from medical images. In longitudinal RRG, a key challenge is not only to model current abnormalities and their temporal evolution, but also to reliably transfer multimodal clinical evidence to a large language model (LLM). Existing methods mainly focus on longitudinal evidence extraction and fusion, while overlooking the heterogeneous reliability of disease-specific evidence. Moreover, discrete disease predictions used for explicit clinical guidance may compress fine-grained pathological and temporal information and propagate uncertain predictions into unsupported statements. To address these limitations, we propose RACE, a reliability-aware representation-level interface for longitudinal RRG. RACE extracts complementary disease-state and disease-progression evidence, independently estimates the predictive reliability of the two evidence streams, and constructs a structured clinical prefix that attenuates low-reliability content while preserving fine-grained clinical semantics. A reliability-weighted evidence-report consistency objective further aligns report-side semantics with trustworthy evidence, providing complementary control over evidence injection and semantic preservation. Experiments demonstrate that RACE achieves superior clinical efficacy while maintaining competitive language generation performance.",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "종단 방사선 보고서 생성에서 근거의 신뢰도를 고려한 협업 틀 RACE를 제안한다.",
+        "reason": "시간에 따른 변화를 다루는 보고서 생성 설계가 참고가 된다.",
+        "clinical": "정확한 경과 기술에 도움이 될 수 있으나 성능은 확인 불가다.",
+        "variables": "종단 영상과 보고서가 필요해 허용된 두 열만으로는 부족하다.",
+        "model": "ZeroR은 보고서 생성 모델이 아니어서 직접 비교되지 않는다.",
+        "requirements": "종단 영상과 보고서 쌍, 대규모 언어 모델 연동 환경이 필요하다.",
+        "limitations": "초록에서 촬영 방향과의 관련성을 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.18862v2",
+      "title": "LesionCompass: Probing Location Understanding in Text-Prompted 3D Medical Models",
+      "authors": [
+        "Théo Danielou",
+        "Antoine Saporta",
+        "Pierre Manceron",
+        "Corentin Dancette"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.18862v2",
+      "abstract": "In medical imaging, text-prompted 3D segmentation models and 3D vision--language models (VLMs) promise natural-language interaction for radiologists, yet their benchmarks name organs or lesion classes or use whole reports, so whether they use anything beyond a class name remains untested. We test this with prompts that differ only in the location they state, following radiological conventions. LesionCompass converts lesion segmentation datasets into prompts and questions built so that each designates exactly its target lesions, and a model ignoring the location is penalized. Applied to AbdomenAtlas 3.0 and LIDC-IDRI, it yields LesionLoc-BodyCT: 4,257 CT scans, 14,737 lesions across five thoracic and abdominal organs, 60,877 text--mask pairs and 37,167 questions. Zero-shot, most dedicated models we tested fail to use the stated location, whereas a frontier LLM agent can, and training on LesionLoc-BodyCT partly closes this gap. LesionCompass' code and LesionLoc-BodyCT's data are publicly available at https://github.com/raidium-med/LesionCompass.",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "위치만 다른 프롬프트로 3D 텍스트 유도 모델의 위치 이해를 점검하는 LesionCompass를 소개한다.",
+        "reason": "위치 표현 이해를 검증하는 설계가 모델 점검 관점에서 참고가 된다.",
+        "clinical": "방사선 관례에 따른 위치 서술을 다루나 임상 가치는 확인 불가다.",
+        "variables": "3D 병변 분할 데이터가 필요해 허용된 열과 맞지 않는다.",
+        "model": "ZeroR은 영상 판독이 아니어서 텍스트 유도 모델과 비교할 수 없다.",
+        "requirements": "병변 분할 데이터셋, 위치 프롬프트, 3D 모델이 필요하다.",
+        "limitations": "병변 위치는 흉부 X선 촬영 방향과 다른 개념이라 관련성을 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.18634v1",
+      "title": "SQuARe: Robust Study-Level Radiology Models from Any Frozen Volume Encoder",
+      "authors": [
+        "Lucien Auriol-Delpla",
+        "Baptiste Callard",
+        "Julien Khlaut",
+        "Corentin Dancette"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.18634v1",
+      "abstract": "A radiologist reads all volumes of an MRI or CT study before reporting its findings, such as a tumour or an infarct. However, most medical foundation encoders process a single volume. Extending them to whole studies is hard: the volumes of a clinical study are unregistered and vary in number, their sequences are often missing or mislabelled, and many ways of combining the volumes assume otherwise. While some models pretrained on whole studies encode all volumes jointly, doing so is costly in compute, both in training and at inference. We introduce SQuARe (Study QUery Attentive REadout), a readout that requires neither these assumptions nor joint encoding. A small set of learned queries cross-attends to the tokens of all volumes, each encoded separately, and turns any frozen single-volume encoder into a study-level finding classifier, with no pretraining on whole studies. Across eight encoders, SQuARe outperforms the alternatives on 11 of 13 encoder-dataset pairs, and stays on par or better with missing sequences or few training studies. On brain MRI, SQuARe raises macro AUC over 37 findings from 79.5 with one volume to 89.3 with all patch tokens, above every other readout and even above the study embedding of the same encoder, itself pretrained on whole studies (86.3). SQuARe's gradient-weighted attention highlights the volumes and regions behind each prediction: on expert-segmented lesions, its peak lies inside the lesion in 76% of studies, against 64% for the best alternati",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "고정된 볼륨 인코더로부터 검사 단위 영상 모델을 만드는 SQuARe를 제안한다.",
+        "reason": "여러 볼륨과 결측 시퀀스를 다루는 점이 검사 단위 분석에 참고가 된다.",
+        "clinical": "실제 판독처럼 검사 전체를 보는 방식이나 효과는 확인 불가다.",
+        "variables": "MRI와 CT 다중 볼륨이 필요해 허용된 열과 맞지 않는다.",
+        "model": "ZeroR은 영상 판독이 아니어서 이 방법과 비교하기 어렵다.",
+        "requirements": "검사 단위 다중 볼륨 데이터와 사전학습된 볼륨 인코더가 필요하다.",
+        "limitations": "볼륨 시퀀스 문제이며 흉부 X선 촬영 방향과의 관련성은 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.18461v1",
+      "title": "TBDM: Temporal Boundary Distillation Module for Surgical Gesture Segmentation",
+      "authors": [
+        "Ezem Sura Ekmekci",
+        "S{é}batien Frey",
+        "Snehashis Majhi",
+        "Khodor Hamadi",
+        "Herv{é} Delingette"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.18461v1",
+      "abstract": "Purpose: Achieving fine-grained understanding of surgical gestures remains a fundamental challenge in computer vision, due to the subtle and temporally overlapping nature of surgical motions. Gesture boundaries, where transitions between surgical actions occur, present challenges for precise temporal localization. We propose a temporal boundary analysis framework that improves overall surgical gesture segmentation by explicitly modeling transitions between actions. While most existing methods rely on both RGB and kinematic data, our approach operates on RGB-only video, without requiring additional annotations or computational overhead at inference. Methods: We introduce a Temporal Boundary Distillation Module (TBDM) that leverages privileged information during training to learn boundary-aware features. TBDM employs cross-attention between class-present and class-absent temporal regions derived from ground-truth annotations, explicitly encoding transition information. A lightweight projection layer learns boundary-aware features through knowledge distillation from TBDM, supervised by classification and distillation loss (MSE). At inference, only the trained projection layer is required, resulting in no additional computational cost. Results: We evaluated TBDM on CholecT50 and RARP-45 surgical datasets. TBDM consistently improved baseline models across all metrics, achieving up to +8.5 edit score improvement on CholecT50. On RARP-45, our approach achieved state-of-the-art edit ",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "수술 제스처 분할에서 전환 경계를 정교화하는 시간 경계 증류 모듈 TBDM을 제안한다.",
+        "reason": "시간 경계 모델링 기법이 수술 영상 분석에 참고가 된다.",
+        "clinical": "수술 동작 이해에 쓰일 수 있으나 임상 효과는 확인 불가다.",
+        "variables": "수술 영상 시계열이 필요해 허용된 열과 맞지 않는다.",
+        "model": "ZeroR은 영상 판독이 아니어서 이 모듈과 비교할 수 없다.",
+        "requirements": "수술 영상 프레임과 제스처 주석, 시간 모델 학습 환경이 필요하다.",
+        "limitations": "방사선 영상이 아니며 촬영 방향과의 관련성을 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    }
+  ],
+  "fixed_model": "ZeroR",
+  "profile_source": "research/analysis/_profile/data-profile.json",
+  "batches": [
+    {
+      "generated_at": "2026-12-21T04:43:58+00:00",
+      "specialty": "영상의학과",
+      "preset": "radiology",
+      "query": "\"chest radiograph\" OR \"radiology\" OR \"clinical validation\"",
+      "venues": [
+        "Radiology",
+        "Radiology: Artificial Intelligence",
+        "European Radiology",
+        "Medical Image Analysis",
+        "MICCAI",
+        "IPMI",
+        "MIDL"
+      ],
+      "source": "OpenAlex + arXiv + PubMed",
+      "warnings": [],
+      "fixed_model": "ZeroR",
+      "profile_source": "research/analysis/_profile/data-profile.json",
+      "ids": [
+        "arxiv:2612.30409v1",
+        "arxiv:2612.30349v1",
+        "arxiv:2612.29117v1",
+        "arxiv:2612.28685v1",
+        "pubmed:42701129",
+        "arxiv:2612.27086v1",
+        "pubmed:42613470",
+        "arxiv:2612.26318v1",
+        "pubmed:42573780",
+        "arxiv:2612.25596v1",
+        "arxiv:2612.22637v1",
+        "arxiv:2612.22081v1",
+        "arxiv:2612.20110v2",
+        "arxiv:2612.19862v1",
+        "pubmed:43198236",
+        "arxiv:2612.19815v1",
+        "arxiv:2612.19564v1",
+        "arxiv:2612.18862v2",
+        "arxiv:2612.18634v1",
+        "arxiv:2612.18461v1"
+      ]
+    }
+  ]
+}
