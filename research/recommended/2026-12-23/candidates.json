@@ -1,0 +1,631 @@
+{
+  "generated_at": "2026-12-23T05:22:04+00:00",
+  "specialty": "영상의학과",
+  "preset": "radiology",
+  "query": "\"chest radiograph\" OR \"radiology\" OR \"clinical validation\"",
+  "venues": [
+    "Radiology",
+    "Radiology: Artificial Intelligence",
+    "European Radiology",
+    "Medical Image Analysis",
+    "MICCAI",
+    "IPMI",
+    "MIDL"
+  ],
+  "source": "OpenAlex + arXiv + PubMed",
+  "warnings": [],
+  "candidates": [
+    {
+      "id": "arxiv:2612.36975v1",
+      "title": "Ossa: A compact vision-language model trained on 2.36 million question-answer pairs for musculoskeletal radiograph interpretation",
+      "authors": [
+        "Jihun Kim",
+        "Dong Hyun Kim",
+        "Youngmin Kim",
+        "Geonhee Lee",
+        "Chungmu Jun"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.36975v1",
+      "abstract": "Most artificial intelligence systems for musculoskeletal radiographs address one region and one finding, and the field lacks the large image-report and question-answer collections that underpin chest radiograph vision-language models (VLMs). Here we show that a compact VLM fine-tuned on curated multisource data can interpret musculoskeletal radiographs across body regions and tasks. We converted hospital reports, public labels, literature figures and CT projections into 2.36 million question-answer pairs and fine-tuned Ossa, a 4-billion-parameter VLM for nine body regions. Across standardized evaluations against 24 open VLMs (2-321 billion parameters), Ossa had the highest internal AUROC on all ten appendicular findings (mean 0.883 versus 0.759), the highest mean spine AUROC (0.768 versus 0.714; ten open VLMs compared), the highest AUROC on most external test sets, and the best knee osteoarthritis grading and hip-fracture localization. Six readers evaluated 100 of its reports, rating them clinically acceptable in 72.5% of assessments (69.5-74.0% by reader group). After prospective validation, Ossa could support the initial interpretation of musculoskeletal radiographs on site, keeping patient data within the institution.",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "근골격계 방사선 영상의 여러 부위와 과제를 해석하는 소형 시각언어모델을 개발한 연구이다.",
+        "reason": "다기관 자료 구축과 외부 검증, 판독자 평가를 함께 제시해 평가 설계를 참고할 만하다.",
+        "clinical": "기관 내 초기 판독 지원 가능성을 제시하지만 초록은 전향적 검증이 필요하다고 밝힌다.",
+        "variables": "findings_label과 view_position만으로는 근골격계 영상과 질문응답 자료를 구성할 수 없다.",
+        "model": "ZeroR은 다수 클래스 기준선이라 논문의 시각언어모델 판독 성능을 대신할 수 없다.",
+        "requirements": "근골격계 영상, 판독문 또는 질문응답 쌍, 모델 학습 자원, 판독자 평가가 추가로 필요하다.",
+        "limitations": "초록에서 촬영 방향별 분석을 확인할 수 없어 비교 기준과의 관련성을 판단할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.36713v1",
+      "title": "mcDINO: Revisiting the Need for Domain-Specific Pretraining in Scientific Imaging",
+      "authors": [
+        "Paul Jünger",
+        "Matilde Fonseca",
+        "Neerav Karani",
+        "Moritz Stammel",
+        "Alejandro Ungria Hirte"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.36713v1",
+      "abstract": "Scientific imaging increasingly relies on foundation models pretrained on domain-specific data. Yet such datasets are costly to assemble, and since channels vary in number and meaning even within a field, the resulting models do not always transfer across datasets. We revisit the question of whether domain-specific pretraining is necessary at all by adapting a single foundation model pretrained on natural images, which are far more abundant. Such models expect three color channels, and we find that the fusion depth, i.e. where in the backbone the channels of a scientific image are combined, decides whether the adaptation works. In controlled experiments, early fusion breaks down as channels are added, and late fusion as tasks require reasoning across channels. We therefore propose multichannel DINO (mcDINO), which adapts DINOv3 through mid fusion: the first blocks process each channel separately, the remaining blocks process them jointly. Channel representations are most aligned near the best fusion depth, which gives a label-free starting point for choosing it on new datasets. Without any domain-specific pretraining, mcDINO is best or within one point of the best specialized model on 14 of 16 multichannel benchmarks across microscopy, remote sensing and radiology. In radiology, it also outperforms the best entries with published methods on the hidden test sets of the PI-CAI and MAMA-MIA challenges. The exception is H&E histopathology, where millions of slides share one stand",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "자연영상 사전학습 모델을 다채널 과학 영상에 적응시켜 분야별 사전학습의 필요성을 검토한다.",
+        "reason": "채널 융합 깊이를 통제 실험으로 분석해 의료영상 모델 적응 방법을 검토하는 데 도움이 된다.",
+        "clinical": "영상의학 과제 결과를 포함하지만 실제 임상 유용성은 초록만으로 확인할 수 없다.",
+        "variables": "허용된 두 열에는 다채널 영상 정보가 없어 융합 깊이 실험에 적합하지 않다.",
+        "model": "ZeroR은 영상 특징을 학습하지 않으므로 mcDINO의 적응 방식을 평가할 수 없다.",
+        "requirements": "다채널 영상, 과제별 정답, DINOv3 가중치와 학습용 계산 자원이 필요하다.",
+        "limitations": "촬영 방향을 다룬 근거가 초록에 없어 비교 기준과의 관련성을 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.36374v1",
+      "title": "Benchmark accuracy conceals visual and textual vulnerabilities in vision-language models for pathology",
+      "authors": [
+        "Zhaoming Han",
+        "Linfang Guo",
+        "Fengchun Liu",
+        "Xujie Sun",
+        "Linghan Cai"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.36374v1",
+      "abstract": "Vision-language models are increasingly considered for diagnostic support in pathology, but clinical use requires answers reliably grounded in image evidence, not merely correct responses. We therefore introduce a pathology benchmark that evaluates vision-language models across three dimensions: accuracy, visual resistance and textual resistance. Using six tasks comprising 9,600 original and perturbed evaluation instances, it distinguishes answer correctness from resistance to interference. Across 16 models spanning four categories: closed-source general-purpose, open-source general-purpose, pathology-specialized and general medical, we found that models could answer correctly without images, were susceptible to conflicting text and inconsistently adjusted their responses when images or correct answer options were absent. Pathology-specialized models showed lower aggregate visual and textual resistance than general-purpose models, while models with similar accuracy exhibited different vulnerabilities. Prompting produced task-dependent gains, but no strategy consistently improved performance across all evaluated tasks. These findings indicate that neither high benchmark accuracy nor pathology specialization alone establishes readiness for diagnostic support. By exposing mismatches between answer accuracy and reliable responses to visual and textual evidence, our benchmark provides a basis for model selection and targeted improvement before clinical validation in pathology.",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "병리 시각언어모델의 정확도와 시각 및 텍스트 간섭에 대한 저항성을 함께 평가하는 연구이다.",
+        "reason": "정답률만으로 드러나지 않는 취약성을 점검하는 평가 틀을 제시한 점에서 볼 만하다.",
+        "clinical": "진단 보조에 쓰기 전 영상 근거에 기반한 응답인지 확인할 필요성을 보여 준다.",
+        "variables": "findings_label과 view_position은 병리 영상이나 교란 질문을 제공하지 않아 적합하지 않다.",
+        "model": "ZeroR은 영상과 질문을 처리하지 않아 시각 및 텍스트 저항성 평가에 맞지 않는다.",
+        "requirements": "병리 영상, 원본 및 교란 평가 문항, 비교할 시각언어모델이 필요하다.",
+        "limitations": "병리 영상 연구이며 초록에 촬영 방향 관련 근거가 없어 관련성을 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.36356v1",
+      "title": "Does GPT-6.3 Astra End the Era of Task-Specific Models in Medical Imaging? An Empirical Study Across Multiple Tasks and Datasets",
+      "authors": [
+        "Bangwei Guo",
+        "Guoning Zhang",
+        "Yang Zhou",
+        "Difei Gu",
+        "Jiaojiao Han"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.36356v1",
+      "abstract": "Medical image analysis has long relied on specialist models developed for individual tasks. The emergence of increasingly capable general-purpose multimodal large language models (MLLMs), such as GPT-6.3 Astra, raises a fundamental question: Do we still need task-specific models in medical imaging? To investigate this question, we conduct a large-scale, multi-dataset empirical study across 19 public datasets and a private clinical cohort, comparing GPT-6.3 Astra with 41 medical baselines across multimodal question answering, radiology report generation, image classification, and segmentation. Without task-specific fine-tuning, Astra demonstrates remarkable capabilities across all four tasks, outperforming several medical MLLMs and competing with specialized models. Perhaps most surprisingly, Astra can directly generate anatomical contours, approaching the best specialists on several large organs and surpassing multiple dedicated segmentation models. This capability also extends to previously unreleased clinical data. Although specialists retain considerable advantages in classification and fine-grained segmentation, our findings suggest that general-purpose MLLMs are beginning to overcome the long-standing barriers to medical image analysis without explicit task-specific training, opening new possibilities for the development of medical AI.",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "범용 멀티모달 모델이 의료영상의 과제별 전문 모델을 대체할 수 있는지 비교한 연구이다.",
+        "reason": "여러 과제와 자료에서 범용 모델과 전문 모델의 강약점을 함께 살펴볼 수 있다.",
+        "clinical": "분류와 세밀한 분할에서는 전문 모델의 우위가 남는다고 보고해 도입 판단에 참고된다.",
+        "variables": "허용된 두 열만으로는 보고서 생성, 분할, 영상 분류 비교를 수행할 수 없다.",
+        "model": "ZeroR은 분류의 최소 기준선일 뿐이며 멀티모달 모델이나 전문 모델을 대신할 수 없다.",
+        "requirements": "원 영상과 과제별 정답, 분할 마스크, 비교 대상 모델의 이용 권한이 필요하다.",
+        "limitations": "초록에서 촬영 방향에 따른 비교를 확인할 수 없어 비교 기준과의 관련성은 알 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "pubmed:42701129",
+      "title": "Robot-assisted CT-guided interventions: Where are we now and where are we going?",
+      "source": "PubMed",
+      "venue": "European radiology",
+      "year": 2027,
+      "authors": [
+        "O'Dwyer",
+        "Temperley",
+        "O'Sullivan",
+        "Sheahan"
+      ],
+      "doi": "10.1007/s00330-026-12850-8",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42701129/",
+      "abstract": "Computed tomography (CT)-guided interventions are central to interventional radiology (IR) but remain highly operator-dependent. Robotic assistance has been proposed to improve needle accuracy, reproducibility and radiation safety. While robotics are well established in surgery, their role in CT-guided IR remains evolving. This review synthesises current evidence, maps robotic CT-guided interventions onto the IDEAL framework for procedural innovation, and evaluates where these systems provide measurable clinical value. A narrative review was conducted according to established recommendations for high-quality narrative reviews and informed by SANRA principles. PubMed, Scopus and clinical trial registries were searched for studies evaluating robotic CT-guided percutaneous interventions. Evidence from preclinical, feasibility and comparative clinical studies was synthesised qualitatively and interpreted using the IDEAL framework. Preclinical studies consistently demonstrate improved targeting accuracy and fewer needle adjustments compared with freehand techniques. Clinical studies and systematic reviews support feasibility and safety across biopsy and ablation applications, with current clinical evidence concentrated in the liver, lung, kidney, and musculoskeletal system, particularly for long, oblique, and out-of-plane trajectories. Operator radiation exposure is frequently reduced, while procedure time and patient dose effects are variable. Most published studies correspond to",
+      "relevance": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+      "review": {
+        "introduction": "CT 유도 중재시술에서 로봇 보조의 근거와 임상적 가치를 정리한 서술적 고찰이다.",
+        "reason": "로봇 시술 근거를 혁신 평가 단계에 대응시켜 도입 현황을 파악하는 데 유용하다.",
+        "clinical": "바늘 정확도와 시술자 방사선 노출 등 중재영상의학의 실제 관심사와 관련된다.",
+        "variables": "findings_label과 view_position에는 시술 경로나 로봇 사용 정보가 없어 적합하지 않다.",
+        "model": "ZeroR 분류 기준선은 문헌 고찰이나 로봇 시술 평가에 적용할 수 없다.",
+        "requirements": "시술 기록, 바늘 정확도, 방사선량, 합병증 등 시술 결과 자료가 필요하다.",
+        "limitations": "CT 중재시술 고찰로 흉부 X선 촬영 방향과의 관련성을 초록에서 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.35396v1",
+      "title": "AI readers of medical images share more misses with each other than with human readers",
+      "authors": [
+        "Soroosh Tayebi Arasteh",
+        "Sven Nebelung",
+        "Daniel Truhn"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.35396v1",
+      "abstract": "Two clinicians can independently interpret the same medical image to reduce the risk of missing an abnormality. Screening trials now test artificial intelligence (AI) as one reader. Replacing both clinicians requires knowing whether two AI systems miss the same abnormalities. However, to our knowledge, no medical imaging study has compared shared misses between AI pairs and human-AI pairs. In this study, we used more than 280,000 images from 8 modalities and 34 datasets. We compared 45 AI readers with the existing expert annotations of 7 of these datasets, in chest radiography, head computed tomography, and prostate pathology. We measured shared misses and the proportion of a reader's misses detected by its partner. At matched false positive rates, radiologist-level AI readers caught nearly as many of an annotator's misses as another annotator (median difference at least -0.046 in every dataset). After an AI reader, however, an annotator caught more misses than another AI reader from a different developer or model family in 6 of the 7 datasets (significantly in 3). Two AI readers from different developers or model families shared more misses beyond chance than an AI reader and an annotator in all 7 datasets (significantly in 6). Among 79 controlled chest radiograph models, pairs trained on images from one source shared more misses beyond chance. So one AI system could replace a human reader more readily than a second AI system could replace the other. Researchers could use sh",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "AI 판독자끼리와 사람과 AI 사이에서 놓치는 이상 소견이 얼마나 겹치는지 비교한다.",
+        "reason": "이중 판독에서 AI의 대체 역할을 판단할 때 오류의 중복을 고려하게 해 준다.",
+        "clinical": "선별검사에서 두 판독자를 모두 AI로 바꾸는 설계의 누락 위험과 직접 관련된다.",
+        "variables": "허용된 두 열에는 판독자별 예측이 없어 공유 누락을 분석할 수 없다.",
+        "model": "ZeroR은 단일 다수 클래스 기준선이라 판독자 간 누락 중복 분석에 적합하지 않다.",
+        "requirements": "동일 영상에 대한 전문가 주석과 여러 AI 판독자의 점수 및 동일 위양성률 설정이 필요하다.",
+        "limitations": "흉부 X선을 포함하지만 초록에 촬영 방향별 분석이 없어 관련성을 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "pubmed:42613470",
+      "title": "Automatic extraction of structured information from brain MRI reports using an open-weight large language model.",
+      "source": "PubMed",
+      "venue": "European radiology",
+      "year": 2027,
+      "authors": [
+        "Mouheb",
+        "Pomp",
+        "Manenti",
+        "de Haan",
+        "Faghir"
+      ],
+      "doi": "10.1007/s00330-026-12821-z",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42613470/",
+      "abstract": "Automatic data extraction from free-text radiology reports enables large-scale research, but few studies assessed the performance of large language models (LLMs) on Dutch neuroradiology reports. We analyzed 947 brain MRI reports from a tertiary memory clinic (2016-2021), authored by consultant neuroradiologists. Trained medical students annotated thirty variables; 100 reports were double annotated to assess inter-rater reliability. We evaluated the performance of the open-weight LLM LLaMA 3.1 using different languages (Dutch vs English translation) and few-shot prompting with different example selection strategies. Performance was evaluated using balanced accuracy for categorical variables, accuracy and mean absolute error for counts, and text similarity for free text. Metrics were computed across 10 random splits of the 947 reports. LLaMA 3.1 demonstrated high zero-shot performance for visual rating scores (mean [95% CI]): medial temporal atrophy: 0.90 [0.77-1.00] on the left and 0.96 [0.94-0.99] on the right, Global Cortical Atrophy: 0.87 [0.83-0.91], and Fazekas: 0.94 [0.93-0.96]. Microbleed mentions were detected with 0.93 [0.92-0.95] accuracy, and infarct mentions with 0.82 [0.80-0.84]. Text similarity for lesion location reached 0.95 [0.95-0.96]. Performance was lower for numerical variables: 0.80 [0.78-0.82] for the number of microbleeds and 0.66 [0.63-0.68] for infarcts. English translation yielded comparable results. Few-shot prompting improved performance for numeri",
+      "relevance": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+      "review": {
+        "introduction": "네덜란드어 뇌 MRI 판독문에서 공개 가중치 언어모델로 구조화 정보를 추출한 연구이다.",
+        "reason": "언어와 예시 선택 전략, 변수 유형에 따른 추출 성능 차이를 함께 확인할 수 있다.",
+        "clinical": "기억클리닉 판독문을 대규모 연구 자료로 전환하는 작업에 활용될 가능성이 있다.",
+        "variables": "findings_label과 view_position만으로는 뇌 MRI 판독문 추출을 평가할 수 없다.",
+        "model": "ZeroR은 자유 텍스트를 처리하지 않아 LLaMA 기반 정보 추출을 대신할 수 없다.",
+        "requirements": "비식별 판독문, 사람의 변수 주석, 언어모델 실행 환경이 추가로 필요하다.",
+        "limitations": "판독문 정보 추출 연구로 초록에서 촬영 방향 기준과의 관련성을 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.35079v1",
+      "title": "VetDINOv3: Specialising on Vet Data to Generalise To Human Radiographs",
+      "authors": [
+        "Nicole McNally",
+        "Xiaoli Qiao",
+        "Tim Elsner",
+        "Andre Dourson",
+        "Michael Fitzke"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.35079v1",
+      "abstract": "Recent advances in (medical) computer vision have largely been driven by increasing computational resources, foregoing explicit inductive biases. Explicit inductive data-aware biases and regularisation are now often left to data-scarce regimes. In specialised domains such as veterinary radiology, however, where tens of millions of images are available despite limited domain diversity, neither strategy alone may be optimal. In this work, we combine both paradigms, and show the effectiveness of using the generalist, domain-agnostic, and mostly bias-free pre-training paradigm of DINO, followed by a domain-specific adaptation. For this, we introduce additional data-specific biases and regularisation that help our model to move from pixels towards semantics in veterinary radiology tasks. This specialisation encourages our model to develop a stronger anatomical understanding, leading away from pixels and to a more semantic features. Our resulting model outperforms both existing domain-specific approaches and generalists across downstream tasks. Initially counter-intuitive, our stronger guidance and data biases obtained through specialisation on our data, produce a model that even outperforms specialised human radiograph approaches despite never seeing human radiographs. These findings show that general-purpose scaling principles and carefully designed domain-specific inductive biases are complementary rather than competing strategies.",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "수의 영상에 특화한 DINO 기반 사전학습이 방사선 영상 과제에 주는 효과를 연구한다.",
+        "reason": "범용 사전학습과 분야별 귀납 편향을 결합하는 접근을 검토할 수 있다.",
+        "clinical": "사람 방사선 영상에도 일반화된다고 보고하지만 임상 사용 효과는 확인할 수 없다.",
+        "variables": "허용된 두 열은 표현 학습에 필요한 영상 화소를 담지 않아 적합하지 않다.",
+        "model": "ZeroR은 영상 표현을 학습하지 않으므로 제안 모델의 비교 평가를 대신할 수 없다.",
+        "requirements": "대규모 방사선 영상, 하위 과제 정답, 자기지도학습용 계산 자원이 필요하다.",
+        "limitations": "초록에 촬영 방향을 다룬 내용이 없어 비교 기준과의 관련성을 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "pubmed:42573780",
+      "title": "Letter to the Editor: Autonomous robotic thrombectomy should be considered a near-term frontier for AI-enabled interventional radiology.",
+      "source": "PubMed",
+      "venue": "European radiology",
+      "year": 2027,
+      "authors": [
+        "Robertshaw",
+        "Granados",
+        "Booth"
+      ],
+      "doi": "10.1007/s00330-026-12796-x",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42573780/",
+      "abstract": "",
+      "relevance": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+      "review": {
+        "introduction": "제목상 자율 로봇 혈전제거술을 AI 중재영상의학의 가까운 과제로 보자는 편집인 서신이다.",
+        "reason": "초록이 없어 추천 근거는 중재 로봇 주제에 대한 관심 정도로 제한된다.",
+        "clinical": "제목은 혈전제거술과 관련되지만 구체적인 임상 근거는 확인 불가이다.",
+        "variables": "findings_label과 view_position이 이 서신의 주제를 분석하는 데 적합하다는 근거가 없다.",
+        "model": "ZeroR 적용 대상이 되는 분류 과제는 제목에서 확인할 수 없다.",
+        "requirements": "원문 내용과 시술 자료가 있어야 실행 가능성을 판단할 수 있다.",
+        "limitations": "초록이 비어 있어 촬영 방향 비교 기준과의 관련성을 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.34602v1",
+      "title": "Where Medical Responses First Go Wrong: Logic-Threaded Semantic Tree for Hallucination Detection and Correction",
+      "authors": [
+        "Haonan Qin",
+        "Xiao Song",
+        "Ruiying Chen",
+        "Caifeng Shan",
+        "Yuqi Fang"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.34602v1",
+      "abstract": "Hallucinations in clinical large vision-language model responses arise when claims are unsupported by medical images, patient context, or medical knowledge, and may further cascade toxically when subsequent claims depend on earlier erroneous statements. However, existing methods largely verify clinical claims independently, overlooking both inter-claim dependencies and the multimodal contextual evidence needed to assess each claim. To address these limitations, we propose MedFH, a unified framework for First-Hallucination-aware detection and correction. Specifically, MedFH explicitly models claim dependencies through logic threads over a unified semantic tree, which serves as a structural backbone for query and response sentences and claims. Building on this representation, MedFH subsequently verifies each claim against two complementary sources of evidence: grounding evidence obtained from external tools and predecessor evidence selected through logic threads. Based on the verification results, MedFH locates the first hallucinated claim and uses its direct logical successors as cascade proposals to guide revision from its source sentence onward. We also introduce MedLHallu-Bench, a multimodal benchmark for medical hallucination detection, first hallucination localization, and correction in radiology report generation and diagnostic reasoning. Experiments on MedLHallu-Bench show that MedFH consistently outperforms state-of-the-art baselines, and external evaluation further su",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "의료 시각언어모델 응답에서 첫 환각 주장을 찾아 후속 내용까지 교정하는 방법을 제안한다.",
+        "reason": "주장 사이의 의존 관계를 고려해 환각의 연쇄를 다루는 점이 참고할 만하다.",
+        "clinical": "판독문 생성과 진단 추론에서 근거 없는 서술을 점검하는 문제와 관련된다.",
+        "variables": "허용된 두 열에는 생성 응답이나 주장별 정답이 없어 환각 평가를 할 수 없다.",
+        "model": "ZeroR은 서술형 응답을 만들거나 검증하지 않아 적합하지 않다.",
+        "requirements": "의료영상, 생성 응답, 주장별 환각 주석, 외부 근거 도구가 필요하다.",
+        "limitations": "초록에서 촬영 방향별 검토를 확인할 수 없어 비교 기준과의 관련성은 알 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.34226v1",
+      "title": "ARBITER: Keep What Persists, Catch What Changes in Longitudinal Radiology Report Generation",
+      "authors": [
+        "Tao Yang",
+        "Zhenghao Li",
+        "Jingjing Wei",
+        "Linchao He",
+        "Nan Zhou"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.34226v1",
+      "abstract": "Longitudinal radiology report generation conditions the current report on prior examinations, yet how much each prior statement should be trusted is usually left to implicit feature fusion, and aggregate metrics cannot tell whether the history is used or merely copied: on a longitudinal test set, copying the prior report outperforms most longitudinal methods. We introduce counterfactual history interventions at the exam$\\times$finding level (keep, remove, or swap in another patient's history) and uncover two opposite failure modes: models either ignore the history and lose persistent findings, or inherit it and lose up to 21.0 points on findings that changed. We therefore treat the history as a set of clinical hypotheses to be re-examined finding by finding and propose ARBITER. Shared clinical queries map the prior report and the current image onto a common four-state vocabulary; the predicted conflict decides whether a prior statement is revisited and the relative reliability of the current observation decides how far, and their product forms a bounded, per-finding update gain. Anatomical region-comparison evidence enters the decoder through the same conflict gate. ARBITER achieves the best clinical efficacy and GREEN on MIMIC-CXR and Longitudinal-MIMIC, and the highest accuracy on changed findings while preserving persistent ones. Code is available at https://github.com/yangtaowillv/ARBITER.",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "이전 검사 이력을 소견별로 재검토해 종단 판독문을 생성하는 방법을 제안한다.",
+        "reason": "이력을 무시하거나 그대로 답습하는 실패를 개입 실험으로 구분한 점이 유용하다.",
+        "clinical": "추적 검사에서 지속 소견은 유지하고 변화 소견은 포착해야 하는 요구와 맞닿아 있다.",
+        "variables": "findings_label과 view_position에는 이전 판독문과 검사 순서가 없어 재현에 부족하다.",
+        "model": "ZeroR은 영상과 이전 판독문을 읽지 않아 종단 판독문 생성을 평가할 수 없다.",
+        "requirements": "환자별 연속 영상과 판독문, 소견 상태 정답, 생성 모델 학습 환경이 필요하다.",
+        "limitations": "초록에 촬영 방향에 따른 분석이 없어 비교 기준과의 관련성을 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.33887v1",
+      "title": "Grounding Radiology Reports through Test-Time Latent Adaptation",
+      "authors": [
+        "Shengkun Yan",
+        "Shu Luo",
+        "Yingjun Du",
+        "Mengchen Qian",
+        "Xiaobing Pei"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.33887v1",
+      "abstract": "Generating factual radiology reports requires aligning clinical statements with image evidence. A common approach allocates additional test-time computation to sampling and reranking reports from a frozen vision-language model. We identify a coverage-quality gap in this approach: larger candidate pools recover more correct findings, yet these gains do not reliably translate into more factual selected reports. This observation motivates using evidence to guide the candidate-generating distribution itself. We introduce Evidence-grounded Latent Adaptation (ELA), a test-time framework that optimizes a small, study-specific latent state within a frozen model. Feedback from frozen visual evidence models guides the update by penalizing unsupported assertions and omitted findings. The adapted state then conditions report generation, after which a fixed evidence-based selector chooses the final report. Adaptation requires neither reference reports nor backbone parameter updates, and the latent state is discarded after each study. Experiments across multiple backbones and chest X-ray benchmarks show consistent improvements in report factuality over greedy decoding. Controlled analyses isolate gains from latent adaptation beyond evidence-based selection and show that adapted candidate pools can outperform larger pools from the fixed policy. These findings support evidence-guided adaptation of the generation distribution as a complementary direction for test-time scaling in radiology rep",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "검사별 잠재 상태를 시험 시점에 조정해 흉부 X선 판독문의 사실성을 높이려는 연구이다.",
+        "reason": "후보 재선택을 넘어 생성 분포 자체를 근거로 조정하는 접근을 살펴볼 수 있다.",
+        "clinical": "판독문의 근거 없는 주장과 누락을 줄이는 문제와 관련되나 임상 효과는 확인 불가이다.",
+        "variables": "허용된 두 열만으로는 영상 근거 평가나 판독문 생성을 수행할 수 없다.",
+        "model": "ZeroR은 판독문 생성 모델이 아니므로 잠재 상태 적응을 적용할 수 없다.",
+        "requirements": "흉부 X선 영상, 참조 판독문, 고정 시각언어모델과 시각 근거 모델이 필요하다.",
+        "limitations": "흉부 X선 연구지만 초록에 촬영 방향 언급이 없어 비교 기준 관련성을 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.33710v1",
+      "title": "Talked Out of What They See? Peer Conformity in Vision-Language Models Interpreting Medical Images",
+      "authors": [
+        "Zhuoqin Yang",
+        "Jiansong Zhang",
+        "Yudong Li",
+        "Xiaoling Luo",
+        "Zhicheng Li"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.33710v1",
+      "abstract": "A vision-language model (VLM) that blindly follows its peers can correct every mistake when its peers are right. The same behavior, however, can overturn every correct decision when its peers are wrong. We investigate whether peer explanations amplify both effects in medical image interpretation. Across four VLMs and 2,873 questions from four medical imaging datasets, we systematically vary the explanations supporting a unanimous peer decision while keeping the votes fixed. Replacing explanations containing conspicuous errors with explanations written to be persuasive increases correction rates by 24.0-74.3 percentage points when peers are right and harmful flip rates by 7.0-37.9 percentage points when they are wrong. Both effects occur across all 12 model-task pairs. We further find that peer influence extends to the specific diagnosis a model adopts. On breast ultrasound, switching which of two incorrect diagnoses peers endorse shifts predictions toward the endorsed diagnosis on the same images. Even when visual evidence helps models reach the correct answer independently, they remain susceptible to misleading advice. On chest radiograph questions answered correctly with the image but incorrectly without it, models follow persuasive yet incorrect advice in 90.9-99.5% of cases. These findings highlight a fundamental ambiguity in evaluating collaborative medical AI. Improved correction can reflect greater conformity, making resistance to incorrect advice an essential counterp",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "의료영상 판독에서 동료 설명이 시각언어모델의 답을 얼마나 바꾸는지 조사한다.",
+        "reason": "교정 효과와 유해한 동조를 함께 측정해 협업형 AI 평가에 시사점을 준다.",
+        "clinical": "설득력 있는 오답 조언이 영상 기반 판단을 뒤집을 수 있는 안전 문제를 다룬다.",
+        "variables": "findings_label과 view_position에는 동료 설명이나 모델 응답이 없어 적합하지 않다.",
+        "model": "ZeroR은 조언에 반응하지 않는 다수 클래스 기준선이라 동조 평가에 맞지 않는다.",
+        "requirements": "의료영상 질문응답 자료, 동료 설명 조작안, 여러 시각언어모델이 필요하다.",
+        "limitations": "초록에서 촬영 방향에 따른 차이를 확인할 수 없어 비교 기준 관련성은 알 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.33550v1",
+      "title": "Locating the Root Apex and Root-Filling End on Periapical Radiographs:Heatmap Regression Vs YOLO Baseline",
+      "authors": [
+        "Muhammad Mustafa Shaha",
+        "Safia Baloch",
+        "Hussain Ahmed"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.33550v1",
+      "abstract": "The distance from the end of a root canal filling to the radiographic apex is the main radiographic criterion of endodontic technical quality, yet published deep-learning tools mostly output a quality class rather than the two endpoints. We treat this as multi-instance landmark localisation (root apex and filling end for every root in a periapical radiograph) and ask whether heatmap regression or a YOLO detector is the better representation, as a methods comparison without clinical validation. On 261 public radiographs of undocumented origin we compare a bottom-up heatmap network with nine pseudo-box YOLO configurations and a keypoint-pose model, using 5x5-fold cross-validation grouped by tooth, validation-selected operating points and bootstrap confidence intervals. The median apex-to-filling distance is 21.6 px, so only strict matching radii bear on measurement. At those radii a heatmap advantage over the best detector, YOLOv8n, is not established: F1 66.9% vs. 64.5% at 8 px (difference 2.4, 95% CI 0.5 to 4.3; p = 0.19 after adjustment for 18 tests) and 49.1% vs. 48.7% at 4 px. At the loose, pre-specified 20 px radius the heatmap network leads (81.4% vs. 76.9%; difference 4.5, CI 2.8 to 6.3), in all five repeats and when each source set is held out. Pose regression is clearly worse at strict radii; a learned pairing head and a larger encoder do not help. The filling end is located far more reliably than the apex (mean error 2.7 vs. 7.0 px), which cannot simply be inferred f",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "치근단 방사선 영상에서 치근첨과 충전 끝점을 찾는 두 가지 표현 방식을 비교한다.",
+        "reason": "반복 교차검증과 신뢰구간, 다중검정 보정을 갖춘 방법 비교로 참고할 만하다.",
+        "clinical": "근관 충전 길이 평가와 관련되지만 저자들은 임상 검증이 없다고 밝힌다.",
+        "variables": "허용된 두 열에는 치아 영상의 끝점 좌표가 없어 위치 추정을 할 수 없다.",
+        "model": "ZeroR은 좌표를 추정하지 않으므로 히트맵이나 YOLO 비교를 대신할 수 없다.",
+        "requirements": "치근단 영상과 치근별 끝점 주석, 검출 모델 학습 환경이 필요하다.",
+        "limitations": "치과 끝점 검출 연구로 초록에서 촬영 방향 비교 기준과의 관련성을 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "pubmed:43198236",
+      "title": "Generating synthetic computed tomography for radiotherapy: SynthRAD2025 challenge report.",
+      "source": "PubMed",
+      "venue": "Medical image analysis",
+      "year": 2026,
+      "authors": [
+        "Rogowski",
+        "Terpstra",
+        "Wahl",
+        "Kamp",
+        "van der Bijl"
+      ],
+      "doi": "10.1016/j.media.2026.104403",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43198236/",
+      "abstract": "Radiation therapy (RT) requires precise dose delivery to tumors while sparing surrounding healthy tissues over multiple fractions. Computed tomography (CT) is fundamental for treatment planning, providing the electron density necessary for accurate dose calculation. However, repeated CT acquisitions introduce additional radiation exposure and logistical burdens, particularly within adaptive radiotherapy workflows. While magnetic resonance imaging (MRI) offers superior soft-tissue contrast, it lacks electron density information. Conversely, cone-beam CT (CBCT) enables daily three-dimensional imaging at the treatment unit but requires correction for reliable dose calculation. Synthetic CT (sCT) generation addresses these limitations by converting MRI or CBCT into CT-equivalent images with accurate Hounsfield Unit (HU) values, enabling MRI-only RT and CBCT-based adaptive workflows. Building on the SynthRAD2023 framework, the SynthRAD2025 challenge benchmarked sCT generation methods on a significantly larger multi-center dataset. This cohort included 2362 patients from five European centers and covered three anatomically complex regions: head and neck, thorax, and abdomen. The challenge was divided into two tasks: MRI-to-CT (890 cases) and CBCT-to-CT (1472 cases). Evaluation of sCT included image similarity metrics (MAE, PSNR, MS-SSIM), automatic segmentation from sCT (Dice, HD95), and dosimetric accuracy derived from photon and proton treatment plans. The challenge attracted sub",
+      "relevance": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+      "review": {
+        "introduction": "MRI나 CBCT에서 방사선치료용 합성 CT를 생성하는 방법을 비교한 챌린지 보고이다.",
+        "reason": "다기관 자료에서 영상 유사도와 분할, 선량 정확도를 함께 평가해 참고 가치가 있다.",
+        "clinical": "추가 CT 촬영을 줄이는 적응 방사선치료 흐름과 선량 계산에 관련된다.",
+        "variables": "findings_label과 view_position만으로는 영상 변환이나 선량 평가를 할 수 없다.",
+        "model": "ZeroR은 영상을 생성하지 않아 합성 CT 과제에 적합하지 않다.",
+        "requirements": "짝지은 MRI 또는 CBCT와 CT, 치료계획 자료, 생성 모델 학습 자원이 필요하다.",
+        "limitations": "단면 영상 합성 연구로 초록에서 촬영 방향 비교 기준과의 관련성을 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.33094v1",
+      "title": "Frontier vision-language models match specialised models on chest X-rays and locate findings better",
+      "authors": [
+        "Yijun Zhou",
+        "Torsten Hoefler",
+        "Benedikt Helgason"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.33094v1",
+      "abstract": "Frontier vision-language models (VLMs), such as GPT, Claude, and Gemini, now succeed in many fields, from mathematics and coding to science. They also process photographs, documents, and charts, reason about them, and write detailed reports. In contrast, artificial intelligence for analysing chest radiographs usually relies on specialised models, namely medical VLMs trained specifically on medical data and classifiers trained on labelled radiographs. Yet the latest frontier VLMs have not been compared with these specialised models on the same images, for detecting a finding as well as locating it. We therefore compare Claude Fable 5.2, GPT-6.2 Astra, and Gemini 4 Neon with 15 open medical VLMs, 16 open general VLMs, and two classifiers on 1,000 public chest radiographs. A short prompt asks for two probabilities, one for lung opacity consistent with pneumonia and one for pneumothorax. A long prompt with boxes also asks the model to locate findings. We compare the predicted boxes with expert annotations. In accuracy, Astra ranks first on three of the four classification tasks, with an AUROC of 0.866 on lung opacity, against 0.857 for the best open medical VLM and at most 0.742 for the classifiers. In localisation, all three frontier VLMs place boxes with a higher mean overlap on lung opacity than every open VLM we could score. Furthermore, their AUROCs change by at most 0.024 under the long prompt, whereas those of the open medical VLMs fall by a median of 0.064. Taken together",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "최신 범용 시각언어모델과 전문 모델의 흉부 X선 소견 검출 및 위치 지정을 비교한다.",
+        "reason": "동일 영상에서 검출과 위치 지정, 프롬프트 민감도를 함께 비교해 살펴볼 만하다.",
+        "clinical": "폐 음영과 기흉 검출은 흉부 판독에 중요하지만 실제 진료 효과는 확인 불가이다.",
+        "variables": "findings_label은 소견 정보에 가깝지만 영상과 위치 상자가 없어 원 과제에는 부족하다.",
+        "model": "ZeroR은 영상을 보지 않는 다수 클래스 기준선이라 검출 및 위치 지정 비교와 다르다.",
+        "requirements": "흉부 X선 영상, 전문가 상자 주석, 비교할 시각언어모델과 분류기가 필요하다.",
+        "limitations": "초록에 촬영 방향별 분석이 없어 비교 기준과의 관련성을 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.32908v1",
+      "title": "HADDS-Net: Hybrid Attention-based Dual-Branch Dynamically Self-distilled Network for Knee-OsteoArthritis Grading",
+      "authors": [
+        "Azka Rehman",
+        "Muhammad Umar Farooq",
+        "Abd Ur Rehman",
+        "Muhammad Usman",
+        "Junaid Qadir"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.32908v1",
+      "abstract": "Knee osteoarthritis (KOA) is a common form of arthritis and a leading cause of mobility impairment in the elderly. Despite advancements, the visual assessment of KOA remains subjective, leading to diagnostic variability. Deep learning-based methods have shown promise in improving diagnostic precision; however, they fail to integrate critical radiological workflow information, limiting their clinical applicability. To address this limitation, we propose the Hybrid Attention-Based Dual-Branch Dynamically Self-Distilled Network (HADDS-Net) for automated KOA grading. HADDS-Net extracts knee edge maps from the knee joint region and processes them through a dual-branch encoder that captures both coarse and refined features. These extracted features are then fused and processed by a bottleneck network composed of multiple hierarchical branches, including both deep and shallow layers. To optimize the Kellgren and Lawrence (KL)-grade classification, the Dynamic Self-Distillation (DSD) framework is employed, enabling knowledge transfer from the most effective branch, regardless of its depth. During inference, a self-ensemble scheme aggregates outputs from multiple branches, further enhancing classification robustness. Extensive experiments on the Osteoarthritis Initiative (OAI) dataset demonstrate that HADDS-Net significantly outperforms state-of-the-art methods, achieving superior accuracy and robustness.",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "무릎 골관절염 등급을 자동 판정하는 이중 분기 자기증류 신경망을 제안한다.",
+        "reason": "윤곽 정보와 다중 분기 증류를 결합한 등급 분류 설계를 참고할 수 있다.",
+        "clinical": "주관적 육안 평가로 생기는 판정 편차를 줄이려는 목적과 관련된다.",
+        "variables": "허용된 두 열에는 무릎 영상과 KL 등급이 없어 분류 실험에 적합하지 않다.",
+        "model": "ZeroR은 등급 분류의 다수 클래스 기준선은 되나 제안 신경망을 대신할 수 없다.",
+        "requirements": "무릎 X선 영상, KL 등급 정답, 신경망 학습 환경이 필요하다.",
+        "limitations": "무릎 영상 연구로 초록에서 촬영 방향 비교 기준과의 관련성을 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.32625v1",
+      "title": "Concept-Level Scaling Laws For Medical Text-to-Image Generative Models",
+      "authors": [
+        "Stefania Moroianu",
+        "Magdalini Paschali",
+        "Dennis Hein",
+        "Malte Jensen",
+        "Mehdi Cherti"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.32625v1",
+      "abstract": "Text-to-image models may help address data scarcity in medical imaging, but must learn findings from the same limited, imbalanced data they are meant to supplement. A chest radiograph can show multiple findings (concepts) with prevalences differing more than tenfold. How much training each concept needs is unknown. We present, to our knowledge, the first concept-level scaling laws for medical text-to-image generation. We define concept exposure as the number of images showing a concept seen during training, counting repeats. We fine-tune Stable Diffusion 3.5 Medium on eleven nested chest radiograph datasets. Classifiers trained on real radiographs assess how reliably generated images depict each prompted concept (AUROC). For nine concepts, AUROC follows sigmoid curves with exposure (R-squared 0.85 to 0.94). Curves fit to eight training runs forecast three held-out runs (R-squared 0.87 to 0.96). Required exposure does not track prevalence: emphysema (2.2% prevalence) reaches real-image AUROC with one-tenth the exposure required for pleural effusion (29.8%). At lower exposure, conditioning on concept keywords rather than full report impressions yields faster AUROC gains for eight of nine concepts. Within tested budgets, larger datasets offer no consistent advantage over more training on smaller datasets at matched compute. Yet high AUROC does not ensure diversity: synthetic coverage is 0.43 to 0.69 versus 0.75 to 0.93 for real images. Check coverage before using synthetic image",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "흉부 X선 생성 모델에서 소견별 학습 노출량과 생성 품질의 관계를 분석한다.",
+        "reason": "유병 빈도와 필요한 노출량이 다를 수 있음을 보여 합성 자료 설계에 참고된다.",
+        "clinical": "희소 소견의 자료 보강과 관련되나 합성 영상의 다양성 한계를 확인해야 한다.",
+        "variables": "findings_label은 소견 구성 파악에 그치며 view_position과 함께도 생성 학습은 불가하다.",
+        "model": "ZeroR은 영상 생성이나 판별을 하지 않아 노출량 법칙 분석에 적합하지 않다.",
+        "requirements": "흉부 X선 영상과 판독 인상, 생성 모델 학습 자원, 평가용 분류기가 필요하다.",
+        "limitations": "초록에 촬영 방향별 분석이 없어 비교 기준과의 관련성을 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.32104v1",
+      "title": "Unifying Medical Vision-Language Learning Across Imaging Modalities in Vietnamese: A Multimodal Dataset and Benchmark",
+      "authors": [
+        "Ngoc Trinh Pham",
+        "Trung Kien Pham",
+        "The Quan Nguyen",
+        "Vu Do Dang",
+        "Vu Minh Duy Nguyen"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.32104v1",
+      "abstract": "Medical report generation has advanced rapidly with Vision-Language Models (VLMs), yet progress remains constrained by the scarcity of high-quality paired medical image-report data, particularly for low-resource languages. Existing datasets are largely modality-specific, covering X-ray, CT, or MRI individually rather than jointly, while PET/CT remains underrepresented. Many are also assembled from figure screenshots rather than native DICOM studies from routine clinical practice, limiting their clinical fidelity. To address these limitations, we introduce ViMed-Rad, a large-scale multimodal radiology dataset jointly covering four imaging modalities: X-ray, CT, MRI, and PET/CT. ViMed-Rad comprises 93,781 clinical studies paired with Vietnamese reports authored by radiologists, including 62,148 X-ray, 13,247 CT, 12,010 MRI, and 6,376 whole-body PET/CT studies. All studies are native DICOM acquisitions exported from hospital PACS archives, retaining acquisition metadata and spanning diverse anatomical regions and imaging protocols. Building on ViMed-Rad, we establish ViMed-Bench, a unified benchmark coupling clinical report generation and report-grounded VQA with a framework integrating modality-specific visual representations into a shared language generation space, so a single model serves all four modalities. Benchmarking existing medical VLMs reveals substantial performance gaps across imaging types, particularly for underrepresented modalities, and consistent degradation wh",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "베트남어 다중 모달리티 영상과 판독문 자료 및 평가 기준을 구축한 연구이다.",
+        "reason": "원본 DICOM 기반의 대규모 자료로 저자원 언어와 모달리티 간 격차를 다룬다.",
+        "clinical": "일상 진료 영상의 판독문 생성과 질문응답 평가에 관련된다.",
+        "variables": "허용된 두 열만으로는 다중 모달리티 영상과 베트남어 판독문 과제를 수행할 수 없다.",
+        "model": "ZeroR은 판독문을 생성하지 않아 시각언어모델 벤치마크에 적합하지 않다.",
+        "requirements": "영상과 판독문 쌍, 자료 이용 승인, 모달리티별 시각 표현과 언어모델이 필요하다.",
+        "limitations": "획득 메타데이터 보존은 언급하지만 촬영 방향 분석은 없어 관련성을 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    },
+    {
+      "id": "arxiv:2612.32074v1",
+      "title": "RadoGen: Clinically Rewarded Radiology Report Generation with Cross-Model Uncertainty Checking",
+      "authors": [
+        "Cody Chen"
+      ],
+      "venue": "arXiv 프리프린트",
+      "year": 2026,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.32074v1",
+      "abstract": "High study volumes and unavoidable reader error constrain chest radiograph reporting. Report generators and image classifiers are usually developed and evaluated separately, so a generated report's condition-level assertions and a detector's probabilities are seldom compared, and disagreements can go unnoticed. RadoGen surfaces these cross-model disagreements as an explicit review signal. A report generator is fine-tuned with self-critical sequence training against RadCliQ-v1, a clinical composite fitted to radiologist error counts, while a published metadata-aware detector reads the same radiograph alongside patient demographics. A per-condition cross-check gate reconciles the two outputs, passing agreement through, deferring to the detector when the report is silent, and routing contradictions as Uncertain for review. On a 72-report CheXpert Plus validation subset, fine-tuning raises RaTEScore, an entity-aware metric not used in training, by 2.00%, while BERTScore, CheXbert similarity, and RadGraph F1 decline and BLEU-2 is unchanged. On 234 validation images, cross-checking lowers the issued-call error rate from 19.1% (detector-only) and 22.8% (report-only) to 18.3% (201 wrong of 1,101 issued calls; 94.1% coverage) by routing 69 of 1,170 calls to review, withholding 22 wrong and 47 correct detector calls.",
+      "relevance": "프리프린트로 동료 심사 여부 확인 필요",
+      "doi": "",
+      "review": {
+        "introduction": "판독문 생성기와 검출기의 불일치를 검토 신호로 쓰는 흉부 X선 보고 방법을 제안한다.",
+        "reason": "충돌 판정을 검토로 넘기는 설계와 그에 따른 손실을 함께 보고해 참고할 만하다.",
+        "clinical": "판독 보조에서 사람이 다시 볼 항목을 고르는 문제와 관련되나 검증 규모가 작다.",
+        "variables": "findings_label은 소견 정보에 가깝지만 영상, 판독문, 검출 확률이 없어 부족하다.",
+        "model": "ZeroR은 영상별 검출 확률이나 판독문을 만들지 않아 교차 확인에 맞지 않는다.",
+        "requirements": "흉부 X선 영상, 환자 인구학 정보, 참조 판독문, 생성기와 검출기가 필요하다.",
+        "limitations": "메타데이터 활용 검출기를 쓰지만 초록에 촬영 방향 언급이 없어 관련성을 확인할 수 없다.",
+        "question": "관련성 확인 불가"
+      },
+      "review_status": "gh-aw Copilot 사전 검토"
+    }
+  ],
+  "fixed_model": "ZeroR",
+  "profile_source": "research/analysis/_profile/data-profile.json",
+  "batches": [
+    {
+      "generated_at": "2026-12-23T05:22:04+00:00",
+      "specialty": "영상의학과",
+      "preset": "radiology",
+      "query": "\"chest radiograph\" OR \"radiology\" OR \"clinical validation\"",
+      "venues": [
+        "Radiology",
+        "Radiology: Artificial Intelligence",
+        "European Radiology",
+        "Medical Image Analysis",
+        "MICCAI",
+        "IPMI",
+        "MIDL"
+      ],
+      "source": "OpenAlex + arXiv + PubMed",
+      "warnings": [],
+      "fixed_model": "ZeroR",
+      "profile_source": "research/analysis/_profile/data-profile.json",
+      "ids": [
+        "arxiv:2612.36975v1",
+        "arxiv:2612.36713v1",
+        "arxiv:2612.36374v1",
+        "arxiv:2612.36356v1",
+        "pubmed:42701129",
+        "arxiv:2612.35396v1",
+        "pubmed:42613470",
+        "arxiv:2612.35079v1",
+        "pubmed:42573780",
+        "arxiv:2612.34602v1",
+        "arxiv:2612.34226v1",
+        "arxiv:2612.33887v1",
+        "arxiv:2612.33710v1",
+        "arxiv:2612.33550v1",
+        "pubmed:43198236",
+        "arxiv:2612.33094v1",
+        "arxiv:2612.32908v1",
+        "arxiv:2612.32625v1",
+        "arxiv:2612.32104v1",
+        "arxiv:2612.32074v1"
+      ]
+    }
+  ]
+}
