@@ -1,0 +1,437 @@
+{
+  "generated_at": "2026-12-25T05:11:01+00:00",
+  "specialty": "영상의학과",
+  "preset": "radiology",
+  "query": "\"chest radiograph\" OR \"radiology\" OR \"clinical validation\"",
+  "venues": [
+    "Radiology",
+    "Radiology: Artificial Intelligence",
+    "European Radiology",
+    "Medical Image Analysis",
+    "MICCAI",
+    "IPMI",
+    "MIDL"
+  ],
+  "source": "OpenAlex + PubMed",
+  "warnings": [
+    "arXiv 조회 실패 (HTTPError)"
+  ],
+  "candidates": [
+    {
+      "id": "pubmed:42701129",
+      "title": "Robot-assisted CT-guided interventions: Where are we now and where are we going?",
+      "source": "PubMed",
+      "venue": "European radiology",
+      "year": 2027,
+      "authors": [
+        "O'Dwyer",
+        "Temperley",
+        "O'Sullivan",
+        "Sheahan"
+      ],
+      "doi": "10.1007/s00330-026-12850-8",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42701129/",
+      "abstract": "Computed tomography (CT)-guided interventions are central to interventional radiology (IR) but remain highly operator-dependent. Robotic assistance has been proposed to improve needle accuracy, reproducibility and radiation safety. While robotics are well established in surgery, their role in CT-guided IR remains evolving. This review synthesises current evidence, maps robotic CT-guided interventions onto the IDEAL framework for procedural innovation, and evaluates where these systems provide measurable clinical value. A narrative review was conducted according to established recommendations for high-quality narrative reviews and informed by SANRA principles. PubMed, Scopus and clinical trial registries were searched for studies evaluating robotic CT-guided percutaneous interventions. Evidence from preclinical, feasibility and comparative clinical studies was synthesised qualitatively and interpreted using the IDEAL framework. Preclinical studies consistently demonstrate improved targeting accuracy and fewer needle adjustments compared with freehand techniques. Clinical studies and systematic reviews support feasibility and safety across biopsy and ablation applications, with current clinical evidence concentrated in the liver, lung, kidney, and musculoskeletal system, particularly for long, oblique, and out-of-plane trajectories. Operator radiation exposure is frequently reduced, while procedure time and patient dose effects are variable. Most published studies correspond to",
+      "relevance": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+      "review_status": "AI 미검토 (검토 작업 실패 또는 정책 차단)"
+    },
+    {
+      "id": "pubmed:42613470",
+      "title": "Automatic extraction of structured information from brain MRI reports using an open-weight large language model.",
+      "source": "PubMed",
+      "venue": "European radiology",
+      "year": 2027,
+      "authors": [
+        "Mouheb",
+        "Pomp",
+        "Manenti",
+        "de Haan",
+        "Faghir"
+      ],
+      "doi": "10.1007/s00330-026-12821-z",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42613470/",
+      "abstract": "Automatic data extraction from free-text radiology reports enables large-scale research, but few studies assessed the performance of large language models (LLMs) on Dutch neuroradiology reports. We analyzed 947 brain MRI reports from a tertiary memory clinic (2016-2021), authored by consultant neuroradiologists. Trained medical students annotated thirty variables; 100 reports were double annotated to assess inter-rater reliability. We evaluated the performance of the open-weight LLM LLaMA 3.1 using different languages (Dutch vs English translation) and few-shot prompting with different example selection strategies. Performance was evaluated using balanced accuracy for categorical variables, accuracy and mean absolute error for counts, and text similarity for free text. Metrics were computed across 10 random splits of the 947 reports. LLaMA 3.1 demonstrated high zero-shot performance for visual rating scores (mean [95% CI]): medial temporal atrophy: 0.90 [0.77-1.00] on the left and 0.96 [0.94-0.99] on the right, Global Cortical Atrophy: 0.87 [0.83-0.91], and Fazekas: 0.94 [0.93-0.96]. Microbleed mentions were detected with 0.93 [0.92-0.95] accuracy, and infarct mentions with 0.82 [0.80-0.84]. Text similarity for lesion location reached 0.95 [0.95-0.96]. Performance was lower for numerical variables: 0.80 [0.78-0.82] for the number of microbleeds and 0.66 [0.63-0.68] for infarcts. English translation yielded comparable results. Few-shot prompting improved performance for numeri",
+      "relevance": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+      "review_status": "AI 미검토 (검토 작업 실패 또는 정책 차단)"
+    },
+    {
+      "id": "pubmed:42573780",
+      "title": "Letter to the Editor: Autonomous robotic thrombectomy should be considered a near-term frontier for AI-enabled interventional radiology.",
+      "source": "PubMed",
+      "venue": "European radiology",
+      "year": 2027,
+      "authors": [
+        "Robertshaw",
+        "Granados",
+        "Booth"
+      ],
+      "doi": "10.1007/s00330-026-12796-x",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42573780/",
+      "abstract": "",
+      "relevance": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+      "review_status": "AI 미검토 (검토 작업 실패 또는 정책 차단)"
+    },
+    {
+      "id": "pubmed:43198236",
+      "title": "Generating synthetic computed tomography for radiotherapy: SynthRAD2025 challenge report.",
+      "source": "PubMed",
+      "venue": "Medical image analysis",
+      "year": 2026,
+      "authors": [
+        "Rogowski",
+        "Terpstra",
+        "Wahl",
+        "Kamp",
+        "van der Bijl"
+      ],
+      "doi": "10.1016/j.media.2026.104403",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43198236/",
+      "abstract": "Radiation therapy (RT) requires precise dose delivery to tumors while sparing surrounding healthy tissues over multiple fractions. Computed tomography (CT) is fundamental for treatment planning, providing the electron density necessary for accurate dose calculation. However, repeated CT acquisitions introduce additional radiation exposure and logistical burdens, particularly within adaptive radiotherapy workflows. While magnetic resonance imaging (MRI) offers superior soft-tissue contrast, it lacks electron density information. Conversely, cone-beam CT (CBCT) enables daily three-dimensional imaging at the treatment unit but requires correction for reliable dose calculation. Synthetic CT (sCT) generation addresses these limitations by converting MRI or CBCT into CT-equivalent images with accurate Hounsfield Unit (HU) values, enabling MRI-only RT and CBCT-based adaptive workflows. Building on the SynthRAD2023 framework, the SynthRAD2025 challenge benchmarked sCT generation methods on a significantly larger multi-center dataset. This cohort included 2362 patients from five European centers and covered three anatomically complex regions: head and neck, thorax, and abdomen. The challenge was divided into two tasks: MRI-to-CT (890 cases) and CBCT-to-CT (1472 cases). Evaluation of sCT included image similarity metrics (MAE, PSNR, MS-SSIM), automatic segmentation from sCT (Dice, HD95), and dosimetric accuracy derived from photon and proton treatment plans. The challenge attracted sub",
+      "relevance": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+      "review_status": "AI 미검토 (검토 작업 실패 또는 정책 차단)"
+    },
+    {
+      "id": "pubmed:42664661",
+      "title": "Report Supervision.",
+      "source": "PubMed",
+      "venue": "Medical image analysis",
+      "year": 2026,
+      "authors": [
+        "Bassi",
+        "Li",
+        "Wasserthal",
+        "Chen",
+        "Zhou"
+      ],
+      "doi": "10.1016/j.media.2026.104257",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42664661/",
+      "abstract": "Segmentation models can surpass radiologists, classification models, and vision-language models in tumor detection. Furthermore, segmentation models outline tumors, allowing radiologists to better verify and trust the AI output. However, their main limitation is the scarcity of tumor masks: creating one 3D tumor mask takes up to 30 min, so most public CT datasets contain only a few hundred masks, and even the largest private datasets contain only a couple of thousand. Tumor masks are not produced in clinical routine, but radiology reports are. Public datasets contain tens of thousands of CT-Report pairs, and hospitals contain hundreds of thousands. These reports describe tumors in detail, providing large-scale, informative training data. Here, we introduce Report Supervision (R-Super), a training framework that uses reports to directly supervise and improve tumor segmentation. R-Super introduces new loss functions that teach segmentation models to segment tumors that match report descriptions of tumor count, sizes, and locations. Reports are only used for training. We evaluated R-Super on kidney and pancreatic tumor segmentation, exploring diverse training data sizes, up to 41,418 CT-Report pairs plus 3488 CT-Mask pairs. On external validation, R-Super increased tumor detection F1-Score and segmentation DSC by up to +15% with respect to mask-only training. It also surpassed alternative methods such as CLIP and multi-task learning. It enabled pancreatic tumor detection on non-",
+      "relevance": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+      "review_status": "AI 미검토 (검토 작업 실패 또는 정책 차단)"
+    },
+    {
+      "id": "pubmed:42440106",
+      "title": "Letter to the Editor: Toward clinically meaningful benchmarking of large language models for radiology report quality assurance.",
+      "source": "PubMed",
+      "venue": "European radiology",
+      "year": 2026,
+      "authors": [
+        "Hu"
+      ],
+      "doi": "10.1007/s00330-026-12766-3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42440106/",
+      "abstract": "",
+      "relevance": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+      "review_status": "AI 미검토 (검토 작업 실패 또는 정책 차단)"
+    },
+    {
+      "id": "pubmed:42423755",
+      "title": "Feasibility of spondyloplasty with SpineJack® implants in patients with thin vertebral pedicles.",
+      "source": "PubMed",
+      "venue": "European radiology",
+      "year": 2026,
+      "authors": [
+        "Bouchet",
+        "Pialat",
+        "Chalamet",
+        "Boulade",
+        "Mayard"
+      ],
+      "doi": "10.1007/s00330-026-12719-w",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42423755/",
+      "abstract": "To evaluate the feasibility of spondyloplasty with SpineJack® implants in patients with thin vertebral pedicles, outside the manufacturer's recommendation. In this retrospective bicentric study, all patients treated with spondyloplasty using SpineJack® implants for traumatic, porotic or malignant vertebral compression fractures were enrolled. Pedicle diameter was assessed to classify patients into the \"Thin Pedicle\" (TP) group, outside the manufacturer's recommendation (< 5 mm and/or safety margin < 0.8 mm between implant and pedicle), or into the \"Advised Pedicle Size\" (APS) group. The primary outcome was correct implant positioning on postoperative imaging. Secondary outcomes included restoration of vertebral height, procedure duration, radiation dose, hospital stay, and complications. A total of 148 patients (mean age 49 ± 37 years ; 55% of male) underwent 151 spondyloplasties: 51 in the TP group and 100 in the APS group. Correct implant positioning was achieved in all procedures in both groups (100%). There was no significant difference in vertebral height restoration (81% vs. 71%; p = 0.058). Radiation exposure was significantly lower in the TP group (p = 0.02), while procedure duration and hospital stay were comparable, with 55% of procedures performed on an outpatient basis. Complication rates did not differ significantly, consisting mostly of cement leakages (20% vs. 19%; p = 0.93). Spondyloplasty with SpineJack® implants under radiological guidance appears feasible a",
+      "relevance": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+      "review_status": "AI 미검토 (검토 작업 실패 또는 정책 차단)"
+    },
+    {
+      "id": "pubmed:42406054",
+      "title": "Efficacy evaluation of artificial intelligence in radiological imaging diagnosis based on randomized controlled trials: a scoping review.",
+      "source": "PubMed",
+      "venue": "European radiology",
+      "year": 2026,
+      "authors": [
+        "Yan",
+        "Liu",
+        "Fu",
+        "Xu",
+        "Xu"
+      ],
+      "doi": "10.1007/s00330-026-12715-0",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42406054/",
+      "abstract": "Artificial intelligence (AI) demonstrates significant potential in medical imaging diagnosis, yet its real-world clinical value requires validation through high-quality randomized controlled trials (RCTs). Existing RCTs report heterogeneous results across settings and outcomes, motivating a scoping review to map current evidence and identify gaps. This scoping review mapped RCTs published up to March 2026 that evaluated AI tools for imaging-based diagnosis in radiology in clinical settings. We systematically searched PubMed, Embase, and Web of Science, screened studies using predefined eligibility criteria, and extracted study characteristics and outcomes. Risk of bias was assessed using QUADAS-2 and the RoB 2 tool, and findings were synthesized descriptively in line with PRISMA-ScR. By analyzing the included RCTs, AI tools for imaging-based diagnosis in radiology were mainly deployed as clinician-facing decision aids and were generally associated with higher sensitivity or lesion detection rates and shorter image-processing time. However, the benefits were smaller in complex scenarios such as emergency care, and low specificity remained a common limitation. Overall, AI tools for imaging-based diagnosis in radiology are currently used mainly as clinician-facing decision aids and may be most beneficial in standardized tasks, with effects varying across clinical settings. Larger multicenter prospective RCTs with consistent, clinically meaningful endpoints are needed to support ",
+      "relevance": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+      "review_status": "AI 미검토 (검토 작업 실패 또는 정책 차단)"
+    },
+    {
+      "id": "pubmed:42401764",
+      "title": "AI integration in pediatric radiology: perspectives from international academic leaders.",
+      "source": "PubMed",
+      "venue": "European radiology",
+      "year": 2026,
+      "authors": [
+        "Shah",
+        "Kelly",
+        "Palasis",
+        "Choi",
+        "Huisman"
+      ],
+      "doi": "10.1007/s00330-026-12728-9",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42401764/",
+      "abstract": "Artificial intelligence (AI) is increasingly integrated into radiology, but pediatric imaging remains underrepresented in implementation studies. To assess the current status, barriers, and enablers of AI adoption in Pediatric Radiology from a global leadership perspective. A cross-sectional international survey of department leaders and division chiefs from pediatric radiology centers worldwide was conducted. The questionnaire included 14 items across domains of AI deployment, enablers, barriers, ethical concerns, stakeholder involvement, and future directions. Descriptive statistics were used for analysis. Eighteen institutions completed the survey (69% response rate). Sixteen centers (88.9%) reported implementing at least one AI tool, with bone age assessment remaining the most widely used application (44.4%). Other applications included image segmentation and quantification (22.2%), imaging protocol optimization (16.7%), and natural language processing (16.7%). The mean clinical impact rating was 3.56/5, with only 16.7% describing AI as \"transformational.\" The most frequently cited barriers were lack of pediatric-specific datasets (83.3%), integration challenges (66.7%), high cost or unclear return on investment (ROI) (50%), and cybersecurity concerns (44.4%). Enablers were primarily human rather than technical, with vendor maturity and integration (72.2%) and internal champions (66.7%) most frequently highlighted. Regional variation was observed, with NLP/reporting clust",
+      "relevance": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+      "review_status": "AI 미검토 (검토 작업 실패 또는 정책 차단)"
+    },
+    {
+      "id": "pubmed:42386984",
+      "title": "ESR Essentials: pelvic floor imaging-practice recommendations by the European Society of Urogenital Radiology.",
+      "source": "PubMed",
+      "venue": "European radiology",
+      "year": 2026,
+      "authors": [
+        "Abdelatty",
+        "Stankiewicz",
+        "Maccioni",
+        "Mirón Mombiela",
+        "Amer"
+      ],
+      "doi": "10.1007/s00330-026-12706-1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42386984/",
+      "abstract": "Pelvic floor dysfunction is a common and underdiagnosed condition affecting urinary, gastrointestinal, and sexual function. Imaging plays a pivotal role in diagnosis and treatment planning, yet approaches to technique, interpretation, and reporting remain inconsistent. This article, authored by members of the ESUR Pelvic Floor Working Group, provides practical recommendations for the use of fluoroscopic defecography, MR defecography, and pelvic floor ultrasound, including standardized protocols, key measurements, and a structured, compartment-based interpretation strategy. We detail the imaging features of anterior, middle, and posterior compartment disorders and highlight common pitfalls. Implementing these recommendations by adopting the suggested protocols and reporting approach in routine practice will help ensure consistent, clinically relevant pelvic floor assessments. KEY POINTS: Pelvic floor dysfunction frequently involves multiple compartments, and MRI provides a detailed structural and functional assessment of all pelvic compartments. Fluoroscopic defecography remains the mainstay for the evaluation of defecatory disorders. Pelvic floor ultrasound is increasingly valuable for triaging pelvic floor dysfunction and for detailed assessment of pelvic floor anatomy and anal sphincter integrity.",
+      "relevance": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+      "review_status": "AI 미검토 (검토 작업 실패 또는 정책 차단)"
+    },
+    {
+      "id": "pubmed:42380325",
+      "title": "ESR Essentials: uterine cancers-practice recommendations by the European Society of Urogenital Radiology.",
+      "source": "PubMed",
+      "venue": "European radiology",
+      "year": 2026,
+      "authors": [
+        "Ninkova",
+        "Bottazzi",
+        "Lakhman",
+        "Gui",
+        "Rizzo"
+      ],
+      "doi": "10.1007/s00330-026-12705-2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42380325/",
+      "abstract": "Uterine cancers include endometrial cancer (EC), cervical cancer (CC), and uterine sarcomas, with leiomyosarcoma being the most common subtype. Each tumour type has distinct biological behaviour, imaging features, and treatment approaches. Radiologists must be familiar with normal uterine anatomy and its variations, as well as key imaging characteristics and common patterns of tumour spread to ensure accurate staging and optimal treatment selection. MRI is the imaging modality of choice for evaluating uterine malignancies due to its excellent soft tissue contrast and multiplanar capabilities. Accurate assessment requires dedicated multiparametric protocols, as recommended by the European Society of Urogenital Radiology (ESUR), including high-resolution T2-weighted imaging, diffusion-weighted imaging (DWI), and dynamic contrast-enhanced (DCE) sequences when appropriate. 18-Fluorodeoxyglucose Positron Emission Tomography (FDG-PET) complements MRI in patients with CC by providing the highest accuracy for detecting lymph-node and distant metastases. CT is mainly used for systemic evaluation. This article presents a practical guide for radiologists, describing the main clinical indications, patient preparation, and tailored MRI protocols. It also highlights key imaging findings that should be evaluated and reported. KEY POINTS: MRI is the preferred imaging modality for evaluating uterine malignancies due to its superior soft tissue contrast and multiplanar capabilities. Common cli",
+      "relevance": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+      "review_status": "AI 미검토 (검토 작업 실패 또는 정책 차단)"
+    },
+    {
+      "id": "pubmed:42319406",
+      "title": "GPT-4.1 and Llama 3.3 70 fail to detect clinically relevant errors in radiology reports in zero-shot evaluation.",
+      "source": "PubMed",
+      "venue": "European radiology",
+      "year": 2026,
+      "authors": [
+        "Akinci D'Antonoli",
+        "Adams",
+        "Lübberstedt",
+        "Graf",
+        "Mertens"
+      ],
+      "doi": "10.1007/s00330-026-12697-z",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42319406/",
+      "abstract": "To evaluate whether GPT-4.1 and Llama 3.3 70B, large language models (LLMs) assessed in zero-shot, baseline configurations, detect and categorize clinically consequential errors across types that range from pattern-based to reasoning-dependent. Two hundred fifty-six radiology reports encompassing CT (n = 104), MRI (n = 104), and X-ray (n = 48) studies across multiple anatomical regions were retrospectively analyzed. For each original report, four variants (n = 1024) were generated, each incorporating one of four predefined error types: E1, anatomical mislabeling that could cause wrong-site actions; E2, physiologically impossible or nonsensical findings; E3, diagnostic inconsistencies that affect staging or diagnosis; E4, inappropriate recommendations. The evaluated models were GPT‑4.1 04-14) and Llama 3.3 70B, both used without domain-specific training or prompt optimization to assess baseline model performance. Model performance revealed a systematic hierarchy governed by error type and imaging modality. Physiologically impossible errors (E2) showed the lowest performance: 46.2% (CT) and 33.7% (MRI) for GPT-4.1, compared with 32.7% and 25.0% for Llama 3.3, respectively. Overall success for GPT-4.1 on E2 was 16.3% (CT), 8.7% (MRI), and 12.5% (X-ray). Mislabeling errors (E1) were detected in 49.0% by GPT‑4.1 and 33.7% by Llama 3.3 for MRI. Best performance occurred for inappropriate recommendations (E4), with GPT‑4.1 achieving 85.4% detection in X-ray with high classification ",
+      "relevance": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+      "review_status": "AI 미검토 (검토 작업 실패 또는 정책 차단)"
+    },
+    {
+      "id": "pubmed:42965692",
+      "title": "ESR Essentials: susceptibility-weighted imaging-practice recommendations by the European Society for Magnetic Resonance in Medicine and Biology.",
+      "source": "PubMed",
+      "venue": "European radiology",
+      "year": 2026,
+      "authors": [
+        "Parillo",
+        "Deistung",
+        "Vaccarino",
+        "Shmueli",
+        "Quattrocchi"
+      ],
+      "doi": "10.1007/s00330-026-12988-5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42965692/",
+      "abstract": "Susceptibility-weighted imaging (SWI) is a high-resolution 3D gradient-echo (GRE) magnetic resonance imaging (MRI) technique that combines magnitude and phase information to increase sensitivity to blood products, iron, calcification, thrombus, and venous structures. In routine practice, SWI should be interpreted together with source magnitude images, filtered phase images, processed SWI images, and minimum-intensity projection (minIP) images, keeping in mind blooming and other artefacts, as well as vendor-dependent phase conventions. Its most established role is in brain MRI, particularly in: suspected cerebral amyloid angiopathy; baseline and follow-up assessment of amyloid-related imaging abnormalities with haemosiderin deposition (ARIA-H) during anti-amyloid therapy; traumatic brain injury; multiple sclerosis work-up, when assessment of the central vein sign or paramagnetic rim lesions is clinically relevant; neuro-oncology; and vascular malformations. Overall, these constitute the core recommended brain scenarios for SWI supported by moderate to high levels of evidence. Outside neuroradiology (e.g., musculoskeletal, abdominal, breast, pelvic, and cardiac imaging), SWI remains promising but less standardised and should currently be reserved for selected problem-solving indications. KEY POINTS: SWI should be acquired as a high-resolution 3D GRE sequence and interpreted together with source magnitude images, filtered phase images, and post-processed minIP images, keeping in",
+      "relevance": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+      "review_status": "AI 미검토 (검토 작업 실패 또는 정책 차단)"
+    },
+    {
+      "id": "pubmed:42961651",
+      "title": "ESR Essentials: trauma whole-body CT imaging-practice recommendations by the European Society of Emergency Radiology.",
+      "source": "PubMed",
+      "venue": "European radiology",
+      "year": 2026,
+      "authors": [
+        "Limaye",
+        "Masraf",
+        "Rostampour",
+        "Macri",
+        "Iacobellis"
+      ],
+      "doi": "10.1007/s00330-026-12974-x",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42961651/",
+      "abstract": "Major trauma is a leading cause of morbidity and mortality worldwide, particularly among children and young adults, and rapid identification of life- or limb-threatening injuries through imaging is crucial. Whole-body CT (WBCT) is central in modern major trauma pathways, enabling early detection of critical findings to guide multidisciplinary decision-making. Our study suggests three evidence-based recommendations for WBCT in major trauma care. First, WBCT protocol selection should be tailored to haemodynamic status and injury mechanism rather than applied as a single universal protocol; incorporating split-bolus, dual-phase and triple-phase techniques, each offering different diagnostic strengths and trade-offs. Special considerations can apply in pregnancy, paediatric patients, and those with contrast allergy, who may require modified imaging strategies. Second, radiologists should play an active role in trauma multidisciplinary team (MDT) care, assisting in protocol adaptation and directly directing the trauma team to life-threatening injuries. Third, systematic, checklist-driven radiological reporting with defined communication pathways improves trauma diagnostics, increases reporting reproducibility and strengthens trauma decision-making. These recommendations are best implemented through locally agreed, mechanism and physiology-based WBCT protocols, supported by trauma-trained radiologists embedded in scanning processes and multidisciplinary trauma care. KEY POINTS: Who",
+      "relevance": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+      "review_status": "AI 미검토 (검토 작업 실패 또는 정책 차단)"
+    },
+    {
+      "id": "pubmed:42957801",
+      "title": "Generating patient-friendly radiology reports with a local large language model: expert evaluation of quality and readability.",
+      "source": "PubMed",
+      "venue": "European radiology",
+      "year": 2026,
+      "authors": [
+        "van der Mee",
+        "Broos",
+        "Ottenheijm",
+        "Puts",
+        "Zijta"
+      ],
+      "doi": "10.1007/s00330-026-12971-0",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42957801/",
+      "abstract": "To assess the feasibility of using a locally hosted large language model (LLM) to generate patient-friendly radiology reports while avoiding cloud transfer of report text. In this retrospective study, 360 chest, knee, lumbar spine, and shoulder X-rays, and shoulder and abdominal ultrasound reports from Dutch primary care were included. Main report sections (n = 359) and conclusion sections (n = 350) were translated into patient-friendly versions using Gemma-3 (12B parameters) and assessed for accuracy and completeness on 5-point Likert scales. Readability was evaluated using text length and Flesch-Douma reading ease (FDRE) scores. Hallucinations were systematically documented. Statistical analyses included Kruskal-Wallis, Wilcoxon signed-rank, and paired t-tests. Patient-friendly conclusions achieved higher median accuracy scores than main reports (5 [Q1-Q3 5-5] vs 4 [3-5]), while completeness scores were high for both sections (5 [5-5]). Compared with original reports, patient-friendly reports were longer (median increase 65 words [48-84], p < 0.001) and had higher FDRE scores (mean increase 54.2 ± 18.8, p < 0.001). Overall, 71.0% of main reports and 96.0% of conclusions met predefined quality criteria (accuracy and completeness ≥ 4), while 48.0% of combined main report and conclusion sections met both quality and readability criteria (FDRE score > 60). Clinically relevant hallucinations occurred in 45 reports (12.5%). A locally hosted LLM demonstrated feasibility for genera",
+      "relevance": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+      "review_status": "AI 미검토 (검토 작업 실패 또는 정책 차단)"
+    },
+    {
+      "id": "pubmed:42955109",
+      "title": "What an unreleased AI model should teach radiology.",
+      "source": "PubMed",
+      "venue": "European radiology",
+      "year": 2026,
+      "authors": [
+        "Nawabi",
+        "Akinci D'Antonoli"
+      ],
+      "doi": "10.1007/s00330-026-12909-6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42955109/",
+      "abstract": "",
+      "relevance": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+      "review_status": "AI 미검토 (검토 작업 실패 또는 정책 차단)"
+    },
+    {
+      "id": "pubmed:42918885",
+      "title": "Predictive and operational artificial intelligence in emergency radiology for early risk stratification in acute care settings: a scoping review.",
+      "source": "PubMed",
+      "venue": "European radiology",
+      "year": 2026,
+      "authors": [
+        "Tovar Acosta",
+        "Salcedo Garrido",
+        "Urueña Ramírez",
+        "Hernández Rincón"
+      ],
+      "doi": "10.1007/s00330-026-12959-w",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42918885/",
+      "abstract": "Emergency departments face increasing overcrowding, resulting in diagnostic delays, higher mortality, and rising healthcare costs. Early risk stratification is essential to optimise clinical decision-making. Although medical imaging plays a central role in initial assessment, workload pressures and operational constraints have driven the development of artificial intelligence (AI) tools to support triage and prioritisation in emergency radiology. To map and synthesise evidence on the applications, performance, and limitations of AI in emergency radiology for early risk stratification in acute care. A scoping review was conducted in accordance with PRISMA-ScR guidelines and Joanna Briggs Institute recommendations. The protocol was developed a priori and registered in the Open Science Framework. A systematic search of PubMed, Scopus, and Web of Science identified studies published between 2015 and 2025 that evaluated AI applications in medical imaging in acute care settings. Evidence was synthesised using conceptual mapping and thematic analysis. Seventy-one studies were included. Computed tomography was the most frequently evaluated modality, followed by radiography and ultrasound. Major domains included neurovascular disease, acute cardiopulmonary conditions, trauma, COVID-19, and acute aortic syndromes. Studies reported high diagnostic performance and potential workflow benefits; however, evidence was predominantly retrospective and internally validated, with limited prospec",
+      "relevance": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+      "review_status": "AI 미검토 (검토 작업 실패 또는 정책 차단)"
+    },
+    {
+      "id": "pubmed:42918884",
+      "title": "From dusk till dawn?-Night shift-induced fatigue, diagnostic performance, and AI assistance in chest radiography.",
+      "source": "PubMed",
+      "venue": "European radiology",
+      "year": 2026,
+      "authors": [
+        "Siepmann",
+        "Khoobi",
+        "von der Stück",
+        "Barajas Ordonez",
+        "Theis"
+      ],
+      "doi": "10.1007/s00330-026-12969-8",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42918884/",
+      "abstract": "To evaluate the impact of night shift-induced fatigue on radiology residents' diagnostic performance and to assess whether AI assistance offsets potential performance loss. In this prospective intra-individual reader study, ten radiology residents (mean experience: 35 months; three women) interpreted three sets of 33 chest radiographs before and after a first-call on-site night shift. Sessions included two pre-shift readings (morning/afternoon, without AI) and two post-shift readings (morning, with/without AI). Eye tracking captured fixation duration and saccade count, and fatigue was defined as a ≥ 5% reduction in the slope of the saccadic main sequence between pre- and post-shift sessions. Diagnostic accuracy (Cohen's κ vs. expert majority vote), efficiency (mean reporting time per radiograph), eye-tracking metrics, and user surveys were analyzed with generalized linear mixed models and post-hoc Tukey-adjusted pairwise comparisons. Six of ten radiology residents were classified as fatigued, among whom diagnostic accuracy declined significantly post-shift (from κ = 0.71 ± 0.05 to κ = 0.61 ± 0.10; p < 0.001), with reduced fixation duration (p = 0.010) and saccade count (p = 0.015). Non-fatigued readers showed a smaller decline in accuracy (from κ = 0.72 ± 0.03 to κ = 0.65 ± 0.03; p = 0.037). Reporting times remained stable pre- and post-shift (p ≥ 0.463). AI assistance did not significantly improve diagnostic accuracy (Δκ = 0.03-0.04; p ≥ 0.525). Reporting times were numerica",
+      "relevance": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+      "review_status": "AI 미검토 (검토 작업 실패 또는 정책 차단)"
+    },
+    {
+      "id": "pubmed:42891709",
+      "title": "Influence of virtual dynamic contrast enhanced breast MRI on lesion size, BI-RADS scores and reader confidence.",
+      "source": "PubMed",
+      "venue": "European radiology",
+      "year": 2026,
+      "authors": [
+        "Liebert",
+        "Schreiter",
+        "Kapsner",
+        "Eberle",
+        "Ehring"
+      ],
+      "doi": "10.1007/s00330-026-12953-2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42891709/",
+      "abstract": "Breast MRI routinely uses gadolinium-based contrast agents (GBCAs) for dynamic contrast-enhanced (DCE) imaging. However, GBCA administration entails periprocedural effort and environmental impact, prompting exploration of contrast-agent-free approaches. Deep learning-based virtual DCE (vDCE) offers a potential solution. This study evaluated vDCE against multiparametric DCE protocols, focusing on BI-RADS, background parenchymal enhancement (BPE), and lesion size. This IRB-approved retrospective study included 592 3 T examinations divided into training, validation, and test sets. A 2D U-Net generated vDCE series from unenhanced T1-weighted, T2-weighted, and diffusion-weighted acquisitions. Two board-certified radiologists evaluated vDCE and DCE examinations using a BI-RADS-adapted reading protocol. Diagnostic and ordinal outcomes were compared using McNemar and Wilcoxon signed-rank tests with Bonferroni correction. Mean BI-RADS-based diagnostic accuracy was 76% for vDCE and 77% for DCE. Mean sensitivity was 92% vs 96%, and mean specificity was 65% vs 64%, respectively, without significant differences (both readers, p = 1.0). The mean paired lesion-size difference (DCE minus vDCE) was -2.2 mm in the holdout test set and 0.5 mm in the secondary test set. BPE (R1 p = 1.0; R2 p = 1.0) and artefact ratings (R1 p = 1.0; R2 p = 1.0) did not differ significantly. Reader confidence was high for both protocols, although lower for vDCE for one reader (p = 0.072). vDCE showed four-percenta",
+      "relevance": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+      "review_status": "AI 미검토 (검토 작업 실패 또는 정책 차단)"
+    },
+    {
+      "id": "pubmed:42844398",
+      "title": "Radiology research platform: automating multicenter radiological research workflows using a cloud-native platform.",
+      "source": "PubMed",
+      "venue": "European radiology",
+      "year": 2026,
+      "authors": [
+        "Miltiadis",
+        "Stashevskaya",
+        "Burko"
+      ],
+      "doi": "10.1007/s00330-026-12926-5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42844398/",
+      "abstract": "Large-scale, multi-institutional radiological datasets, requisite for next-generation AI and epidemiological studies, remain an unmet need due to fragmented infrastructure, institutional firewalls, and the laborious manual entry of data into research-specific electronic data capture tools. We present a proof-of-concept, cloud-native platform to facilitate multicenter radiological collaboration. The platform architecture enforces a clean separation between a React-based client UI, a cloud backend in Google Firebase, and secure local networks. The image data and metadata of each institution are securely and locally hosted through a localized edge-node Orthanc DICOM server. Critical metadata are reverse-proxied to the cloud database via REST APIs, negating any need for complicated virtual private network setups. Using dynamic JSON-based structured evaluation forms and enrollment algorithms such as consensus or fixed-volume study designs, PIs define clinical workflows to be dynamically pushed to radiologists, who then evaluate pending cases within a single workspace, including an embedded zero-footprint Open Health Imaging Foundation viewer and a standardized reporting form. KEY POINTS: Question How can radiologists from multiple sites and institutions participate in collaborative research projects without requiring VPN configurations or hardware shipments? Findings A cloud-native platform based on localized edge nodes and a zero-footprint web viewer enabled automated synchroniza",
+      "relevance": "PubMed 검색 조건 일치, 임상 적용 가능성 별도 확인 필요",
+      "review_status": "AI 미검토 (검토 작업 실패 또는 정책 차단)"
+    }
+  ],
+  "fixed_model": "ZeroR",
+  "profile_source": "research/analysis/_profile/data-profile.json",
+  "review_request": "research/recommended/2026-12-25/cloud/51729789041-1/request.json",
+  "batches": [
+    {
+      "generated_at": "2026-12-25T05:11:01+00:00",
+      "specialty": "영상의학과",
+      "preset": "radiology",
+      "query": "\"chest radiograph\" OR \"radiology\" OR \"clinical validation\"",
+      "venues": [
+        "Radiology",
+        "Radiology: Artificial Intelligence",
+        "European Radiology",
+        "Medical Image Analysis",
+        "MICCAI",
+        "IPMI",
+        "MIDL"
+      ],
+      "source": "OpenAlex + PubMed",
+      "warnings": [
+        "arXiv 조회 실패 (HTTPError)"
+      ],
+      "fixed_model": "ZeroR",
+      "profile_source": "research/analysis/_profile/data-profile.json",
+      "review_request": "research/recommended/2026-12-25/cloud/51729789041-1/request.json",
+      "ids": [
+        "pubmed:42701129",
+        "pubmed:42613470",
+        "pubmed:42573780",
+        "pubmed:43198236",
+        "pubmed:42664661",
+        "pubmed:42440106",
+        "pubmed:42423755",
+        "pubmed:42406054",
+        "pubmed:42401764",
+        "pubmed:42386984",
+        "pubmed:42380325",
+        "pubmed:42319406",
+        "pubmed:42965692",
+        "pubmed:42961651",
+        "pubmed:42957801",
+        "pubmed:42955109",
+        "pubmed:42918885",
+        "pubmed:42918884",
+        "pubmed:42891709",
+        "pubmed:42844398"
+      ]
+    }
+  ]
+}
